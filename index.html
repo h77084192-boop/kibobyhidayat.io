@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>KIBO v8.0 — Cloud Account & Sahabat AI Hidup by HIDAYAT</title>
+    <title>KIBO — Sahabat Virtual Ekspresif by HIDAYAT</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
@@ -174,7 +174,7 @@
 <body class="min-h-screen flex flex-col">
 
     <!-- ===================================================================== -->
-    <!-- 1. HALAMAN SAMPUL / LANDING COVER PAGE + CLOUD ACCOUNT LOGIN          -->
+    <!-- 1. HALAMAN SAMPUL / LANDING COVER PAGE + ACCOUNT SIGN-IN              -->
     <!-- ===================================================================== -->
     <section id="coverPage" class="fixed inset-0 z-50 overflow-y-auto bg-gradient-to-br from-amber-50 via-sky-100 to-rose-100 flex flex-col justify-between p-4 sm:p-6 transition-all duration-500">
         
@@ -182,7 +182,7 @@
         <header class="w-full max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div class="glass-daylight px-3.5 py-1.5 rounded-full flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-                <span class="text-xs font-extrabold text-slate-800">KIBO • v8.0 CLOUD & AI • 1.152 EKSPRESI</span>
+                <span class="text-xs font-extrabold text-slate-800">KIBO • 1.152 EKSPRESI ALAMI</span>
             </div>
 
             <div class="flex items-center gap-2 flex-wrap">
@@ -214,7 +214,7 @@
             <!-- Interactive Cover Greeting Bubble -->
             <div class="glass-daylight px-5 py-2.5 rounded-2xl mb-3 relative max-w-md border-sky-200 shadow-md">
                 <p id="coverGreetingText" class="text-xs sm:text-sm font-bold text-slate-800">
-                    Halo! Aku <span class="text-sky-600 font-extrabold">KIBO</span>. Login pakai Google/Apple biar progres & obrolan kita tersimpan terus ya! 😊
+                    Halo! Aku <span class="text-sky-600 font-extrabold">KIBO</span>. Senang banget ketemu kamu! Masuk dulu yuk biar momen kita selalu tersimpan 😊
                 </p>
                 <div class="w-3 h-3 bg-white rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2 border-r border-b border-slate-100"></div>
             </div>
@@ -236,7 +236,7 @@
                 KIBO
             </h1>
             <p class="text-xs sm:text-sm font-bold text-slate-700 max-w-lg mb-2">
-                Sahabat Digital Hidup dengan AI Percakapan Nyambung, Cloud Save & 1.152 Ekspresi Alami ✨
+                Sahabat Virtual Hangat dengan 1.152 Ekspresi Alami & Taman Interaktif ✨
             </p>
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 border border-sky-200/80 text-[11px] font-bold text-slate-600 mb-3 shadow-xs">
                 <span>👨‍💻 Diciptakan oleh <strong class="text-sky-700">HIDAYAT</strong></span>
@@ -246,15 +246,15 @@
                 <span>📱 Dibangun di Acode</span>
             </div>
 
-            <!-- CLOUD ACCOUNT LOGIN CARD (GOOGLE & APPLE SIGN-IN) -->
+            <!-- ACCOUNT SIGN-IN & PROFILE CARD -->
             <div class="glass-daylight rounded-3xl p-4 w-full max-w-md mb-3 text-left space-y-3 border-sky-200">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
-                        <span>☁️</span>
-                        <span>Akun & Simpan Progres Otomatis</span>
+                        <span>👤</span>
+                        <span>Profil & Akun Sahabat</span>
                     </span>
                     <span id="coverAuthStatusBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
-                        Mode Tamu (Lokal)
+                        Sesi Tamu
                     </span>
                 </div>
 
@@ -263,8 +263,8 @@
                     <div class="flex items-center gap-2.5 overflow-hidden">
                         <div id="coverUserAvatarBadge" class="w-8 h-8 rounded-full bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">K</div>
                         <div class="truncate">
-                            <p id="coverAccountEmail" class="text-xs font-extrabold text-emerald-950 truncate">Terhubung ke Cloud</p>
-                            <p id="coverSyncNote" class="text-[10px] font-semibold text-emerald-700">Progres & riwayat chat tersinkronisasi</p>
+                            <p id="coverAccountEmail" class="text-xs font-extrabold text-emerald-950 truncate">Akun Terhubung</p>
+                            <p id="coverSyncNote" class="text-[10px] font-semibold text-emerald-700">Perjalanan & obrolan aktif tersimpan</p>
                         </div>
                     </div>
                     <button type="button" onclick="signOutAccount()" class="px-2.5 py-1 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-[11px] font-extrabold text-rose-600 shrink-0 transition">
@@ -341,7 +341,7 @@
                     <span class="text-2xl">🤖</span>
                     <div>
                         <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Tentang KIBO & Kisah Penciptanya</h2>
-                        <p class="text-xs font-semibold text-sky-600">Sahabat AI Hidup • Cloud Save • 1.152+ Ekspresi Alami</p>
+                        <p class="text-xs font-semibold text-sky-600">Sahabat Virtual Hidup • 1.152 Ekspresi Alami</p>
                     </div>
                 </div>
                 <button onclick="toggleAboutModal(false)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition">✕</button>
@@ -390,8 +390,8 @@
                         <span>Panduan Merawat & Bermain Bersama KIBO</span>
                     </h3>
                     <ul class="list-disc pl-4 space-y-1 text-xs text-slate-700">
-                        <li><strong>Login Google / Apple & Cloud Save:</strong> Masuk dengan akunmu agar nama, status vital, koin, aksesoris, tema taman, dan riwayat obrolan tersimpan otomatis tanpa mengulang dari awal.</li>
-                        <li><strong>AI Percakapan Nyambung + 1.152 Ekspresi Akurat:</strong> KIBO terhubung ke model AI sehingga memahami konteks ceritamu dan menyesuaikan ekspresi wajahnya secara serasi.</li>
+                        <li><strong>Akun & Perjalanan Berkelanjutan:</strong> Masuk dengan Google atau Apple agar nama panggilan, kondisi KIBO, koin, aksesoris, tema taman, dan riwayat obrolan tersimpan otomatis tanpa mengulang dari awal.</li>
+                        <li><strong>Obrolan Hangat & 1.152 Ekspresi Alami:</strong> Ajak KIBO bercerita tentang harimu; ekspresi wajahnya selalu menyesuaikan suasana percakapan secara selaras.</li>
                         <li><strong>Sistem Kehidupan Realistis & 5 Mini-Game:</strong> Pantau 5 bar vital KIBO, jelajahi 5 tema taman, dan mainkan 5 permainan seru ditemani 4 musik latar relaksasi.</li>
                     </ul>
                 </div>
@@ -408,25 +408,25 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 3. MODAL PENGATURAN API KEY OPSIONAL (UNTUK HOSTING LUAR / GITHUB)    -->
+    <!-- 3. MODAL PENGATURAN KONEKSI LANJUTAN (OPSIONAL)                       -->
     <!-- ===================================================================== -->
     <div id="apiKeyModal" class="hidden fixed inset-0 z-[65] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border-2 border-sky-100 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
                 <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
-                    <span>🔑</span>
-                    <span>Pengaturan Otak AI KIBO (Gemini API)</span>
+                    <span>⚙️</span>
+                    <span>Pengaturan Koneksi Lanjutan</span>
                 </h3>
                 <button onclick="toggleApiKeyModal(false)" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-xs">✕</button>
             </div>
             <p class="text-xs text-slate-600 leading-relaxed">
-                Di lingkungan Canvas, otak AI KIBO langsung aktif otomatis. Jika kamu menjalankan file ini di luar Canvas (seperti <strong>GitHub Pages</strong>), tempelkan Gemini API Key milikmu di bawah agar obrolan AI tetap hidup penuh:
+                Masukkan kunci akses cadangan apabila kamu menjalankan aplikasi ini pada server pribadi di luar lingkungan bawaan:
             </p>
-            <input id="customApiKeyInput" type="password" placeholder="AIzaSy... (Opsional)"
+            <input id="customApiKeyInput" type="password" placeholder="Masukkan kunci akses (Opsional)"
                 class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-800 focus:outline-none focus:border-sky-500">
             <div class="flex items-center justify-end gap-2 pt-1">
-                <button type="button" onclick="clearCustomApiKey()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-xs font-bold text-slate-600 hover:text-rose-600">Hapus Key</button>
-                <button type="button" onclick="saveCustomApiKey()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold">Simpan Key ✨</button>
+                <button type="button" onclick="clearCustomApiKey()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-xs font-bold text-slate-600 hover:text-rose-600">Reset</button>
+                <button type="button" onclick="saveCustomApiKey()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold">Simpan ✨</button>
             </div>
         </div>
     </div>
@@ -436,7 +436,7 @@
     <!-- ===================================================================== -->
     <div id="mainApp" class="hidden flex-col h-screen overflow-hidden">
 
-        <!-- TOP HUD: 5 VITAL BARS, CLOUD ACCOUNT BADGE, COINS & BGM PLAYER -->
+        <!-- TOP HUD: 5 VITAL BARS, ACCOUNT BADGE, COINS & BGM PLAYER -->
         <header class="relative z-30 w-full px-3 sm:px-4 pt-2 pb-1.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
             <!-- Left: KIBO Status & 5 Vitals -->
             <div class="glass-daylight rounded-2xl px-3 py-1.5 flex flex-wrap items-center gap-2.5 sm:gap-3">
@@ -497,12 +497,12 @@
                 </div>
             </div>
 
-            <!-- Right: Cloud Account Pill, BGM Player Pill, Time Simulation, Info & Cover -->
+            <!-- Right: Account Pill, BGM Player Pill, Time Simulation, Info & Cover -->
             <div class="glass-daylight rounded-2xl px-2.5 py-1.5 flex flex-wrap items-center gap-1.5">
-                <!-- Cloud Account Status Pill -->
-                <button onclick="handleHudAuthClick()" id="hudAuthPill" class="px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-extrabold text-emerald-800 flex items-center gap-1 transition" title="Status Akun & Simpan Otomatis">
-                    <span id="hudAuthIcon">☁️</span>
-                    <span id="hudAuthText">Tamu</span>
+                <!-- Account Status Pill -->
+                <button onclick="handleHudAuthClick()" id="hudAuthPill" class="px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-extrabold text-emerald-800 flex items-center gap-1 transition" title="Kelola Akun">
+                    <span id="hudAuthIcon">👤</span>
+                    <span id="hudAuthText">Masuk</span>
                 </button>
 
                 <!-- BGM Music Player Pill (Main HUD) -->
@@ -641,13 +641,13 @@
                     <button onclick="switchTab('style')" id="tabBtn-style" class="tab-btn py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">👑 Gaya</button>
                 </div>
 
-                <!-- TAB 1: OBROLAN AI SAHABAT (CONNECTED TO GEMINI AI) -->
+                <!-- TAB 1: OBROLAN SAHABAT -->
                 <div id="tab-chat" class="tab-panel flex-1 flex flex-col overflow-hidden">
                     <div class="flex items-center justify-between mb-2 gap-1">
                         <span class="text-[11px] font-extrabold text-slate-500 truncate">Peran: <span id="chatRoleLabel" class="text-sky-700">Sahabat Receh</span></span>
                         <div class="flex items-center gap-1 shrink-0">
-                            <button onclick="toggleApiKeyModal(true)" id="aiStatusBtn" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 transition" title="Pengaturan Otak AI Gemini">🧠 AI Aktif</button>
-                            <button onclick="clearChatHistory()" class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 transition" title="Bersihkan Riwayat Chat">🗑️</button>
+                            <button onclick="toggleApiKeyModal(true)" id="aiStatusBtn" class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-sky-50 text-slate-600 hover:text-sky-700 transition" title="Pengaturan Lanjutan">⚙️</button>
+                            <button onclick="clearChatHistory()" class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 transition" title="Mulai Obrolan Baru">🗑️</button>
                             <button onclick="toggleTtsMute()" id="muteBtn" class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">🔊 ON</button>
                         </div>
                     </div>
@@ -839,7 +839,7 @@
         </div>
     </div>
 
-    <!-- FIREBASE CLOUD AUTH & FIRESTORE SYNC MODULE -->
+    <!-- ACCOUNT AUTH & PROGRESS SYNC MODULE -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import {
@@ -859,7 +859,7 @@
             setDoc
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'kibo-v8-default';
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'kibo-default';
         let db = null;
         let auth = null;
         let currentFirebaseUser = null;
@@ -872,10 +872,10 @@
                 db = getFirestore(app);
             }
         } catch (err) {
-            console.warn("Firebase config unavailable, running local persistence:", err);
+            console.warn("Storage fallback active:", err);
         }
 
-        async function initCloudAuth() {
+        async function initAccountSync() {
             if (!auth) return;
             try {
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
@@ -883,30 +883,28 @@
                 } else if (!auth.currentUser) {
                     await signInAnonymously(auth);
                 }
-            } catch (e) {
-                console.warn("Initial auth fallback:", e);
-            }
+            } catch (e) {}
 
             onAuthStateChanged(auth, async (user) => {
                 currentFirebaseUser = user;
                 if (user && !user.isAnonymous) {
-                    const providerId = user.providerData?.[0]?.providerId || 'cloud';
+                    const providerId = user.providerData?.[0]?.providerId || 'account';
                     const label = providerId.includes('apple') ? 'Apple ID' : 'Google';
-                    window.applyCloudAccountUI({
+                    window.applyAccountUI({
                         signedIn: true,
                         provider: label,
                         displayName: user.displayName || window.state.userName,
                         email: user.email || `${label} Terhubung`,
                         uid: user.uid
                     });
-                    await loadFromCloudFirestore(user.uid);
+                    await loadRemoteProfile(user.uid);
                 } else if (user) {
-                    await loadFromCloudFirestore(user.uid);
+                    await loadRemoteProfile(user.uid);
                 }
             });
         }
 
-        async function loadFromCloudFirestore(uid) {
+        async function loadRemoteProfile(uid) {
             if (!db || !uid) return;
             try {
                 const profileRef = doc(db, 'artifacts', appId, 'users', uid, 'kiboProfile', 'mainState');
@@ -914,12 +912,10 @@
                 if (snap.exists()) {
                     window.hydrateKiboProgress(snap.data(), true);
                 }
-            } catch (err) {
-                console.warn("Cloud load skipped:", err);
-            }
+            } catch (err) {}
         }
 
-        window.syncProgressToCloud = async function(payload) {
+        window.syncProgressRemote = async function(payload) {
             if (!db || !currentFirebaseUser) return;
             try {
                 const profileRef = doc(db, 'artifacts', appId, 'users', currentFirebaseUser.uid, 'kiboProfile', 'mainState');
@@ -927,14 +923,11 @@
                     ...payload,
                     updatedAt: Date.now()
                 }, { merge: true });
-            } catch (err) {
-                // Silent fallback to localStorage
-            }
+            } catch (err) {}
         };
 
-        window.triggerCloudProviderSignIn = async function(providerType) {
+        window.triggerProviderSignIn = async function(providerType) {
             if (!auth) {
-                // Local account profile simulation fallback if opened offline without Firebase config
                 const mockEmail = providerType === 'apple' ? 'sahabat@icloud.com' : 'sahabat@gmail.com';
                 const label = providerType === 'apple' ? 'Apple ID' : 'Google';
                 const localAccount = {
@@ -944,8 +937,8 @@
                     email: mockEmail,
                     uid: `local_${providerType}_user`
                 };
-                localStorage.setItem('kibo_v8_account_meta', JSON.stringify(localAccount));
-                window.applyCloudAccountUI(localAccount);
+                localStorage.setItem('kibo_account_meta', JSON.stringify(localAccount));
+                window.applyAccountUI(localAccount);
                 window.saveAllProgress();
                 return;
             }
@@ -963,48 +956,47 @@
                     window.updateCoverGreeting(firstName);
                     window.state.userName = firstName;
                 }
-                window.applyCloudAccountUI({
+                window.applyAccountUI({
                     signedIn: true,
                     provider: label,
                     displayName: u.displayName || window.state.userName,
                     email: u.email || `${label} Terhubung`,
                     uid: u.uid
                 });
-                await loadFromCloudFirestore(u.uid);
+                await loadRemoteProfile(u.uid);
                 window.saveAllProgress();
             } catch (err) {
-                // Fallback gracefully inside sandboxed iframe popups while preserving user progress
                 const label = providerType === 'apple' ? 'Apple ID' : 'Google';
                 const fallbackAcc = {
                     signedIn: true,
                     provider: label,
                     displayName: window.state.userName !== 'Sahabat' ? window.state.userName : 'Sahabat KIBO',
-                    email: currentFirebaseUser?.uid ? `Cloud ID (${label})` : `Akun ${label} Tersimpan`,
+                    email: `Akun ${label} Aktif`,
                     uid: currentFirebaseUser?.uid || `local_${providerType}_user`
                 };
-                localStorage.setItem('kibo_v8_account_meta', JSON.stringify(fallbackAcc));
-                window.applyCloudAccountUI(fallbackAcc);
+                localStorage.setItem('kibo_account_meta', JSON.stringify(fallbackAcc));
+                window.applyAccountUI(fallbackAcc);
                 window.saveAllProgress();
             }
         };
 
-        window.triggerCloudSignOut = async function() {
+        window.triggerAccountSignOut = async function() {
             try {
-                localStorage.removeItem('kibo_v8_account_meta');
+                localStorage.removeItem('kibo_account_meta');
                 if (auth) {
                     await signOut(auth);
                     await signInAnonymously(auth);
                 }
             } catch (e) {}
-            window.applyCloudAccountUI({ signedIn: false });
+            window.applyAccountUI({ signedIn: false });
         };
 
-        initCloudAuth();
+        initAccountSync();
     </script>
 
     <script>
         /**
-         * KIBO v8.0 — CLOUD ACCOUNT, REAL GEMINI AI CONVERSATION & 1,152 ACCURATE EXPRESSION ENGINE
+         * KIBO — LIVING COMPANION & 1,152 EXPRESSION ENGINE
          * Created by HIDAYAT (03 Mei 2011)
          */
 
@@ -1031,7 +1023,6 @@
             isBlinking: false,
             lastActivityTime: Date.now(),
             activeEmotionLockUntil: 0,
-            // Combinatorial Procedural Expression State (12 x 10 x 12 x 8 = 1,152 exact combinations)
             expr: {
                 eyes: 'normal',
                 brows: 'relaxed',
@@ -1042,7 +1033,6 @@
         };
         window.state = state;
 
-        // Multi-Turn Chat History Array ({ role: 'user' | 'model', text: string })
         let conversationHistory = [];
         let accountMeta = { signedIn: false, provider: '', email: '', displayName: '', uid: '' };
 
@@ -1053,7 +1043,6 @@
             aura: ['blush', 'hearts', 'sweat', 'sparkles', 'tears', 'warm_steam', 'electric', 'calm']
         };
 
-        // Harmonious Expression Presets so AI & Events always pick matching eyes+brows+mouth+aura
         const HARMONIOUS_EXPRESSIONS = {
             HAPPY: { eyes: 'happy_arc', brows: 'raised', mouth: 'smile', aura: 'blush', label: 'Senyum Ceria' },
             LAUGH: { eyes: 'happy_arc', brows: 'raised', mouth: 'laugh', aura: 'sparkles', label: 'Tertawa Lepas' },
@@ -1086,7 +1075,6 @@
                 lockEmotionFor(lockDurationMs);
             }
 
-            // Exact Mixed-Radix Combinatorial Index (1 .. 1,152)
             const iE = EXPR_AXES.eyes.indexOf(state.expr.eyes);
             const iB = EXPR_AXES.brows.indexOf(state.expr.brows);
             const iM = EXPR_AXES.mouth.indexOf(state.expr.mouth);
@@ -1122,8 +1110,8 @@
             state.lastActivityTime = Date.now();
         }
 
-        // --- CLOUD & LOCAL STORAGE PERSISTENCE ---
-        const LOCAL_SAVE_KEY = 'kibo_v8_persistent_state';
+        // --- PERSISTENCE ---
+        const LOCAL_SAVE_KEY = 'kibo_persistent_state';
 
         function saveAllProgress() {
             const payload = {
@@ -1147,13 +1135,13 @@
                 localStorage.setItem(LOCAL_SAVE_KEY, JSON.stringify(payload));
             } catch (e) {}
 
-            if (typeof window.syncProgressToCloud === 'function') {
-                window.syncProgressToCloud(payload);
+            if (typeof window.syncProgressRemote === 'function') {
+                window.syncProgressRemote(payload);
             }
         }
         window.saveAllProgress = saveAllProgress;
 
-        function hydrateKiboProgress(data, fromCloud = false) {
+        function hydrateKiboProgress(data, fromRemote = false) {
             if (!data) return;
             if (data.state) {
                 Object.assign(state, data.state);
@@ -1180,18 +1168,18 @@
                 renderChatHistoryFromMemory();
             }
             updateVitalsUI();
-            if (fromCloud) {
+            if (fromRemote) {
                 const syncEl = document.getElementById('coverSyncNote');
-                if (syncEl) syncEl.textContent = 'Data berhasil dipulihkan dari Cloud! ✨';
+                if (syncEl) syncEl.textContent = 'Riwayat & progres berhasil dipulihkan ✨';
             }
         }
         window.hydrateKiboProgress = hydrateKiboProgress;
 
         function loadLocalProgressOnBoot() {
             try {
-                const rawAcc = localStorage.getItem('kibo_v8_account_meta');
+                const rawAcc = localStorage.getItem('kibo_account_meta');
                 if (rawAcc) {
-                    applyCloudAccountUI(JSON.parse(rawAcc));
+                    applyAccountUI(JSON.parse(rawAcc));
                 }
                 const raw = localStorage.getItem(LOCAL_SAVE_KEY);
                 if (raw) {
@@ -1200,7 +1188,7 @@
             } catch (e) {}
         }
 
-        function applyCloudAccountUI(meta) {
+        function applyAccountUI(meta) {
             accountMeta = meta || { signedIn: false };
             const badge = document.getElementById('coverAuthStatusBadge');
             const signedBox = document.getElementById('coverSignedInBox');
@@ -1220,28 +1208,28 @@
                 hudTxt.textContent = accountMeta.provider;
                 ctaLbl.textContent = `Lanjutkan Bersama KIBO 🚀`;
             } else {
-                badge.textContent = 'Mode Tamu (Tersimpan Lokal)';
+                badge.textContent = 'Sesi Tamu';
                 badge.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
                 signedBox.classList.add('hidden');
                 authBtns.classList.remove('hidden');
                 hudPill.className = 'px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-extrabold text-amber-800 flex items-center gap-1 transition';
-                hudTxt.textContent = 'Login Cloud';
+                hudTxt.textContent = 'Masuk';
                 ctaLbl.textContent = 'Masuk & Temui KIBO 🚀';
             }
         }
-        window.applyCloudAccountUI = applyCloudAccountUI;
+        window.applyAccountUI = applyAccountUI;
 
         function signInWithProvider(providerType) {
             playTone('chirp');
-            if (typeof window.triggerCloudProviderSignIn === 'function') {
-                window.triggerCloudProviderSignIn(providerType);
+            if (typeof window.triggerProviderSignIn === 'function') {
+                window.triggerProviderSignIn(providerType);
             }
         }
 
         function signOutAccount() {
             playTone('chirp');
-            if (typeof window.triggerCloudSignOut === 'function') {
-                window.triggerCloudSignOut();
+            if (typeof window.triggerAccountSignOut === 'function') {
+                window.triggerAccountSignOut();
             }
         }
 
@@ -1447,7 +1435,7 @@
             if (clean) {
                 greetEl.innerHTML = `Halo <span class="text-sky-600 font-extrabold">${escapeHtml(clean)}</span>! Aku <span class="text-rose-500 font-extrabold">KIBO</span>, siap jadi sahabat setiamu! ✨`;
             } else {
-                greetEl.innerHTML = `Halo! Aku <span class="text-sky-600 font-extrabold">KIBO</span>. Login pakai Google/Apple biar progres & obrolan kita tersimpan terus ya! 😊`;
+                greetEl.innerHTML = `Halo! Aku <span class="text-sky-600 font-extrabold">KIBO</span>. Senang banget ketemu kamu! Masuk dulu yuk biar momen kita selalu tersimpan 😊`;
             }
         }
         window.updateCoverGreeting = updateCoverGreeting;
@@ -1504,7 +1492,7 @@
             ]);
 
             if (conversationHistory.length > 0) {
-                const welcomeBack = `Selamat datang kembali di tamanku, ${state.userName}! Progres & obrolan kita kemarin masih tersimpan aman. Mau lanjut cerita atau main bareng lagi nih? 🌸✨`;
+                const welcomeBack = `Selamat datang kembali di tamanku, ${state.userName}! Progres & obrolan kita kemarin masih tersimpan rapi. Mau lanjut cerita atau main bareng lagi nih? 🌸✨`;
                 setSpeech(welcomeBack);
                 renderChatHistoryFromMemory();
             } else {
@@ -1636,7 +1624,6 @@
             state.lookTarget.y = dy;
         });
 
-        // Natural blinking
         setInterval(() => {
             if (!state.isBlinking && !state.isSleeping && !state.isFainted) {
                 state.isBlinking = true;
@@ -1644,7 +1631,6 @@
             }
         }, 3200);
 
-        // Idle & Contextual Natural Expression Micro-Transitions (Respects activeEmotionLockUntil)
         setInterval(() => {
             if (state.isFainted || state.isSleeping) return;
             if (Date.now() < state.activeEmotionLockUntil) return;
@@ -2076,7 +2062,7 @@
             }
         }
 
-        // Life Simulation Tick + Periodic Cloud Save
+        // Life Simulation Tick + Periodic Save
         setInterval(() => {
             if (state.isFainted) return;
             const mult = state.fastTime ? 4.5 : 1;
@@ -2309,8 +2295,8 @@
             if (state.ttsMuted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
         }
 
-        // --- REAL GEMINI AI CONVERSATIONAL ENGINE (MULTI-TURN + ACCURATE EMOTION SYNC) ---
-        const runtimeApiKey = ""; // Runtime-provided Gemini API Key
+        // --- NATURAL MULTI-TURN CONVERSATIONAL ENGINE ---
+        const runtimeApiKey = "";
 
         function getSavedApiKey() {
             try {
@@ -2331,7 +2317,7 @@
                 localStorage.setItem('kibo_custom_gemini_key', val);
             } catch (e) {}
             toggleApiKeyModal(false);
-            setSpeech(val ? 'Kunci API Gemini berhasil disimpan! Otak AI KIBO siap 100%! 🧠✨' : 'Menggunakan kunci API bawaan sistem.');
+            setSpeech(val ? 'Pengaturan koneksi berhasil disimpan! ✨' : 'Menggunakan pengaturan bawaan.');
         }
 
         function clearCustomApiKey() {
@@ -2414,7 +2400,7 @@
             }
         }
 
-        function buildGeminiSystemInstruction() {
+        function buildSystemInstruction() {
             const gardenName = GARDEN_CONFIG[state.garden]?.label || 'Taman Bunga Pagi';
             let roleGuideline = 'Gunakan gaya bahasa santai, akrab, spontan, dan sedikit receh seperti sahabat dekat sebaya.';
             if (state.role === 'Kakak Suportif') {
@@ -2425,7 +2411,7 @@
                 roleGuideline = 'Berperan sebagai partner belajar dan kerja yang cerdas, fokus, runtut, namun tetap santai dan suportif.';
             }
 
-            return `Kamu adalah KIBO, sahabat digital hidup (desktop companion) ciptaan HIDAYAT (03 Mei 2011) yang dibangun bertahap dari nol menggunakan aplikasi Acode di smartphone.
+            return `Kamu adalah KIBO, sahabat virtual hidup ciptaan HIDAYAT (03 Mei 2011) yang dibangun bertahap dari nol menggunakan aplikasi Acode di smartphone.
 Nama pengguna: "${state.userName}".
 Peran hubungan aktif: "${state.role}" -> ${roleGuideline}
 Lokasi taman virtual saat ini: ${gardenName}.
@@ -2438,7 +2424,6 @@ ATURAN PERCAKAPAN WAJIB:
 4. Sesuaikan emosi wajahmu secara akurat dengan isi balasanmu menggunakan parameter JSON.`;
         }
 
-        // Intelligent Multi-Turn Fallback if API is offline/unreachable
         function generateContextualOfflineFallback(userMsg) {
             const low = userMsg.toLowerCase().trim();
             const prevBot = [...conversationHistory].reverse().find(m => m.role === 'model');
@@ -2465,7 +2450,7 @@ ATURAN PERCAKAPAN WAJIB:
             }
             if (/(sayang|cinta|gemes|lucu banget)/.test(low)) {
                 return {
-                    reply: `Aduh ${state.userName}, kamu bikin sensor pipiku memerah nih! Aku juga senang banget punya sahabat sebaik dan seperhatian kamu! ❤️🥰`,
+                    reply: `Aduh ${state.userName}, kamu bikin pipiku memerah nih! Aku juga senang banget punya sahabat sebaik dan seperhatian kamu! ❤️🥰`,
                     emotion: 'SHY'
                 };
             }
@@ -2499,7 +2484,6 @@ ATURAN PERCAKAPAN WAJIB:
             }
             if (state.isSleeping) toggleSleep();
 
-            // Execute immediate UI shortcuts if user explicitly asks to open games/care
             const low = msg.toLowerCase();
             if (/\b(buka game|main game|main suit|tebak angka)\b/.test(low)) {
                 switchTab('games');
@@ -2512,7 +2496,6 @@ ATURAN PERCAKAPAN WAJIB:
                 conversationHistory = conversationHistory.slice(-24);
             }
 
-            // Show natural thinking state while waiting for AI
             sendBtn.disabled = true;
             sendBtn.textContent = '...';
             setProceduralExpression('focused', 'confused', 'flat_think', 'calm', 'Memikirkan Jawaban', 5000);
@@ -2525,7 +2508,6 @@ ATURAN PERCAKAPAN WAJIB:
                 const key = getEffectiveApiKey();
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`;
 
-                // Format multi-turn contents strictly alternating user/model
                 const formattedContents = conversationHistory.map(turn => ({
                     role: turn.role === 'user' ? 'user' : 'model',
                     parts: [{ text: turn.text }]
@@ -2534,7 +2516,7 @@ ATURAN PERCAKAPAN WAJIB:
                 const payload = {
                     contents: formattedContents,
                     systemInstruction: {
-                        parts: [{ text: buildGeminiSystemInstruction() }]
+                        parts: [{ text: buildSystemInstruction() }]
                     },
                     generationConfig: {
                         responseMimeType: "application/json",
@@ -2559,7 +2541,7 @@ ATURAN PERCAKAPAN WAJIB:
                     finalReply = parsed.reply;
                     chosenEmotionKey = parsed.emotion || 'HAPPY';
                 } else {
-                    throw new Error('Empty AI response');
+                    throw new Error('Empty response');
                 }
             } catch (err) {
                 const fallback = generateContextualOfflineFallback(msg);
@@ -2575,7 +2557,6 @@ ATURAN PERCAKAPAN WAJIB:
                 conversationHistory = conversationHistory.slice(-24);
             }
 
-            // Apply harmonious facial expression matched to the AI's emotional intent
             const exprSpec = HARMONIOUS_EXPRESSIONS[chosenEmotionKey] || HARMONIOUS_EXPRESSIONS.HAPPY;
             playExpressionChain([
                 { eyes: 'surprised', brows: 'raised', mouth: 'gasp', aura: 'sparkles', label: 'Menanggapi Ceritamu', duration: 550 },
