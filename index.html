@@ -859,7 +859,7 @@
             setDoc
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'kibo-default';
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'kibo-v8-default';
         let db = null;
         let auth = null;
         let currentFirebaseUser = null;
@@ -872,10 +872,10 @@
                 db = getFirestore(app);
             }
         } catch (err) {
-            console.warn("Storage fallback active:", err);
+            console.warn("Firebase config unavailable, running local persistence:", err);
         }
 
-        async function initAccountSync() {
+        async function initCloudAuth() {
             if (!auth) return;
             try {
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
@@ -883,7 +883,9 @@
                 } else if (!auth.currentUser) {
                     await signInAnonymously(auth);
                 }
-            } catch (e) {}
+            } catch (e) {
+                console.warn("Initial auth fallback:", e);
+            }
 
             onAuthStateChanged(auth, async (user) => {
                 currentFirebaseUser = user;
@@ -991,7 +993,7 @@
             window.applyAccountUI({ signedIn: false });
         };
 
-        initAccountSync();
+        initCloudAuth();
     </script>
 
     <script>
@@ -1023,6 +1025,7 @@
             isBlinking: false,
             lastActivityTime: Date.now(),
             activeEmotionLockUntil: 0,
+            // Combinatorial Procedural Expression State (12 x 10 x 12 x 8 = 1,152 exact combinations)
             expr: {
                 eyes: 'normal',
                 brows: 'relaxed',
@@ -1033,6 +1036,7 @@
         };
         window.state = state;
 
+        // Multi-Turn Chat History Array ({ role: 'user' | 'model', text: string })
         let conversationHistory = [];
         let accountMeta = { signedIn: false, provider: '', email: '', displayName: '', uid: '' };
 
@@ -1043,6 +1047,7 @@
             aura: ['blush', 'hearts', 'sweat', 'sparkles', 'tears', 'warm_steam', 'electric', 'calm']
         };
 
+        // Harmonious Expression Presets so AI & Events always pick matching eyes+brows+mouth+aura
         const HARMONIOUS_EXPRESSIONS = {
             HAPPY: { eyes: 'happy_arc', brows: 'raised', mouth: 'smile', aura: 'blush', label: 'Senyum Ceria' },
             LAUGH: { eyes: 'happy_arc', brows: 'raised', mouth: 'laugh', aura: 'sparkles', label: 'Tertawa Lepas' },
@@ -1075,6 +1080,7 @@
                 lockEmotionFor(lockDurationMs);
             }
 
+            // Exact Mixed-Radix Combinatorial Index (1 .. 1,152)
             const iE = EXPR_AXES.eyes.indexOf(state.expr.eyes);
             const iB = EXPR_AXES.brows.indexOf(state.expr.brows);
             const iM = EXPR_AXES.mouth.indexOf(state.expr.mouth);
@@ -1492,7 +1498,7 @@
             ]);
 
             if (conversationHistory.length > 0) {
-                const welcomeBack = `Selamat datang kembali di tamanku, ${state.userName}! Progres & obrolan kita kemarin masih tersimpan rapi. Mau lanjut cerita atau main bareng lagi nih? 🌸✨`;
+                const welcomeBack = `Selamat datang kembali di tamanku, ${state.userName}! Progres & obrolan kita kemarin masih tersimpan aman. Mau lanjut cerita atau main bareng lagi nih? 🌸✨`;
                 setSpeech(welcomeBack);
                 renderChatHistoryFromMemory();
             } else {
@@ -1624,6 +1630,7 @@
             state.lookTarget.y = dy;
         });
 
+        // Natural blinking
         setInterval(() => {
             if (!state.isBlinking && !state.isSleeping && !state.isFainted) {
                 state.isBlinking = true;
@@ -1631,6 +1638,7 @@
             }
         }, 3200);
 
+        // Idle & Contextual Natural Expression Micro-Transitions (Respects activeEmotionLockUntil)
         setInterval(() => {
             if (state.isFainted || state.isSleeping) return;
             if (Date.now() < state.activeEmotionLockUntil) return;
@@ -2062,7 +2070,7 @@
             }
         }
 
-        // Life Simulation Tick + Periodic Save
+        // Life Simulation Tick + Periodic Cloud Save
         setInterval(() => {
             if (state.isFainted) return;
             const mult = state.fastTime ? 4.5 : 1;
@@ -2450,7 +2458,7 @@ ATURAN PERCAKAPAN WAJIB:
             }
             if (/(sayang|cinta|gemes|lucu banget)/.test(low)) {
                 return {
-                    reply: `Aduh ${state.userName}, kamu bikin pipiku memerah nih! Aku juga senang banget punya sahabat sebaik dan seperhatian kamu! ❤️🥰`,
+                    reply: `Aduh ${state.userName}, kamu bikin sensor pipiku memerah nih! Aku juga senang banget punya sahabat sebaik dan seperhatian kamu! ❤️🥰`,
                     emotion: 'SHY'
                 };
             }
@@ -2484,6 +2492,7 @@ ATURAN PERCAKAPAN WAJIB:
             }
             if (state.isSleeping) toggleSleep();
 
+            // Execute immediate UI shortcuts if user explicitly asks to open games/care
             const low = msg.toLowerCase();
             if (/\b(buka game|main game|main suit|tebak angka)\b/.test(low)) {
                 switchTab('games');
@@ -2496,6 +2505,7 @@ ATURAN PERCAKAPAN WAJIB:
                 conversationHistory = conversationHistory.slice(-24);
             }
 
+            // Show natural thinking state while waiting for AI
             sendBtn.disabled = true;
             sendBtn.textContent = '...';
             setProceduralExpression('focused', 'confused', 'flat_think', 'calm', 'Memikirkan Jawaban', 5000);
@@ -2508,6 +2518,7 @@ ATURAN PERCAKAPAN WAJIB:
                 const key = getEffectiveApiKey();
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`;
 
+                // Format multi-turn contents strictly alternating user/model
                 const formattedContents = conversationHistory.map(turn => ({
                     role: turn.role === 'user' ? 'user' : 'model',
                     parts: [{ text: turn.text }]
@@ -2541,7 +2552,7 @@ ATURAN PERCAKAPAN WAJIB:
                     finalReply = parsed.reply;
                     chosenEmotionKey = parsed.emotion || 'HAPPY';
                 } else {
-                    throw new Error('Empty response');
+                    throw new Error('Empty AI response');
                 }
             } catch (err) {
                 const fallback = generateContextualOfflineFallback(msg);
@@ -2557,6 +2568,7 @@ ATURAN PERCAKAPAN WAJIB:
                 conversationHistory = conversationHistory.slice(-24);
             }
 
+            // Apply harmonious facial expression matched to the AI's emotional intent
             const exprSpec = HARMONIOUS_EXPRESSIONS[chosenEmotionKey] || HARMONIOUS_EXPRESSIONS.HAPPY;
             playExpressionChain([
                 { eyes: 'surprised', brows: 'raised', mouth: 'gasp', aura: 'sparkles', label: 'Menanggapi Ceritamu', duration: 550 },
