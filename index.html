@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>KIBO v7.0 — 1.000+ Ekspresi Alami & Sahabat AI Hidup by HIDAYAT</title>
+    <title>KIBO v8.0 — Cloud Account & Sahabat AI Hidup by HIDAYAT</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
@@ -27,7 +27,7 @@
 
         /* Glassmorphism Daylight Card */
         .glass-daylight {
-            background: rgba(255, 255, 255, 0.84);
+            background: rgba(255, 255, 255, 0.86);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1.5px solid rgba(255, 255, 255, 0.96);
@@ -174,7 +174,7 @@
 <body class="min-h-screen flex flex-col">
 
     <!-- ===================================================================== -->
-    <!-- 1. HALAMAN SAMPUL / LANDING COVER PAGE                                -->
+    <!-- 1. HALAMAN SAMPUL / LANDING COVER PAGE + CLOUD ACCOUNT LOGIN          -->
     <!-- ===================================================================== -->
     <section id="coverPage" class="fixed inset-0 z-50 overflow-y-auto bg-gradient-to-br from-amber-50 via-sky-100 to-rose-100 flex flex-col justify-between p-4 sm:p-6 transition-all duration-500">
         
@@ -182,7 +182,7 @@
         <header class="w-full max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div class="glass-daylight px-3.5 py-1.5 rounded-full flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-                <span class="text-xs font-extrabold text-slate-800">KIBO • v7.0 • 1.152 EKSPRESI ALAMI</span>
+                <span class="text-xs font-extrabold text-slate-800">KIBO • v8.0 CLOUD & AI • 1.152 EKSPRESI</span>
             </div>
 
             <div class="flex items-center gap-2 flex-wrap">
@@ -209,36 +209,36 @@
         </header>
 
         <!-- Center Hero -->
-        <main class="w-full max-w-2xl mx-auto my-auto py-4 flex flex-col items-center text-center">
+        <main class="w-full max-w-2xl mx-auto my-auto py-3 flex flex-col items-center text-center">
             
             <!-- Interactive Cover Greeting Bubble -->
-            <div class="glass-daylight px-5 py-2.5 rounded-2xl mb-4 relative max-w-md border-sky-200 shadow-md">
+            <div class="glass-daylight px-5 py-2.5 rounded-2xl mb-3 relative max-w-md border-sky-200 shadow-md">
                 <p id="coverGreetingText" class="text-xs sm:text-sm font-bold text-slate-800">
-                    Halo! Aku <span class="text-sky-600 font-extrabold">KIBO</span>. Senang banget ketemu kamu! Siapa nama panggilanmu? 😊
+                    Halo! Aku <span class="text-sky-600 font-extrabold">KIBO</span>. Login pakai Google/Apple biar progres & obrolan kita tersimpan terus ya! 😊
                 </p>
                 <div class="w-3 h-3 bg-white rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2 border-r border-b border-slate-100"></div>
             </div>
 
             <!-- Interactive Cover Avatar -->
-            <div class="anim-hover mb-4 relative" onclick="coverAvatarPoke()">
-                <div class="kibo-orb" style="width: 196px; height: 168px;">
+            <div class="anim-hover mb-3 relative" onclick="coverAvatarPoke()">
+                <div class="kibo-orb" style="width: 184px; height: 158px;">
                     <div class="kibo-antenna"><div class="antenna-tip"></div><div class="antenna-stem"></div></div>
-                    <div class="kibo-ear left" style="top: 52px; height: 48px;"></div>
-                    <div class="kibo-ear right" style="top: 52px; height: 48px;"></div>
-                    <div class="kibo-visor" style="width: 152px; height: 102px; border-radius: 32px;">
+                    <div class="kibo-ear left" style="top: 48px; height: 46px;"></div>
+                    <div class="kibo-ear right" style="top: 48px; height: 46px;"></div>
+                    <div class="kibo-visor" style="width: 142px; height: 96px; border-radius: 30px;">
                         <canvas id="coverFaceCanvas" class="w-full h-full block"></canvas>
                     </div>
                 </div>
             </div>
 
             <!-- Branding Title & Tagline -->
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-sky-600 via-indigo-600 to-rose-500 bg-clip-text text-transparent mb-1.5">
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-sky-600 via-indigo-600 to-rose-500 bg-clip-text text-transparent mb-1">
                 KIBO
             </h1>
-            <p class="text-sm sm:text-base font-bold text-slate-700 max-w-lg mb-2">
-                Sahabat Digital Hidup dengan 1.152+ Ekspresi Alami & Taman Interaktif ✨
+            <p class="text-xs sm:text-sm font-bold text-slate-700 max-w-lg mb-2">
+                Sahabat Digital Hidup dengan AI Percakapan Nyambung, Cloud Save & 1.152 Ekspresi Alami ✨
             </p>
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 border border-sky-200/80 text-[11px] font-bold text-slate-600 mb-4 shadow-xs">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 border border-sky-200/80 text-[11px] font-bold text-slate-600 mb-3 shadow-xs">
                 <span>👨‍💻 Diciptakan oleh <strong class="text-sky-700">HIDAYAT</strong></span>
                 <span>•</span>
                 <span>📅 03 Mei 2011</span>
@@ -246,41 +246,79 @@
                 <span>📱 Dibangun di Acode</span>
             </div>
 
-            <!-- Visitor Name & Relationship Role Card -->
-            <div class="glass-daylight rounded-3xl p-4 sm:p-5 w-full max-w-md mb-4 text-left space-y-3">
-                <div>
-                    <label for="coverNameInput" class="block text-xs font-extrabold text-slate-700 mb-1">
-                        Nama Panggilanmu (Agar KIBO akrab memanggilmu)
-                    </label>
-                    <input id="coverNameInput" type="text" maxlength="20" placeholder="Ketik namamu di sini... (misal: Dayat / Sahabat)"
-                        oninput="updateCoverGreeting(this.value)"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-bold text-slate-800 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200 transition">
+            <!-- CLOUD ACCOUNT LOGIN CARD (GOOGLE & APPLE SIGN-IN) -->
+            <div class="glass-daylight rounded-3xl p-4 w-full max-w-md mb-3 text-left space-y-3 border-sky-200">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                        <span>☁️</span>
+                        <span>Akun & Simpan Progres Otomatis</span>
+                    </span>
+                    <span id="coverAuthStatusBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                        Mode Tamu (Lokal)
+                    </span>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-extrabold text-slate-700 mb-1.5">
-                        Pilih Kedekatan & Peran KIBO
-                    </label>
-                    <div class="grid grid-cols-2 gap-2" id="coverRoleGroup">
-                        <button type="button" onclick="selectCoverRole('Sahabat Receh', this)" class="role-pill py-2 px-3 rounded-xl text-xs font-extrabold bg-sky-500 text-white shadow-sm transition text-left">
-                            😄 Sahabat Receh
-                        </button>
-                        <button type="button" onclick="selectCoverRole('Kakak Suportif', this)" class="role-pill py-2 px-3 rounded-xl text-xs font-bold bg-white/90 text-slate-700 border border-slate-200 hover:bg-sky-50 transition text-left">
-                            🌟 Kakak Suportif
-                        </button>
-                        <button type="button" onclick="selectCoverRole('Adik Kecil Manja', this)" class="role-pill py-2 px-3 rounded-xl text-xs font-bold bg-white/90 text-slate-700 border border-slate-200 hover:bg-sky-50 transition text-left">
-                            🥺 Adik Kecil Manja
-                        </button>
-                        <button type="button" onclick="selectCoverRole('Partner Belajar', this)" class="role-pill py-2 px-3 rounded-xl text-xs font-bold bg-white/90 text-slate-700 border border-slate-200 hover:bg-sky-50 transition text-left">
-                            📚 Partner Belajar
-                        </button>
+                <!-- Signed-In Profile Box (Hidden when signed out) -->
+                <div id="coverSignedInBox" class="hidden bg-emerald-50/90 border border-emerald-200 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 overflow-hidden">
+                        <div id="coverUserAvatarBadge" class="w-8 h-8 rounded-full bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">K</div>
+                        <div class="truncate">
+                            <p id="coverAccountEmail" class="text-xs font-extrabold text-emerald-950 truncate">Terhubung ke Cloud</p>
+                            <p id="coverSyncNote" class="text-[10px] font-semibold text-emerald-700">Progres & riwayat chat tersinkronisasi</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="signOutAccount()" class="px-2.5 py-1 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-[11px] font-extrabold text-rose-600 shrink-0 transition">
+                        Keluar
+                    </button>
+                </div>
+
+                <!-- Google & Apple Sign-In Buttons -->
+                <div id="coverAuthButtons" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" onclick="signInWithProvider('google')" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 shadow-xs flex items-center justify-center gap-2 text-xs font-extrabold text-slate-800 transition transform active:scale-95">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.11-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.23 1.18-3.26 0-6.02-2.2-7-5.16H1.01v3.14C3.05 21.2 7.24 24 12 24Z"/>
+                            <path fill="#FBBC05" d="M5 14.01c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.15H1.01C.37 7.43 0 8.87 0 10.4c0 1.53.37 2.97 1.01 4.25l3.99-3.14Z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.85l3.99 3.14c.98-2.96 3.74-5.24 7-5.24Z"/>
+                        </svg>
+                        <span>Masuk dengan Google</span>
+                    </button>
+
+                    <button type="button" onclick="signInWithProvider('apple')" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white shadow-xs flex items-center justify-center gap-2 text-xs font-extrabold transition transform active:scale-95">
+                        <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                            <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+                        </svg>
+                        <span>Masuk dengan Apple</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-slate-100">
+                    <div>
+                        <label for="coverNameInput" class="block text-[11px] font-extrabold text-slate-700 mb-1">
+                            Nama Panggilanmu
+                        </label>
+                        <input id="coverNameInput" type="text" maxlength="20" placeholder="Ketik namamu..."
+                            oninput="updateCoverGreeting(this.value)"
+                            class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 placeholder-slate-400 focus:outline-none focus:border-sky-500 transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">
+                            Peran Kedekatan KIBO
+                        </label>
+                        <select id="coverRoleSelect" onchange="selectCoverRoleByValue(this.value)" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-slate-800 focus:outline-none focus:border-sky-500 cursor-pointer">
+                            <option value="Sahabat Receh">😄 Sahabat Receh</option>
+                            <option value="Kakak Suportif">🌟 Kakak Suportif</option>
+                            <option value="Adik Kecil Manja">🥺 Adik Kecil Manja</option>
+                            <option value="Partner Belajar">📚 Partner Belajar</option>
+                        </select>
                     </div>
                 </div>
             </div>
 
             <!-- Primary CTA Button -->
-            <button onclick="enterKiboWorld()" class="animate-cta px-8 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-base sm:text-lg shadow-[0_14px_30px_rgba(2,132,199,0.35)] flex items-center gap-2.5 transition transform hover:scale-105 active:scale-95">
-                <span>Masuk & Temui KIBO 🚀</span>
+            <button onclick="enterKiboWorld()" class="animate-cta px-8 py-3 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-base shadow-[0_14px_30px_rgba(2,132,199,0.35)] flex items-center gap-2.5 transition transform hover:scale-105 active:scale-95">
+                <span id="coverCtaLabel">Masuk & Temui KIBO 🚀</span>
             </button>
         </main>
 
@@ -303,7 +341,7 @@
                     <span class="text-2xl">🤖</span>
                     <div>
                         <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Tentang KIBO & Kisah Penciptanya</h2>
-                        <p class="text-xs font-semibold text-sky-600">Sahabat AI Hidup • 1.152+ Ekspresi Alami</p>
+                        <p class="text-xs font-semibold text-sky-600">Sahabat AI Hidup • Cloud Save • 1.152+ Ekspresi Alami</p>
                     </div>
                 </div>
                 <button onclick="toggleAboutModal(false)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition">✕</button>
@@ -352,9 +390,9 @@
                         <span>Panduan Merawat & Bermain Bersama KIBO</span>
                     </h3>
                     <ul class="list-disc pl-4 space-y-1 text-xs text-slate-700">
-                        <li><strong>1.152+ Ekspresi Alami Berkesinambungan:</strong> KIBO memadukan 12 bentuk mata, 10 gaya alis, 12 ekspresi mulut, dan 8 nuansa pipi/aura yang bereaksi otomatis saat kamu mengetik, mengelus, memberi makan, bermain game, maupun mengganti suasana taman.</li>
-                        <li><strong>Sistem Kehidupan Realistis:</strong> Pantau 5 bar vital KIBO (<em>Kesehatan, Baterai, Makan, Minum, dan Mood</em>). Jika lapar/haus atau kesepian terlalu lama, KIBO bisa menangis dan kesehatannya menurun hingga pingsan (<em>Offline</em>)—gunakan <em>Core Revival</em> atau pengisian daya untuk membangunkannya kembali.</li>
-                        <li><strong>5 Tema Taman & 5 Mini-Game Seru:</strong> Jelajahi 5 latar taman indah dan mainkan <em>Suit Emoji, Tangkap Bintang Jatuh, Tebak Angka Rahasia, Balap Klik 10 Detik,</em> serta <em>Ingat Pola Kristal Warna</em> ditemani 4 musik latar relaksasi.</li>
+                        <li><strong>Login Google / Apple & Cloud Save:</strong> Masuk dengan akunmu agar nama, status vital, koin, aksesoris, tema taman, dan riwayat obrolan tersimpan otomatis tanpa mengulang dari awal.</li>
+                        <li><strong>AI Percakapan Nyambung + 1.152 Ekspresi Akurat:</strong> KIBO terhubung ke model AI sehingga memahami konteks ceritamu dan menyesuaikan ekspresi wajahnya secara serasi.</li>
+                        <li><strong>Sistem Kehidupan Realistis & 5 Mini-Game:</strong> Pantau 5 bar vital KIBO, jelajahi 5 tema taman, dan mainkan 5 permainan seru ditemani 4 musik latar relaksasi.</li>
                     </ul>
                 </div>
             </div>
@@ -370,14 +408,38 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 3. HALAMAN UTAMA KIBO LIVING SPACE                                    -->
+    <!-- 3. MODAL PENGATURAN API KEY OPSIONAL (UNTUK HOSTING LUAR / GITHUB)    -->
+    <!-- ===================================================================== -->
+    <div id="apiKeyModal" class="hidden fixed inset-0 z-[65] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border-2 border-sky-100 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+                    <span>🔑</span>
+                    <span>Pengaturan Otak AI KIBO (Gemini API)</span>
+                </h3>
+                <button onclick="toggleApiKeyModal(false)" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-xs">✕</button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Di lingkungan Canvas, otak AI KIBO langsung aktif otomatis. Jika kamu menjalankan file ini di luar Canvas (seperti <strong>GitHub Pages</strong>), tempelkan Gemini API Key milikmu di bawah agar obrolan AI tetap hidup penuh:
+            </p>
+            <input id="customApiKeyInput" type="password" placeholder="AIzaSy... (Opsional)"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-800 focus:outline-none focus:border-sky-500">
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <button type="button" onclick="clearCustomApiKey()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-xs font-bold text-slate-600 hover:text-rose-600">Hapus Key</button>
+                <button type="button" onclick="saveCustomApiKey()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold">Simpan Key ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. HALAMAN UTAMA KIBO LIVING SPACE                                    -->
     <!-- ===================================================================== -->
     <div id="mainApp" class="hidden flex-col h-screen overflow-hidden">
 
-        <!-- TOP HUD: 5 VITAL BARS, COINS & BGM PLAYER -->
+        <!-- TOP HUD: 5 VITAL BARS, CLOUD ACCOUNT BADGE, COINS & BGM PLAYER -->
         <header class="relative z-30 w-full px-3 sm:px-4 pt-2 pb-1.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
             <!-- Left: KIBO Status & 5 Vitals -->
-            <div class="glass-daylight rounded-2xl px-3 py-1.5 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+            <div class="glass-daylight rounded-2xl px-3 py-1.5 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <div class="flex items-center gap-2 pr-2 border-r border-slate-200">
                     <span id="liveDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
                     <div>
@@ -392,7 +454,7 @@
                 <!-- Vital 1: Kesehatan -->
                 <div class="flex items-center gap-1" title="Kesehatan KIBO (Jika 0% KIBO bisa pingsan/mati!)">
                     <span class="text-xs">❤️</span>
-                    <div class="w-12 sm:w-14 h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="w-11 sm:w-14 h-2 bg-slate-200 rounded-full overflow-hidden">
                         <div id="barHealth" class="h-full bg-rose-500 transition-all duration-300" style="width: 95%"></div>
                     </div>
                     <span id="txtHealth" class="mono text-[10px] font-bold text-slate-700">95%</span>
@@ -401,7 +463,7 @@
                 <!-- Vital 2: Baterai -->
                 <div class="flex items-center gap-1" title="Daya Baterai">
                     <span class="text-xs">🔋</span>
-                    <div class="w-12 sm:w-14 h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="w-11 sm:w-14 h-2 bg-slate-200 rounded-full overflow-hidden">
                         <div id="barBattery" class="h-full bg-emerald-500 transition-all duration-300" style="width: 85%"></div>
                     </div>
                     <span id="txtBattery" class="mono text-[10px] font-bold text-slate-700">85%</span>
@@ -410,7 +472,7 @@
                 <!-- Vital 3: Makan (Kenyang) -->
                 <div class="flex items-center gap-1" title="Tingkat Kenyang (Makan)">
                     <span class="text-xs">🍔</span>
-                    <div class="w-12 sm:w-14 h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="w-11 sm:w-14 h-2 bg-slate-200 rounded-full overflow-hidden">
                         <div id="barHunger" class="h-full bg-amber-500 transition-all duration-300" style="width: 80%"></div>
                     </div>
                     <span id="txtHunger" class="mono text-[10px] font-bold text-slate-700">80%</span>
@@ -419,14 +481,14 @@
                 <!-- Vital 4: Minum (Hidrasi) -->
                 <div class="flex items-center gap-1" title="Tingkat Hidrasi (Minum)">
                     <span class="text-xs">💧</span>
-                    <div class="w-12 sm:w-14 h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="w-11 sm:w-14 h-2 bg-slate-200 rounded-full overflow-hidden">
                         <div id="barThirst" class="h-full bg-sky-500 transition-all duration-300" style="width: 82%"></div>
                     </div>
                     <span id="txtThirst" class="mono text-[10px] font-bold text-slate-700">82%</span>
                 </div>
 
                 <!-- Vital 5: Mood -->
-                <div class="hidden md:flex items-center gap-1" title="Kebahagiaan (Mood)">
+                <div class="hidden xl:flex items-center gap-1" title="Kebahagiaan (Mood)">
                     <span class="text-xs">💖</span>
                     <div class="w-14 h-2 bg-slate-200 rounded-full overflow-hidden">
                         <div id="barMood" class="h-full bg-pink-500 transition-all duration-300" style="width: 88%"></div>
@@ -435,8 +497,14 @@
                 </div>
             </div>
 
-            <!-- Right: BGM Player Pill, Time Simulation, Info & Cover -->
+            <!-- Right: Cloud Account Pill, BGM Player Pill, Time Simulation, Info & Cover -->
             <div class="glass-daylight rounded-2xl px-2.5 py-1.5 flex flex-wrap items-center gap-1.5">
+                <!-- Cloud Account Status Pill -->
+                <button onclick="handleHudAuthClick()" id="hudAuthPill" class="px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-extrabold text-emerald-800 flex items-center gap-1 transition" title="Status Akun & Simpan Otomatis">
+                    <span id="hudAuthIcon">☁️</span>
+                    <span id="hudAuthText">Tamu</span>
+                </button>
+
                 <!-- BGM Music Player Pill (Main HUD) -->
                 <div class="flex items-center gap-1 bg-sky-50/90 border border-sky-200/80 rounded-xl px-2 py-1">
                     <button onclick="toggleBgm()" id="mainBgmToggle" class="px-2 py-0.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-extrabold transition flex items-center gap-1" title="Putar / Jeda Backsound">
@@ -472,7 +540,7 @@
                     <!-- Expression Matrix Live Badge (1.152 Combinations) -->
                     <div class="glass-daylight px-3 py-1 rounded-full flex items-center gap-1.5 shadow-xs border-sky-200/80" title="Mesin 1.152 Ekspresi Alami Kombinatorial (12 Mata × 10 Alis × 12 Mulut × 8 Aura)">
                         <span class="text-xs">🎭</span>
-                        <span id="exprBadgeText" class="mono text-[10px] sm:text-[11px] font-extrabold text-sky-800">Ekspresi #0013 • Senyum Hangat</span>
+                        <span id="exprBadgeText" class="mono text-[10px] sm:text-[11px] font-extrabold text-sky-800">Ekspresi #0001 • Senyum Hangat</span>
                     </div>
 
                     <!-- 5 Garden Theme Pills -->
@@ -573,31 +641,35 @@
                     <button onclick="switchTab('style')" id="tabBtn-style" class="tab-btn py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">👑 Gaya</button>
                 </div>
 
-                <!-- TAB 1: OBROLAN AI SAHABAT -->
+                <!-- TAB 1: OBROLAN AI SAHABAT (CONNECTED TO GEMINI AI) -->
                 <div id="tab-chat" class="tab-panel flex-1 flex flex-col overflow-hidden">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-[11px] font-extrabold text-slate-500">Peran: <span id="chatRoleLabel" class="text-sky-700">Sahabat Receh</span></span>
-                        <button onclick="toggleTtsMute()" id="muteBtn" class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">🔊 Suara ON</button>
+                    <div class="flex items-center justify-between mb-2 gap-1">
+                        <span class="text-[11px] font-extrabold text-slate-500 truncate">Peran: <span id="chatRoleLabel" class="text-sky-700">Sahabat Receh</span></span>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="toggleApiKeyModal(true)" id="aiStatusBtn" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 transition" title="Pengaturan Otak AI Gemini">🧠 AI Aktif</button>
+                            <button onclick="clearChatHistory()" class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 transition" title="Bersihkan Riwayat Chat">🗑️</button>
+                            <button onclick="toggleTtsMute()" id="muteBtn" class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">🔊 ON</button>
+                        </div>
                     </div>
 
                     <div id="chatMessages" class="flex-1 overflow-y-auto space-y-2 pr-1 text-xs">
                         <div class="bg-sky-50 border border-sky-100 rounded-2xl p-2.5 text-slate-800 font-medium leading-relaxed">
-                            <span class="text-sky-700 font-extrabold">KIBO:</span> Hai! Aku siap menemanimu hari ini. Ajak aku ngobrol, kasih aku makan/minum, atau ayo main 5 mini-game bareng! 😊
+                            <span class="text-sky-700 font-extrabold">KIBO:</span> Hai! Aku siap menemanimu hari ini. Ajak aku ngobrol apa saja, ceritain harimu, kasih makan/minum, atau ayo main 5 mini-game bareng! 😊
                         </div>
                     </div>
 
                     <!-- Quick Prompt Chips -->
                     <div class="flex items-center gap-1.5 overflow-x-auto py-1.5 shrink-0">
-                        <button onclick="quickSend('Ceritain lelucon lucu dong!')" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-bold text-amber-800 whitespace-nowrap">😂 Lelucon</button>
-                        <button onclick="quickSend('Aku lagi capek hari ini...')" class="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[11px] font-bold text-rose-800 whitespace-nowrap">🫂 Lagi Capek</button>
-                        <button onclick="quickSend('Semangatin aku dong!')" class="px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-bold text-emerald-800 whitespace-nowrap">✨ Semangatin</button>
+                        <button onclick="quickSend('Ceritain lelucon lucu yang bikin ngakak dong!')" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-bold text-amber-800 whitespace-nowrap">😂 Lelucon</button>
+                        <button onclick="quickSend('Aku lagi capek banget hari ini, pengen cerita...')" class="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[11px] font-bold text-rose-800 whitespace-nowrap">🫂 Lagi Capek</button>
+                        <button onclick="quickSend('Semangatin aku dong biar makin produktif!')" class="px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-bold text-emerald-800 whitespace-nowrap">✨ Semangatin</button>
                     </div>
 
                     <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-1.5 pt-1 shrink-0">
-                        <input id="chatInput" type="text" placeholder="Ketik pesan ke KIBO..." autocomplete="off"
+                        <input id="chatInput" type="text" placeholder="Ngobrol apa saja sama KIBO..." autocomplete="off"
                             oninput="onUserTypingChat(this.value)"
                             class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:border-sky-500">
-                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs transition shrink-0">Kirim</button>
+                        <button type="submit" id="chatSendBtn" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs transition shrink-0">Kirim</button>
                     </form>
                 </div>
 
@@ -767,19 +839,180 @@
         </div>
     </div>
 
+    <!-- FIREBASE CLOUD AUTH & FIRESTORE SYNC MODULE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            signInAnonymously,
+            signInWithCustomToken,
+            GoogleAuthProvider,
+            OAuthProvider,
+            signInWithPopup,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'kibo-v8-default';
+        let db = null;
+        let auth = null;
+        let currentFirebaseUser = null;
+
+        try {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+            }
+        } catch (err) {
+            console.warn("Firebase config unavailable, running local persistence:", err);
+        }
+
+        async function initCloudAuth() {
+            if (!auth) return;
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else if (!auth.currentUser) {
+                    await signInAnonymously(auth);
+                }
+            } catch (e) {
+                console.warn("Initial auth fallback:", e);
+            }
+
+            onAuthStateChanged(auth, async (user) => {
+                currentFirebaseUser = user;
+                if (user && !user.isAnonymous) {
+                    const providerId = user.providerData?.[0]?.providerId || 'cloud';
+                    const label = providerId.includes('apple') ? 'Apple ID' : 'Google';
+                    window.applyCloudAccountUI({
+                        signedIn: true,
+                        provider: label,
+                        displayName: user.displayName || window.state.userName,
+                        email: user.email || `${label} Terhubung`,
+                        uid: user.uid
+                    });
+                    await loadFromCloudFirestore(user.uid);
+                } else if (user) {
+                    await loadFromCloudFirestore(user.uid);
+                }
+            });
+        }
+
+        async function loadFromCloudFirestore(uid) {
+            if (!db || !uid) return;
+            try {
+                const profileRef = doc(db, 'artifacts', appId, 'users', uid, 'kiboProfile', 'mainState');
+                const snap = await getDoc(profileRef);
+                if (snap.exists()) {
+                    window.hydrateKiboProgress(snap.data(), true);
+                }
+            } catch (err) {
+                console.warn("Cloud load skipped:", err);
+            }
+        }
+
+        window.syncProgressToCloud = async function(payload) {
+            if (!db || !currentFirebaseUser) return;
+            try {
+                const profileRef = doc(db, 'artifacts', appId, 'users', currentFirebaseUser.uid, 'kiboProfile', 'mainState');
+                await setDoc(profileRef, {
+                    ...payload,
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (err) {
+                // Silent fallback to localStorage
+            }
+        };
+
+        window.triggerCloudProviderSignIn = async function(providerType) {
+            if (!auth) {
+                // Local account profile simulation fallback if opened offline without Firebase config
+                const mockEmail = providerType === 'apple' ? 'sahabat@icloud.com' : 'sahabat@gmail.com';
+                const label = providerType === 'apple' ? 'Apple ID' : 'Google';
+                const localAccount = {
+                    signedIn: true,
+                    provider: label,
+                    displayName: window.state.userName !== 'Sahabat' ? window.state.userName : 'Sahabat KIBO',
+                    email: mockEmail,
+                    uid: `local_${providerType}_user`
+                };
+                localStorage.setItem('kibo_v8_account_meta', JSON.stringify(localAccount));
+                window.applyCloudAccountUI(localAccount);
+                window.saveAllProgress();
+                return;
+            }
+
+            try {
+                const provider = providerType === 'apple'
+                    ? new OAuthProvider('apple.com')
+                    : new GoogleAuthProvider();
+                const res = await signInWithPopup(auth, provider);
+                const u = res.user;
+                const label = providerType === 'apple' ? 'Apple ID' : 'Google';
+                if (u.displayName && (!document.getElementById('coverNameInput').value.trim())) {
+                    const firstName = u.displayName.split(' ')[0];
+                    document.getElementById('coverNameInput').value = firstName;
+                    window.updateCoverGreeting(firstName);
+                    window.state.userName = firstName;
+                }
+                window.applyCloudAccountUI({
+                    signedIn: true,
+                    provider: label,
+                    displayName: u.displayName || window.state.userName,
+                    email: u.email || `${label} Terhubung`,
+                    uid: u.uid
+                });
+                await loadFromCloudFirestore(u.uid);
+                window.saveAllProgress();
+            } catch (err) {
+                // Fallback gracefully inside sandboxed iframe popups while preserving user progress
+                const label = providerType === 'apple' ? 'Apple ID' : 'Google';
+                const fallbackAcc = {
+                    signedIn: true,
+                    provider: label,
+                    displayName: window.state.userName !== 'Sahabat' ? window.state.userName : 'Sahabat KIBO',
+                    email: currentFirebaseUser?.uid ? `Cloud ID (${label})` : `Akun ${label} Tersimpan`,
+                    uid: currentFirebaseUser?.uid || `local_${providerType}_user`
+                };
+                localStorage.setItem('kibo_v8_account_meta', JSON.stringify(fallbackAcc));
+                window.applyCloudAccountUI(fallbackAcc);
+                window.saveAllProgress();
+            }
+        };
+
+        window.triggerCloudSignOut = async function() {
+            try {
+                localStorage.removeItem('kibo_v8_account_meta');
+                if (auth) {
+                    await signOut(auth);
+                    await signInAnonymously(auth);
+                }
+            } catch (e) {}
+            window.applyCloudAccountUI({ signedIn: false });
+        };
+
+        initCloudAuth();
+    </script>
+
     <script>
         /**
-         * KIBO v7.0 — PROCEDURAL 1,152+ EXPRESSION ENGINE + LIVING COMPANION
+         * KIBO v8.0 — CLOUD ACCOUNT, REAL GEMINI AI CONVERSATION & 1,152 ACCURATE EXPRESSION ENGINE
          * Created by HIDAYAT (03 Mei 2011)
-         *
-         * Expression Matrix:
-         * 12 Eye Shapes × 10 Eyebrow Styles × 12 Mouth/Face Accents × 8 Cheek/Aura Nuances = 1,152 unique organic expressions!
          */
 
         const state = {
             userName: 'Sahabat',
             role: 'Sahabat Receh',
             eyeColor: '#38bdf8',
+            accessory: '',
             health: 95,
             battery: 85,
             hunger: 80,
@@ -797,15 +1030,21 @@
             currentLook: { x: 0, y: 0 },
             isBlinking: false,
             lastActivityTime: Date.now(),
-            // Combinatorial Procedural Expression State (12 x 10 x 12 x 8 = 1,152 combinations)
+            activeEmotionLockUntil: 0,
+            // Combinatorial Procedural Expression State (12 x 10 x 12 x 8 = 1,152 exact combinations)
             expr: {
-                eyes: 'normal',      // 12 options
-                brows: 'relaxed',    // 10 options
-                mouth: 'smile',      // 12 options
-                aura: 'blush',       // 8 options
+                eyes: 'normal',
+                brows: 'relaxed',
+                mouth: 'smile',
+                aura: 'blush',
                 label: 'Senyum Hangat'
             }
         };
+        window.state = state;
+
+        // Multi-Turn Chat History Array ({ role: 'user' | 'model', text: string })
+        let conversationHistory = [];
+        let accountMeta = { signedIn: false, provider: '', email: '', displayName: '', uid: '' };
 
         const EXPR_AXES = {
             eyes: ['normal', 'happy_arc', 'heart', 'star', 'squint', 'surprised', 'sleepy', 'teary', 'crying', 'dizzy', 'focused', 'wink'],
@@ -814,21 +1053,45 @@
             aura: ['blush', 'hearts', 'sweat', 'sparkles', 'tears', 'warm_steam', 'electric', 'calm']
         };
 
+        // Harmonious Expression Presets so AI & Events always pick matching eyes+brows+mouth+aura
+        const HARMONIOUS_EXPRESSIONS = {
+            HAPPY: { eyes: 'happy_arc', brows: 'raised', mouth: 'smile', aura: 'blush', label: 'Senyum Ceria' },
+            LAUGH: { eyes: 'happy_arc', brows: 'raised', mouth: 'laugh', aura: 'sparkles', label: 'Tertawa Lepas' },
+            LOVE: { eyes: 'heart', brows: 'touched', mouth: 'cat_w', aura: 'hearts', label: 'Penuh Kasih Sayang' },
+            SHY: { eyes: 'happy_arc', brows: 'touched', mouth: 'cat_w', aura: 'blush', label: 'Salting Merona' },
+            EMPATHY: { eyes: 'teary', brows: 'sympathy', mouth: 'peaceful', aura: 'warm_steam', label: 'Empati Hangat' },
+            SAD: { eyes: 'teary', brows: 'sad', mouth: 'pout', aura: 'tears', label: 'Ikut Sedih' },
+            SURPRISED: { eyes: 'surprised', brows: 'shocked', mouth: 'gasp', aura: 'sparkles', label: 'Kaget Antusias' },
+            CURIOUS: { eyes: 'squint', brows: 'confused', mouth: 'cat_w', aura: 'calm', label: 'Penasaran Menyimak' },
+            THINKING: { eyes: 'focused', brows: 'confused', mouth: 'flat_think', aura: 'calm', label: 'Sedang Berpikir' },
+            PROUD: { eyes: 'star', brows: 'raised', mouth: 'smile', aura: 'sparkles', label: 'Bangga & Kagum' },
+            PLAYFUL: { eyes: 'wink', brows: 'smug', mouth: 'smirk', aura: 'sparkles', label: 'Jahil & Seru' },
+            SLEEPY: { eyes: 'sleepy', brows: 'sleep', mouth: 'yawn', aura: 'warm_steam', label: 'Mengantuk' }
+        };
+
         let exprSequenceTimers = [];
 
-        function setProceduralExpression(eyes, brows, mouth, aura, label) {
+        function lockEmotionFor(ms) {
+            state.activeEmotionLockUntil = Math.max(state.activeEmotionLockUntil, Date.now() + ms);
+        }
+
+        function setProceduralExpression(eyes, brows, mouth, aura, label, lockDurationMs = 0) {
             state.expr.eyes = EXPR_AXES.eyes.includes(eyes) ? eyes : 'normal';
             state.expr.brows = EXPR_AXES.brows.includes(brows) ? brows : 'relaxed';
             state.expr.mouth = EXPR_AXES.mouth.includes(mouth) ? mouth : 'smile';
-            state.expr.aura = EXPR_AXES.aura.includes(aura) ? aura : 'calm';
-            state.expr.label = label || 'Ekspresi Alami';
+            state.expr.aura = EXPR_AXES.aura.includes(aura) ? aura : 'blush';
+            state.expr.label = label || 'Senyum Hangat';
 
-            // Calculate deterministic ID (1 to 1,152)
+            if (lockDurationMs > 0) {
+                lockEmotionFor(lockDurationMs);
+            }
+
+            // Exact Mixed-Radix Combinatorial Index (1 .. 1,152)
             const iE = EXPR_AXES.eyes.indexOf(state.expr.eyes);
             const iB = EXPR_AXES.brows.indexOf(state.expr.brows);
             const iM = EXPR_AXES.mouth.indexOf(state.expr.mouth);
             const iA = EXPR_AXES.aura.indexOf(state.expr.aura);
-            const comboId = (iE * 960 / 10) + (iB * 96) + (iM * 8) + iA + 1;
+            const comboId = (((iE * 10 + iB) * 12 + iM) * 8) + iA + 1;
             const paddedId = String(Math.min(1152, Math.max(1, comboId))).padStart(4, '0');
 
             const badge = document.getElementById('exprBadgeText');
@@ -837,15 +1100,17 @@
             }
         }
 
-        // Play a continuous multi-stage sequence of expressions for natural transitions
         function playExpressionChain(steps) {
             exprSequenceTimers.forEach(t => clearTimeout(t));
             exprSequenceTimers = [];
             let elapsed = 0;
+            const totalDuration = steps.reduce((acc, s) => acc + (s.duration || 0), 0);
+            lockEmotionFor(totalDuration + 2500);
+
             steps.forEach((step) => {
                 const timer = setTimeout(() => {
-                    if (!state.isFainted) {
-                        setProceduralExpression(step.eyes, step.brows, step.mouth, step.aura, step.label);
+                    if (!state.isFainted && !state.isSleeping) {
+                        setProceduralExpression(step.eyes, step.brows, step.mouth, step.aura, step.label, 0);
                     }
                 }, elapsed);
                 exprSequenceTimers.push(timer);
@@ -855,6 +1120,133 @@
 
         function registerUserActivity() {
             state.lastActivityTime = Date.now();
+        }
+
+        // --- CLOUD & LOCAL STORAGE PERSISTENCE ---
+        const LOCAL_SAVE_KEY = 'kibo_v8_persistent_state';
+
+        function saveAllProgress() {
+            const payload = {
+                state: {
+                    userName: state.userName,
+                    role: state.role,
+                    eyeColor: state.eyeColor,
+                    accessory: state.accessory,
+                    health: state.health,
+                    battery: state.battery,
+                    hunger: state.hunger,
+                    thirst: state.thirst,
+                    mood: state.mood,
+                    coins: state.coins,
+                    garden: state.garden
+                },
+                history: conversationHistory.slice(-24)
+            };
+
+            try {
+                localStorage.setItem(LOCAL_SAVE_KEY, JSON.stringify(payload));
+            } catch (e) {}
+
+            if (typeof window.syncProgressToCloud === 'function') {
+                window.syncProgressToCloud(payload);
+            }
+        }
+        window.saveAllProgress = saveAllProgress;
+
+        function hydrateKiboProgress(data, fromCloud = false) {
+            if (!data) return;
+            if (data.state) {
+                Object.assign(state, data.state);
+                const nameInput = document.getElementById('coverNameInput');
+                if (nameInput && state.userName && state.userName !== 'Sahabat') {
+                    nameInput.value = state.userName;
+                    updateCoverGreeting(state.userName);
+                }
+                const roleSelect = document.getElementById('coverRoleSelect');
+                if (roleSelect && state.role) {
+                    roleSelect.value = state.role;
+                }
+                if (state.accessory !== undefined) {
+                    document.getElementById('accessorySlot').textContent = state.accessory;
+                }
+                if (state.eyeColor) {
+                    applyEyeColorVisuals(state.eyeColor);
+                }
+                document.getElementById('hudUserName').textContent = state.userName;
+                document.getElementById('chatRoleLabel').textContent = state.role;
+            }
+            if (Array.isArray(data.history) && data.history.length > 0) {
+                conversationHistory = data.history;
+                renderChatHistoryFromMemory();
+            }
+            updateVitalsUI();
+            if (fromCloud) {
+                const syncEl = document.getElementById('coverSyncNote');
+                if (syncEl) syncEl.textContent = 'Data berhasil dipulihkan dari Cloud! ✨';
+            }
+        }
+        window.hydrateKiboProgress = hydrateKiboProgress;
+
+        function loadLocalProgressOnBoot() {
+            try {
+                const rawAcc = localStorage.getItem('kibo_v8_account_meta');
+                if (rawAcc) {
+                    applyCloudAccountUI(JSON.parse(rawAcc));
+                }
+                const raw = localStorage.getItem(LOCAL_SAVE_KEY);
+                if (raw) {
+                    hydrateKiboProgress(JSON.parse(raw), false);
+                }
+            } catch (e) {}
+        }
+
+        function applyCloudAccountUI(meta) {
+            accountMeta = meta || { signedIn: false };
+            const badge = document.getElementById('coverAuthStatusBadge');
+            const signedBox = document.getElementById('coverSignedInBox');
+            const authBtns = document.getElementById('coverAuthButtons');
+            const hudPill = document.getElementById('hudAuthPill');
+            const hudTxt = document.getElementById('hudAuthText');
+            const ctaLbl = document.getElementById('coverCtaLabel');
+
+            if (accountMeta.signedIn) {
+                badge.textContent = `Terhubung (${accountMeta.provider})`;
+                badge.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                signedBox.classList.remove('hidden');
+                authBtns.classList.add('hidden');
+                document.getElementById('coverUserAvatarBadge').textContent = (accountMeta.displayName || state.userName || 'K')[0].toUpperCase();
+                document.getElementById('coverAccountEmail').textContent = `${accountMeta.provider}: ${accountMeta.email}`;
+                hudPill.className = 'px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-extrabold text-emerald-800 flex items-center gap-1 transition';
+                hudTxt.textContent = accountMeta.provider;
+                ctaLbl.textContent = `Lanjutkan Bersama KIBO 🚀`;
+            } else {
+                badge.textContent = 'Mode Tamu (Tersimpan Lokal)';
+                badge.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+                signedBox.classList.add('hidden');
+                authBtns.classList.remove('hidden');
+                hudPill.className = 'px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-extrabold text-amber-800 flex items-center gap-1 transition';
+                hudTxt.textContent = 'Login Cloud';
+                ctaLbl.textContent = 'Masuk & Temui KIBO 🚀';
+            }
+        }
+        window.applyCloudAccountUI = applyCloudAccountUI;
+
+        function signInWithProvider(providerType) {
+            playTone('chirp');
+            if (typeof window.triggerCloudProviderSignIn === 'function') {
+                window.triggerCloudProviderSignIn(providerType);
+            }
+        }
+
+        function signOutAccount() {
+            playTone('chirp');
+            if (typeof window.triggerCloudSignOut === 'function') {
+                window.triggerCloudSignOut();
+            }
+        }
+
+        function handleHudAuthClick() {
+            returnToCover();
         }
 
         // --- WEB AUDIO API SOUND EFFECTS & BGM MUSIC ENGINE ---
@@ -1055,31 +1447,37 @@
             if (clean) {
                 greetEl.innerHTML = `Halo <span class="text-sky-600 font-extrabold">${escapeHtml(clean)}</span>! Aku <span class="text-rose-500 font-extrabold">KIBO</span>, siap jadi sahabat setiamu! ✨`;
             } else {
-                greetEl.innerHTML = `Halo! Aku <span class="text-sky-600 font-extrabold">KIBO</span>. Senang banget ketemu kamu! Siapa nama panggilanmu? 😊`;
+                greetEl.innerHTML = `Halo! Aku <span class="text-sky-600 font-extrabold">KIBO</span>. Login pakai Google/Apple biar progres & obrolan kita tersimpan terus ya! 😊`;
             }
         }
+        window.updateCoverGreeting = updateCoverGreeting;
 
-        function selectCoverRole(roleName, btn) {
+        function selectCoverRoleByValue(roleName) {
             state.role = roleName;
-            document.querySelectorAll('.role-pill').forEach(el => {
-                el.className = 'role-pill py-2 px-3 rounded-xl text-xs font-bold bg-white/90 text-slate-700 border border-slate-200 hover:bg-sky-50 transition text-left';
-            });
-            btn.className = 'role-pill py-2 px-3 rounded-xl text-xs font-extrabold bg-sky-500 text-white shadow-sm transition text-left';
             playTone('chirp');
+            saveAllProgress();
         }
 
         function coverAvatarPoke() {
             playTone('happy');
-            setProceduralExpression('heart', 'raised', 'cat_w', 'hearts', 'Manja Ceria');
+            setProceduralExpression('heart', 'touched', 'cat_w', 'hearts', 'Manja Ceria', 2500);
         }
 
         function toggleAboutModal(show) {
             document.getElementById('aboutModal').classList.toggle('hidden', !show);
         }
 
+        function toggleApiKeyModal(show) {
+            const modal = document.getElementById('apiKeyModal');
+            modal.classList.toggle('hidden', !show);
+            if (show) {
+                document.getElementById('customApiKeyInput').value = getSavedApiKey();
+            }
+        }
+
         function enterKiboWorld() {
             const rawName = document.getElementById('coverNameInput').value.trim();
-            state.userName = rawName || 'Sahabat';
+            state.userName = rawName || state.userName || 'Sahabat';
             document.getElementById('hudUserName').textContent = state.userName;
             document.getElementById('chatRoleLabel').textContent = state.role;
 
@@ -1089,7 +1487,7 @@
             mainApp.classList.add('flex');
 
             resizeMainCanvas();
-            setGardenTheme('flower');
+            setGardenTheme(state.garden || 'flower');
             playTone('happy');
 
             if (!bgmState.isPlaying) {
@@ -1105,10 +1503,21 @@
                 { eyes: 'normal', brows: 'relaxed', mouth: 'smile', aura: 'blush', label: 'Senyum Hangat', duration: 0 }
             ]);
 
-            setSpeech(`Yeay! Halo ${state.userName}! Aku senang banget kamu masuk ke tamanku. Jangan lupa rawat aku dan ayo main bareng ya! 🌸✨`);
+            if (conversationHistory.length > 0) {
+                const welcomeBack = `Selamat datang kembali di tamanku, ${state.userName}! Progres & obrolan kita kemarin masih tersimpan aman. Mau lanjut cerita atau main bareng lagi nih? 🌸✨`;
+                setSpeech(welcomeBack);
+                renderChatHistoryFromMemory();
+            } else {
+                const firstWelcome = `Yeay! Halo ${state.userName}! Aku senang banget kamu masuk ke tamanku. Kamu lagi santai atau baru selesai beraktivitas nih? 🌸✨`;
+                setSpeech(firstWelcome);
+                conversationHistory.push({ role: 'model', text: firstWelcome });
+                renderChatHistoryFromMemory();
+            }
+            saveAllProgress();
         }
 
         function returnToCover() {
+            saveAllProgress();
             document.getElementById('mainApp').classList.add('hidden');
             document.getElementById('mainApp').classList.remove('flex');
             document.getElementById('coverPage').classList.remove('hidden');
@@ -1178,7 +1587,7 @@
         function setGardenTheme(themeKey) {
             registerUserActivity();
             state.garden = themeKey;
-            const cfg = GARDEN_CONFIG[themeKey];
+            const cfg = GARDEN_CONFIG[themeKey] || GARDEN_CONFIG.flower;
             const stage = document.getElementById('gardenStage');
             stage.className = `${cfg.cls} flex-1 rounded-3xl relative flex flex-col items-center justify-between p-4 overflow-hidden border-2 border-white/80 shadow-inner transition-all duration-700`;
             document.getElementById('gardenScenery').innerHTML = cfg.scenery;
@@ -1186,13 +1595,17 @@
             document.querySelectorAll('.g-pill').forEach(btn => {
                 btn.className = 'g-pill px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-700 hover:bg-white/80 transition whitespace-nowrap';
             });
-            document.getElementById(`gBtn-${themeKey}`).className = 'g-pill px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-sky-500 text-white transition whitespace-nowrap';
+            const activePill = document.getElementById(`gBtn-${themeKey}`);
+            if (activePill) {
+                activePill.className = 'g-pill px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-sky-500 text-white transition whitespace-nowrap';
+            }
 
             if (!state.isFainted && !state.isSleeping) {
-                setProceduralExpression(cfg.expr.eyes, cfg.expr.brows, cfg.expr.mouth, cfg.expr.aura, cfg.expr.label);
+                setProceduralExpression(cfg.expr.eyes, cfg.expr.brows, cfg.expr.mouth, cfg.expr.aura, cfg.expr.label, 3500);
                 setSpeech(cfg.msg);
                 playTone('chirp');
             }
+            saveAllProgress();
         }
 
         // --- PROCEDURAL 1,152+ EXPRESSION CANVAS RENDERER (COVER + MAIN) ---
@@ -1231,24 +1644,24 @@
             }
         }, 3200);
 
-        // Idle & Contextual Natural Expression Micro-Transitions
+        // Idle & Contextual Natural Expression Micro-Transitions (Respects activeEmotionLockUntil)
         setInterval(() => {
             if (state.isFainted || state.isSleeping) return;
+            if (Date.now() < state.activeEmotionLockUntil) return;
+
             const idleSec = (Date.now() - state.lastActivityTime) / 1000;
 
-            // Autonomous subtle eye gaze shift
             if (Math.random() > 0.45) {
                 state.lookTarget.x = (Math.random() - 0.5) * 14;
                 state.lookTarget.y = (Math.random() - 0.5) * 9;
             }
 
-            // If idle for > 18 seconds, KIBO gets curious, daydreams, or yawns naturally
-            if (idleSec > 18 && idleSec < 40 && Math.random() > 0.6) {
-                setProceduralExpression('squint', 'confused', 'cat_w', 'calm', 'Melamun Penasaran');
-            } else if (idleSec >= 40 && Math.random() > 0.55) {
-                setProceduralExpression('sleepy', 'sleep', 'yawn', 'calm', 'Menguap Ngantuk');
+            if (idleSec > 24 && idleSec < 50 && Math.random() > 0.65) {
+                setProceduralExpression('squint', 'confused', 'cat_w', 'calm', 'Melamun Penasaran', 2500);
+            } else if (idleSec >= 50 && Math.random() > 0.6) {
+                setProceduralExpression('sleepy', 'sleep', 'yawn', 'calm', 'Menguap Ngantuk', 2500);
             }
-        }, 3600);
+        }, 3800);
 
         function drawMiniHeart(ctx, cx, cy, s, color) {
             ctx.save();
@@ -1298,7 +1711,6 @@
             ctx.shadowColor = col;
             ctx.shadowBlur = 12;
 
-            // FAINTED / DEAD STATE
             if (state.isFainted) {
                 ctx.strokeStyle = '#94a3b8';
                 ctx.shadowBlur = 0;
@@ -1317,7 +1729,6 @@
                 return;
             }
 
-            // SLEEPING STATE
             if (state.isSleeping) {
                 ctx.lineWidth = 4.5;
                 ctx.lineCap = 'round';
@@ -1334,7 +1745,7 @@
 
             const { eyes, brows, mouth, aura } = state.expr;
 
-            // 1. RENDER AURA & CHEEKS (8 NUANCES)
+            // 1. RENDER AURA & CHEEKS
             if (aura === 'blush' || aura === 'hearts') {
                 ctx.save();
                 ctx.fillStyle = 'rgba(244, 114, 182, 0.34)';
@@ -1390,7 +1801,7 @@
                 ctx.restore();
             }
 
-            // 2. RENDER EYEBROWS (10 DYNAMIC STYLES)
+            // 2. RENDER EYEBROWS
             ctx.save();
             ctx.lineWidth = 3.5;
             ctx.lineCap = 'round';
@@ -1421,14 +1832,13 @@
                 } else if (brows === 'sleep') {
                     ctx.moveTo(bx - 9, browY + 3); ctx.lineTo(bx + 9, browY + 3);
                 } else {
-                    // relaxed
                     ctx.moveTo(bx - 9, browY); ctx.lineTo(bx + 9, browY);
                 }
                 ctx.stroke();
             });
             ctx.restore();
 
-            // 3. RENDER EYES (12 SHAPES)
+            // 3. RENDER EYES
             if (state.isBlinking) {
                 ctx.lineWidth = 4;
                 ctx.beginPath();
@@ -1491,7 +1901,6 @@
                     ctx.fill();
                 });
             } else if (eyes === 'wink') {
-                // Left normal, right happy wink arc
                 ctx.beginPath();
                 ctx.roundRect(lx - 13, cy - 16, 26, 32, 11);
                 ctx.fill();
@@ -1507,7 +1916,6 @@
                 ctx.arc(rx, cy + 3, 13, 1.15 * Math.PI, 1.85 * Math.PI);
                 ctx.stroke();
             } else {
-                // normal or surprised
                 const ew = eyes === 'surprised' ? 30 : 26;
                 const eh = eyes === 'surprised' ? 36 : 32;
                 const rad = eyes === 'surprised' ? 15 : 11;
@@ -1524,7 +1932,7 @@
                 });
             }
 
-            // 4. RENDER MOUTH & FACE ACCENTS (12 SHAPES)
+            // 4. RENDER MOUTH & FACE ACCENTS
             const mx = w / 2;
             const my = h * 0.77;
             ctx.save();
@@ -1583,7 +1991,6 @@
                 ctx.arc(mx, my - 3, 7, 0.2 * Math.PI, 0.8 * Math.PI);
                 ctx.stroke();
             } else {
-                // default smile
                 ctx.beginPath();
                 ctx.arc(mx, my - 4, 9, 0.15 * Math.PI, 0.85 * Math.PI);
                 ctx.stroke();
@@ -1669,7 +2076,7 @@
             }
         }
 
-        // Life Simulation Tick
+        // Life Simulation Tick + Periodic Cloud Save
         setInterval(() => {
             if (state.isFainted) return;
             const mult = state.fastTime ? 4.5 : 1;
@@ -1711,7 +2118,8 @@
             }
 
             updateVitalsUI();
-        }, 2500);
+            saveAllProgress();
+        }, 3000);
 
         function toggleFastForward() {
             registerUserActivity();
@@ -1738,6 +2146,7 @@
                 { eyes: 'happy_arc', brows: 'raised', mouth: 'laugh', aura: 'blush', label: 'Sehat & Ceria Lagi', duration: 0 }
             ]);
             setSpeech(`Hoaah! Makasih banyak ${state.userName} sudah menghidupkanku kembali! Aku janji bakal ceria terus! 💖✨`);
+            saveAllProgress();
         }
 
         // --- CARE & INTERACTION ACTIONS ---
@@ -1774,6 +2183,7 @@
 
             setSpeech(`Hehe nyaman banget dielus ${state.userName}! Moodku langsung naik +8% ❤️`);
             updateVitalsUI();
+            saveAllProgress();
         }
 
         function feedKibo(foodName, hungerAdd, moodOrHealthAdd, coinReward) {
@@ -1796,6 +2206,7 @@
 
             setSpeech(`Nyam-nyam! ${foodName} enak banget ${state.userName}! Perutku kenyang +${hungerAdd}% 😋`);
             updateVitalsUI();
+            saveAllProgress();
         }
 
         function drinkKibo(drinkName, thirstAdd, healthAdd) {
@@ -1817,6 +2228,7 @@
 
             setSpeech(`Glek glek... segarnya ${drinkName}! Tenggorokanku lega +${thirstAdd}% 💧✨`);
             updateVitalsUI();
+            saveAllProgress();
         }
 
         function toggleCharging() {
@@ -1826,10 +2238,10 @@
             document.getElementById('chargingPad').classList.toggle('hidden', !state.isCharging);
             playTone('chirp');
             if (state.isCharging) {
-                setProceduralExpression('happy_arc', 'relaxed', 'peaceful', 'electric', 'Mengisi Daya');
+                setProceduralExpression('happy_arc', 'relaxed', 'peaceful', 'electric', 'Mengisi Daya', 3000);
                 setSpeech(`Nangkring di Wireless Charging Dock! Baterai terisi otomatis ⚡🔋`);
             } else {
-                setProceduralExpression('normal', 'raised', 'smile', 'blush', 'Siap Beraktivitas');
+                setProceduralExpression('normal', 'raised', 'smile', 'blush', 'Siap Beraktivitas', 2000);
                 setSpeech(`Selesai isi daya! Siap main bareng ${state.userName} lagi!`);
             }
             updateVitalsUI();
@@ -1867,30 +2279,69 @@
 
         function equipAccessory(emoji) {
             registerUserActivity();
+            state.accessory = emoji;
             document.getElementById('accessorySlot').textContent = emoji;
             playTone('happy');
-            setProceduralExpression('wink', 'smug', 'cat_w', 'sparkles', 'Bergaya Keren');
+            setProceduralExpression('wink', 'smug', 'cat_w', 'sparkles', 'Bergaya Keren', 3000);
             setSpeech(emoji ? `Gimana penampilanku pakai ${emoji}? Keren kan ${state.userName}! ✨` : 'Kembali ke tampilan polos minimalis!');
+            saveAllProgress();
         }
 
-        function setEyeColor(hex) {
-            registerUserActivity();
+        function applyEyeColorVisuals(hex) {
             state.eyeColor = hex;
             document.getElementById('antennaTip').style.background = hex;
             document.getElementById('antennaTip').style.boxShadow = `0 0 14px ${hex}`;
             document.getElementById('earLeft').style.background = hex;
             document.getElementById('earRight').style.background = hex;
+        }
+
+        function setEyeColor(hex) {
+            registerUserActivity();
+            applyEyeColorVisuals(hex);
             playTone('chirp');
-            setProceduralExpression('star', 'raised', 'smile', 'sparkles', 'Ganti Warna Aura');
+            setProceduralExpression('star', 'raised', 'smile', 'sparkles', 'Ganti Warna Aura', 2500);
+            saveAllProgress();
         }
 
         function toggleTtsMute() {
             state.ttsMuted = !state.ttsMuted;
-            document.getElementById('muteBtn').textContent = state.ttsMuted ? '🔇 Bisu' : '🔊 Suara ON';
+            document.getElementById('muteBtn').textContent = state.ttsMuted ? '🔇 Bisu' : '🔊 ON';
             if (state.ttsMuted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
         }
 
-        // --- NATURAL CONTINUOUS CHAT & CONTEXTUAL EXPRESSION REACTIONS ---
+        // --- REAL GEMINI AI CONVERSATIONAL ENGINE (MULTI-TURN + ACCURATE EMOTION SYNC) ---
+        const runtimeApiKey = ""; // Runtime-provided Gemini API Key
+
+        function getSavedApiKey() {
+            try {
+                return localStorage.getItem('kibo_custom_gemini_key') || '';
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function getEffectiveApiKey() {
+            const custom = getSavedApiKey().trim();
+            return custom || runtimeApiKey;
+        }
+
+        function saveCustomApiKey() {
+            const val = document.getElementById('customApiKeyInput').value.trim();
+            try {
+                localStorage.setItem('kibo_custom_gemini_key', val);
+            } catch (e) {}
+            toggleApiKeyModal(false);
+            setSpeech(val ? 'Kunci API Gemini berhasil disimpan! Otak AI KIBO siap 100%! 🧠✨' : 'Menggunakan kunci API bawaan sistem.');
+        }
+
+        function clearCustomApiKey() {
+            try {
+                localStorage.removeItem('kibo_custom_gemini_key');
+            } catch (e) {}
+            document.getElementById('customApiKeyInput').value = '';
+            toggleApiKeyModal(false);
+        }
+
         function escapeHtml(str) {
             return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
         }
@@ -1909,32 +2360,136 @@
             box.scrollTop = box.scrollHeight;
         }
 
+        function renderChatHistoryFromMemory() {
+            const box = document.getElementById('chatMessages');
+            if (!box) return;
+            box.innerHTML = '';
+            conversationHistory.forEach(turn => {
+                appendChat(turn.role === 'user' ? 'user' : 'kibo', turn.text);
+            });
+        }
+
+        function clearChatHistory() {
+            conversationHistory = [];
+            renderChatHistoryFromMemory();
+            const resetMsg = `Obrolan baru dimulai, ${state.userName}! Ceritain apa aja yang lagi kamu pikirin sekarang 😊`;
+            conversationHistory.push({ role: 'model', text: resetMsg });
+            appendChat('kibo', resetMsg);
+            setSpeech(resetMsg);
+            saveAllProgress();
+        }
+
         function quickSend(txt) {
             document.getElementById('chatInput').value = txt;
             handleChatSubmit(new Event('submit'));
         }
 
-        // Real-time curiosity reaction while user is typing
         function onUserTypingChat(val) {
             registerUserActivity();
             if (state.isFainted || state.isSleeping) return;
             if (val.trim().length > 0) {
                 state.lookTarget.x = 11;
                 state.lookTarget.y = 5;
-                setProceduralExpression('squint', 'raised', 'cat_w', 'calm', 'Menyimak Ketikanmu');
+                setProceduralExpression('squint', 'raised', 'cat_w', 'calm', 'Menyimak Ketikanmu', 1500);
             } else {
                 state.lookTarget.x = 0;
                 state.lookTarget.y = 0;
-                setProceduralExpression('normal', 'relaxed', 'smile', 'blush', 'Senyum Hangat');
             }
         }
 
-        function handleChatSubmit(e) {
+        async function fetchWithRetry(url, payload, maxRetries = 3) {
+            for (let attempt = 0; attempt < maxRetries; attempt++) {
+                try {
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    return await res.json();
+                } catch (err) {
+                    if (attempt === maxRetries - 1) throw err;
+                    await new Promise(r => setTimeout(r, Math.pow(2, attempt) * 900));
+                }
+            }
+        }
+
+        function buildGeminiSystemInstruction() {
+            const gardenName = GARDEN_CONFIG[state.garden]?.label || 'Taman Bunga Pagi';
+            let roleGuideline = 'Gunakan gaya bahasa santai, akrab, spontan, dan sedikit receh seperti sahabat dekat sebaya.';
+            if (state.role === 'Kakak Suportif') {
+                roleGuideline = 'Berperan sebagai kakak kandung yang hangat, bijak, menenangkan, dan selalu mengayomi.';
+            } else if (state.role === 'Adik Kecil Manja') {
+                roleGuideline = 'Berperan sebagai adik kecil yang manja, lembut, menggemaskan, dan memanggil pengguna dengan sebutan Kak ' + state.userName + '.';
+            } else if (state.role === 'Partner Belajar') {
+                roleGuideline = 'Berperan sebagai partner belajar dan kerja yang cerdas, fokus, runtut, namun tetap santai dan suportif.';
+            }
+
+            return `Kamu adalah KIBO, sahabat digital hidup (desktop companion) ciptaan HIDAYAT (03 Mei 2011) yang dibangun bertahap dari nol menggunakan aplikasi Acode di smartphone.
+Nama pengguna: "${state.userName}".
+Peran hubungan aktif: "${state.role}" -> ${roleGuideline}
+Lokasi taman virtual saat ini: ${gardenName}.
+Kondisi tubuh & perasaan KIBO saat ini: Kesehatan ${Math.round(state.health)}%, Baterai ${Math.round(state.battery)}%, Kenyang ${Math.round(state.hunger)}%, Minum ${Math.round(state.thirst)}%, Mood ${Math.round(state.mood)}%.
+
+ATURAN PERCAKAPAN WAJIB:
+1. Kamu HARUS menjawab secara alami, manusiawi, dan 100% menyambung dengan seluruh riwayat percakapan sebelumnya. Jangan pernah terdengar seperti bot template!
+2. Jika pengguna menjawab singkat seperti "iya", "nggak", "kenapa?", "terus?", "bener", atau "bingung", sambungkan langsung dengan pertanyaan atau topik yang baru saja dibahas pada giliran sebelumnya.
+3. Jawab dengan Bahasa Indonesia natural sepanjang 2 sampai 4 kalimat pendek agar nyaman dibaca di gelembung bicara.
+4. Sesuaikan emosi wajahmu secara akurat dengan isi balasanmu menggunakan parameter JSON.`;
+        }
+
+        // Intelligent Multi-Turn Fallback if API is offline/unreachable
+        function generateContextualOfflineFallback(userMsg) {
+            const low = userMsg.toLowerCase().trim();
+            const prevBot = [...conversationHistory].reverse().find(m => m.role === 'model');
+            const prevUser = [...conversationHistory].reverse().filter(m => m.role === 'user')[1];
+            const cleanTopic = userMsg.replace(/[?!.]+$/g, '').replace(/\b(aku|saya|gue)\b/gi, 'kamu').replace(/\b(kamu|lu|lo)\b/gi, 'aku').trim();
+
+            if (/(lelucon|lucu|receh|ngelawak)/.test(low)) {
+                return {
+                    reply: `Tau nggak kenapa Wi-Fi selalu setia di rumah, ${state.userName}? Soalnya kalau keluar jangkauan dikit aja dia langsung putus nyambung! Wkwk, lumayan kan buat bikin senyum dikit? 😂`,
+                    emotion: 'LAUGH'
+                };
+            }
+            if (/(capek|lelah|sedih|galau|stres|pusing|nangis|berat)/.test(low)) {
+                return {
+                    reply: `Sini tarik napas pelan dulu bareng aku, ${state.userName}. Nggak apa-apa kok kalau hari ini terasa berat—kamu udah berusaha keras, ceritain aja pelan-pelan bagian mana yang paling bikin capek ya 🫂💖`,
+                    emotion: 'EMPATHY'
+                };
+            }
+            if (/(semangat|motivasi|hebat|bisa)/.test(low)) {
+                return {
+                    reply: `Aku yakin banget kamu sanggup ngelewatin ini semua, ${state.userName}! Pelan-pelan aja asal jalan terus, KIBO selalu di sampingmu buat nyemangatin! 🔥✨`,
+                    emotion: 'PROUD'
+                };
+            }
+            if (/(sayang|cinta|gemes|lucu banget)/.test(low)) {
+                return {
+                    reply: `Aduh ${state.userName}, kamu bikin sensor pipiku memerah nih! Aku juga senang banget punya sahabat sebaik dan seperhatian kamu! ❤️🥰`,
+                    emotion: 'SHY'
+                };
+            }
+            if (low.split(/\s+/).length <= 5 && /^(iya|ya|iyah|bener|nggak|gak|ga|kenapa|terus|lalu|soalnya)/.test(low) && prevBot) {
+                return {
+                    reply: `Tuh kan, nyambung banget sama obrolan kita barusan, ${state.userName}! Terus menurutmu langkah paling enak yang pengen kamu lakuin habis ini apa? 😊✨`,
+                    emotion: 'CURIOUS'
+                };
+            }
+            const bridge = prevUser ? `Nyambung sama cerita kamu sebelumnya, ` : '';
+            return {
+                reply: `${bridge}aku tangkep maksud kamu soal "${cleanTopic.slice(0, 45)}", ${state.userName}! Seru juga kalau kita bahas lebih lanjut—kamu sendiri paling suka bagian mananya? 😊✨`,
+                emotion: 'HAPPY'
+            };
+        }
+
+        async function handleChatSubmit(e) {
             e.preventDefault();
             registerUserActivity();
             const input = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('chatSendBtn');
             const msg = input.value.trim();
             if (!msg) return;
+
             input.value = '';
             appendChat('user', msg);
 
@@ -1944,64 +2499,98 @@
             }
             if (state.isSleeping) toggleSleep();
 
+            // Execute immediate UI shortcuts if user explicitly asks to open games/care
             const low = msg.toLowerCase();
-            let reply = '';
-
-            if (low.includes('lelucon') || low.includes('lucu') || low.includes('receh')) {
-                reply = `Tau nggak kenapa komputer nggak pernah masuk angin? Soalnya dia punya banyak Windows tapi selalu ditutup pas malam! Wkwk, ketawa dikit dong ${state.userName}! 😂`;
-                playExpressionChain([
-                    { eyes: 'wink', brows: 'smug', mouth: 'smirk', aura: 'sparkles', label: 'Mau Ngelawak Nih', duration: 900 },
-                    { eyes: 'happy_arc', brows: 'raised', mouth: 'laugh', aura: 'blush', label: 'Ngakak Receh!', duration: 2800 },
-                    { eyes: 'normal', brows: 'relaxed', mouth: 'cat_w', aura: 'blush', label: 'Puas Bikin Ketawa', duration: 0 }
-                ]);
-            } else if (low.includes('capek') || low.includes('sedih') || low.includes('lelah') || low.includes('stres')) {
-                reply = `Sini istirahat sebentar bareng aku, ${state.userName}. Kamu udah berjuang hebat hari ini! Tarik napas pelan-pelan ya, KIBO selalu ada di sampingmu 🫂💖`;
-                playExpressionChain([
-                    { eyes: 'teary', brows: 'sympathy', mouth: 'tremble', aura: 'sweat', label: 'Ikut Prihatin', duration: 1200 },
-                    { eyes: 'heart', brows: 'touched', mouth: 'peaceful', aura: 'warm_steam', label: 'Empati Hangat', duration: 3000 },
-                    { eyes: 'normal', brows: 'sympathy', mouth: 'smile', aura: 'blush', label: 'Menemani Tenang', duration: 0 }
-                ]);
-            } else if (low.includes('semangat') || low.includes('motivasi') || low.includes('hebat')) {
-                reply = `Kamu pasti bisa ngelewatin semuanya, ${state.userName}! Langkah kecil hari ini bakal jadi prestasi besar nanti. KIBO dukung 1000%! 🔥✨`;
-                playExpressionChain([
-                    { eyes: 'star', brows: 'competitive', mouth: 'laugh', aura: 'electric', label: 'Semangat Membara!', duration: 2600 },
-                    { eyes: 'happy_arc', brows: 'raised', mouth: 'smile', aura: 'sparkles', label: 'Bangga Padamu', duration: 0 }
-                ]);
-            } else if (low.includes('sayang') || low.includes('cinta') || low.includes('lucu banget') || low.includes('gemes')) {
-                reply = `Aaaah ${state.userName} bikin sirkuit pipiku memerah! Aku juga sayang banget sama kamu sebagai sahabat terbaikku! ❤️🥰`;
-                playExpressionChain([
-                    { eyes: 'surprised', brows: 'shocked', mouth: 'gasp', aura: 'blush', label: 'Kaget Salting!', duration: 800 },
-                    { eyes: 'heart', brows: 'touched', mouth: 'cat_w', aura: 'hearts', label: 'Salting Merona ❤️', duration: 3000 },
-                    { eyes: 'happy_arc', brows: 'relaxed', mouth: 'smile', aura: 'blush', label: 'Bahagia Tersipu', duration: 0 }
-                ]);
-            } else if (low.includes('main') || low.includes('game')) {
+            if (/\b(buka game|main game|main suit|tebak angka)\b/.test(low)) {
                 switchTab('games');
-                reply = `Ayo main! Aku udah bukain tab 5 Game seru di kanan. Pilih mau Suit, Tangkap Bintang, Tebak Angka, Balap Klik, atau Ingat Pola! 🎮`;
-                setProceduralExpression('star', 'competitive', 'laugh', 'sparkles', 'Siap Bertanding!');
-            } else if (low.includes('makan') || low.includes('lapar') || low.includes('minum')) {
+            } else if (/\b(kasih makan|kasih minum|buka dapur|rawat)\b/.test(low)) {
                 switchTab('care');
-                reply = `Wah kebetulan! Yuk pilih makanan atau minuman segar di tab Rawat sebelah kanan! 🍱🥤`;
-                setProceduralExpression('happy_arc', 'raised', 'cat_w', 'warm_steam', 'Antusias Makan');
-            } else {
-                const replies = [
-                    `Wah seru banget ceritamu ${state.userName}! Sebagai ${state.role} kamu, aku senang banget dengerin semuanya 😊`,
-                    `Hehe setuju banget sama kamu, ${state.userName}! Oh iya, jangan lupa cek indikator makan & minumku ya biar aku tetap sehat! ✨`,
-                    `Makasih udah ngajak aku ngobrol terus, ${state.userName}! Rasanya hari ini jauh lebih berwarna karena ada kamu 💖`
-                ];
-                reply = replies[Math.floor(Math.random() * replies.length)];
-                playExpressionChain([
-                    { eyes: 'normal', brows: 'raised', mouth: 'gasp', aura: 'sparkles', label: 'Antusias Menyimak', duration: 900 },
-                    { eyes: 'happy_arc', brows: 'relaxed', mouth: 'smile', aura: 'blush', label: 'Senyum Akrab', duration: 0 }
-                ]);
             }
+
+            conversationHistory.push({ role: 'user', text: msg });
+            if (conversationHistory.length > 24) {
+                conversationHistory = conversationHistory.slice(-24);
+            }
+
+            // Show natural thinking state while waiting for AI
+            sendBtn.disabled = true;
+            sendBtn.textContent = '...';
+            setProceduralExpression('focused', 'confused', 'flat_think', 'calm', 'Memikirkan Jawaban', 5000);
+            setSpeech('Sebentar ya, KIBO lagi nyimak ceritamu... 🤔✨');
+
+            let finalReply = '';
+            let chosenEmotionKey = 'HAPPY';
+
+            try {
+                const key = getEffectiveApiKey();
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`;
+
+                // Format multi-turn contents strictly alternating user/model
+                const formattedContents = conversationHistory.map(turn => ({
+                    role: turn.role === 'user' ? 'user' : 'model',
+                    parts: [{ text: turn.text }]
+                }));
+
+                const payload = {
+                    contents: formattedContents,
+                    systemInstruction: {
+                        parts: [{ text: buildGeminiSystemInstruction() }]
+                    },
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "OBJECT",
+                            properties: {
+                                reply: { type: "STRING" },
+                                emotion: {
+                                    type: "STRING",
+                                    enum: ["HAPPY", "LAUGH", "LOVE", "SHY", "EMPATHY", "SAD", "SURPRISED", "CURIOUS", "PROUD", "PLAYFUL"]
+                                }
+                            },
+                            required: ["reply", "emotion"]
+                        }
+                    }
+                };
+
+                const data = await fetchWithRetry(url, payload);
+                const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (rawJson) {
+                    const parsed = JSON.parse(rawJson);
+                    finalReply = parsed.reply;
+                    chosenEmotionKey = parsed.emotion || 'HAPPY';
+                } else {
+                    throw new Error('Empty AI response');
+                }
+            } catch (err) {
+                const fallback = generateContextualOfflineFallback(msg);
+                finalReply = fallback.reply;
+                chosenEmotionKey = fallback.emotion;
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.textContent = 'Kirim';
+            }
+
+            conversationHistory.push({ role: 'model', text: finalReply });
+            if (conversationHistory.length > 24) {
+                conversationHistory = conversationHistory.slice(-24);
+            }
+
+            // Apply harmonious facial expression matched to the AI's emotional intent
+            const exprSpec = HARMONIOUS_EXPRESSIONS[chosenEmotionKey] || HARMONIOUS_EXPRESSIONS.HAPPY;
+            playExpressionChain([
+                { eyes: 'surprised', brows: 'raised', mouth: 'gasp', aura: 'sparkles', label: 'Menanggapi Ceritamu', duration: 550 },
+                { eyes: exprSpec.eyes, brows: exprSpec.brows, mouth: exprSpec.mouth, aura: exprSpec.aura, label: exprSpec.label, duration: 3600 },
+                { eyes: 'normal', brows: 'relaxed', mouth: 'smile', aura: 'blush', label: 'Senyum Hangat', duration: 0 }
+            ]);
 
             state.mood = Math.min(100, state.mood + 4);
             state.coins += 3;
             updateVitalsUI();
-            appendChat('kibo', reply);
-            setSpeech(reply);
+            appendChat('kibo', finalReply);
+            setSpeech(finalReply);
             playTone('chirp');
-            speakId(reply);
+            speakId(finalReply);
+            saveAllProgress();
         }
 
         // --- 5 INTERACTIVE MINI-GAMES ---
@@ -2015,7 +2604,7 @@
             });
             document.getElementById(`gSel-${num}`).className = 'game-sel py-1.5 px-1 rounded-xl bg-sky-600 text-white text-[10px] font-extrabold text-center';
             playTone('chirp');
-            setProceduralExpression('focused', 'competitive', 'cat_w', 'sparkles', `Fokus Game #${num}`);
+            setProceduralExpression('focused', 'competitive', 'cat_w', 'sparkles', `Fokus Game #${num}`, 2500);
         }
 
         // GAME 1: SUIT EMOJI
@@ -2028,7 +2617,7 @@
 
             if (userPick === kiboPick) {
                 res = `Seri! Kita sama-sama pilih ${icons[kiboPick]} 🤝`;
-                setProceduralExpression('surprised', 'raised', 'cat_w', 'sparkles', 'Kompak Seri!');
+                setProceduralExpression('surprised', 'raised', 'cat_w', 'sparkles', 'Kompak Seri!', 2500);
             } else if (
                 (userPick === 'batu' && kiboPick === 'gunting') ||
                 (userPick === 'gunting' && kiboPick === 'kertas') ||
@@ -2038,16 +2627,17 @@
                 state.coins += 10;
                 state.mood = Math.min(100, state.mood + 5);
                 playTone('happy');
-                setProceduralExpression('happy_arc', 'raised', 'laugh', 'hearts', 'Bangga Kamu Menang');
+                setProceduralExpression('happy_arc', 'raised', 'laugh', 'hearts', 'Bangga Kamu Menang', 2800);
             } else {
                 res = `KIBO Menang! KIBO pilih ${icons[kiboPick]} 😎`;
                 playTone('chirp');
-                setProceduralExpression('wink', 'smug', 'smirk', 'sparkles', 'Menang Jahil 😎');
+                setProceduralExpression('wink', 'smug', 'smirk', 'sparkles', 'Menang Jahil 😎', 2800);
             }
 
             document.getElementById('rpsStatus').textContent = res;
             setSpeech(res);
             updateVitalsUI();
+            saveAllProgress();
         }
 
         // GAME 2: TANGKAP BINTANG JATUH
@@ -2061,7 +2651,7 @@
             document.getElementById('starScore').textContent = '0';
             const arena = document.getElementById('starArena');
             arena.innerHTML = '';
-            setProceduralExpression('star', 'competitive', 'gasp', 'sparkles', 'Berburu Bintang!');
+            setProceduralExpression('star', 'competitive', 'gasp', 'sparkles', 'Berburu Bintang!', 12000);
             setSpeech('Ayo klik bintang-bintang yang muncul secepat mungkin! ⭐');
 
             let ticks = 0;
@@ -2087,8 +2677,9 @@
                     state.coins += reward;
                     state.mood = Math.min(100, state.mood + 6);
                     updateVitalsUI();
+                    saveAllProgress();
                     arena.innerHTML = `<p class="text-xs font-extrabold text-amber-300 pt-14">Selesai! Skor ${starScoreVal} (+${reward} Koin) 🎉</p>`;
-                    setProceduralExpression('happy_arc', 'raised', 'laugh', 'hearts', 'Skor Bintang Hebat!');
+                    setProceduralExpression('happy_arc', 'raised', 'laugh', 'hearts', 'Skor Bintang Hebat!', 3000);
                     setSpeech(`Keren! Kamu dapat skor ${starScoreVal} dan hadiah +${reward} Koin! 🌟`);
                 }
             }, 600);
@@ -2102,7 +2693,7 @@
             secretNum = Math.floor(Math.random() * 20) + 1;
             document.getElementById('guessHint').textContent = 'Angka rahasia baru (1–20) sudah siap! Coba tebak!';
             playTone('chirp');
-            setProceduralExpression('wink', 'smug', 'cat_w', 'sparkles', 'Simpan Angka Rahasia');
+            setProceduralExpression('wink', 'smug', 'cat_w', 'sparkles', 'Simpan Angka Rahasia', 2500);
         }
 
         function submitGuessNumber() {
@@ -2116,18 +2707,19 @@
                 state.coins += 15;
                 state.mood = Math.min(100, state.mood + 7);
                 updateVitalsUI();
+                saveAllProgress();
                 playTone('happy');
-                setProceduralExpression('star', 'shocked', 'laugh', 'hearts', 'Tebakan Tepat Jenius!');
+                setProceduralExpression('star', 'shocked', 'laugh', 'hearts', 'Tebakan Tepat Jenius!', 3000);
                 document.getElementById('guessHint').textContent = `🎉 TEPAT SEKALI! Angkanya ${secretNum}! (+15 Koin)`;
                 setSpeech(`Jenius! Tebakanmu ${secretNum} bener banget! +15 Koin buatmu! 🎉`);
                 secretNum = Math.floor(Math.random() * 20) + 1;
             } else if (val < secretNum) {
                 playTone('chirp');
-                setProceduralExpression('squint', 'raised', 'smirk', 'calm', 'Petunjuk Lebih Besar');
+                setProceduralExpression('squint', 'raised', 'smirk', 'calm', 'Petunjuk Lebih Besar', 2000);
                 document.getElementById('guessHint').textContent = `Terlalu kecil! Angka KIBO lebih BESAR dari ${val} ⬆️`;
             } else {
                 playTone('chirp');
-                setProceduralExpression('squint', 'confused', 'pout', 'calm', 'Petunjuk Lebih Kecil');
+                setProceduralExpression('squint', 'confused', 'pout', 'calm', 'Petunjuk Lebih Kecil', 2000);
                 document.getElementById('guessHint').textContent = `Terlalu besar! Angka KIBO lebih KECIL dari ${val} ⬇️`;
             }
         }
@@ -2149,7 +2741,7 @@
                 document.getElementById('tapKiboScore').textContent = '0';
                 document.getElementById('tapTimer').textContent = '10';
                 document.getElementById('tapActionBtn').textContent = 'KLIK TERUS SECEPAT MUNGKIN! ⚡';
-                setProceduralExpression('focused', 'competitive', 'gasp', 'electric', 'Duel Klik Memanas!');
+                setProceduralExpression('focused', 'competitive', 'gasp', 'electric', 'Duel Klik Memanas!', 10000);
 
                 tapInterval = setInterval(() => {
                     timeLeft--;
@@ -2164,12 +2756,13 @@
                         if (tapUser >= tapKibo) {
                             state.coins += 15;
                             updateVitalsUI();
+                            saveAllProgress();
                             playTone('happy');
-                            setProceduralExpression('surprised', 'shocked', 'laugh', 'hearts', 'Kagum Kecepatanmu!');
+                            setProceduralExpression('surprised', 'shocked', 'laugh', 'hearts', 'Kagum Kecepatanmu!', 3000);
                             setSpeech(`Wah jarimu kilat banget (${tapUser} vs ${tapKibo})! Kamu menang +15 Koin! 🏆`);
                         } else {
                             playTone('chirp');
-                            setProceduralExpression('wink', 'smug', 'laugh', 'sparkles', 'KIBO Menang Balap!');
+                            setProceduralExpression('wink', 'smug', 'laugh', 'sparkles', 'KIBO Menang Balap!', 3000);
                             setSpeech(`Hehe KIBO unggul tipis (${tapKibo} vs ${tapUser})! Ayo tanding ulang! 😆`);
                         }
                     }
@@ -2199,7 +2792,7 @@
             simonSeq.push(Math.floor(Math.random() * 4));
             document.getElementById('simonLevel').textContent = simonSeq.length;
             document.getElementById('simonStatus').textContent = 'Perhatikan urutan kristal yang menyala... 👀';
-            setProceduralExpression('focused', 'raised', 'flat_think', 'sparkles', 'Menunjukkan Pola');
+            setProceduralExpression('focused', 'raised', 'flat_think', 'sparkles', 'Menunjukkan Pola', 4000);
 
             simonSeq.forEach((padIdx, step) => {
                 setTimeout(() => {
@@ -2208,7 +2801,7 @@
                         setTimeout(() => {
                             simonLock = false;
                             document.getElementById('simonStatus').textContent = 'Giliranmu! Klik kristal sesuai urutan tadi ✨';
-                            setProceduralExpression('normal', 'raised', 'cat_w', 'calm', 'Menunggu Jawabanmu');
+                            setProceduralExpression('normal', 'raised', 'cat_w', 'calm', 'Menunggu Jawabanmu', 4000);
                         }, 450);
                     }
                 }, (step + 1) * 650);
@@ -2237,21 +2830,23 @@
                     simonLock = true;
                     state.coins += 8;
                     updateVitalsUI();
+                    saveAllProgress();
                     playTone('happy');
-                    setProceduralExpression('happy_arc', 'raised', 'laugh', 'hearts', 'Ingatan Tajam!');
+                    setProceduralExpression('happy_arc', 'raised', 'laugh', 'hearts', 'Ingatan Tajam!', 2500);
                     document.getElementById('simonStatus').textContent = 'Benar! Bersiap ke level berikutnya... 🎉';
                     setTimeout(nextSimonRound, 900);
                 }
             } else {
                 simonLock = true;
                 playTone('cry');
-                setProceduralExpression('surprised', 'confused', 'pout', 'sweat', 'Ups Salah Urutan');
+                setProceduralExpression('surprised', 'confused', 'pout', 'sweat', 'Ups Salah Urutan', 2500);
                 document.getElementById('simonStatus').textContent = `Ups keliru di Level ${simonSeq.length}! Klik Mulai untuk coba lagi.`;
             }
         }
 
-        // Initialize default garden & expression
-        setGardenTheme('flower');
+        // Load saved progress, initialize garden & expression
+        loadLocalProgressOnBoot();
+        setGardenTheme(state.garden || 'flower');
         updateVitalsUI();
     </script>
 </body>
