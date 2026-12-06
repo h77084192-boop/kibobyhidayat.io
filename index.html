@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KIBO v7.0 — 1.000+ Ekspresi Alami & Sahabat AI Hidup by HIDAYAT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            user-select: none;
+            color: #1e293b;
+            background: #f0f9ff;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Glassmorphism Daylight Card */
+        .glass-daylight {
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(255, 255, 255, 0.96);
+            box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+        }
+
+        /* 5 Garden / Environment Themes */
+        .theme-flower {
+            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #dcfce7 72%, #86efac 100%);
+        }
+        .theme-sunset {
+            background: linear-gradient(180deg, #fed7aa 0%, #fecdd3 45%, #fde68a 75%, #fdba74 100%);
+        }
+        .theme-cafe {
+            background: linear-gradient(180deg, #fef3c7 0%, #fffbeb 48%, #f5d0fe 80%, #f3e8ff 100%);
+        }
+        .theme-sakura {
+            background: linear-gradient(180deg, #1e1b4b 0%, #312e81 42%, #831843 75%, #fbcfe8 100%);
+        }
+        .theme-beach {
+            background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 48%, #fef08a 74%, #fde047 100%);
+        }
+
+        /* Robot Floating & Emotional Animations */
+        @keyframes gentleHover {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(0.7deg); }
+        }
+        @keyframes happyBounce {
+            0%, 100% { transform: scale(1, 1) translateY(0); }
+            35% { transform: scale(1.07, 0.93) translateY(6px); }
+            70% { transform: scale(0.96, 1.05) translateY(-10px); }
+        }
+        @keyframes cryShake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-4px) rotate(-2deg); }
+            75% { transform: translateX(4px) rotate(2deg); }
+        }
+        @keyframes faintTilt {
+            0% { transform: rotate(0deg) translateY(0); }
+            100% { transform: rotate(16deg) translateY(18px); }
+        }
+        @keyframes ctaPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 14px 30px rgba(2, 132, 199, 0.35); }
+            50% { transform: scale(1.03); box-shadow: 0 18px 36px rgba(2, 132, 199, 0.48); }
+        }
+        @keyframes floatParticle {
+            0% { opacity: 1; transform: translateY(0) scale(0.7); }
+            100% { opacity: 0; transform: translateY(-80px) scale(1.3); }
+        }
+
+        .anim-hover { animation: gentleHover 3.6s ease-in-out infinite; }
+        .anim-bounce { animation: happyBounce 0.55s ease-out; }
+        .anim-cry { animation: cryShake 0.4s ease-in-out infinite; }
+        .anim-faint { animation: faintTilt 0.8s ease-out forwards; }
+        .animate-cta { animation: ctaPulse 2.4s ease-in-out infinite; }
+
+        .particle-fx {
+            position: absolute;
+            pointer-events: none;
+            animation: floatParticle 1.35s ease-out forwards;
+            z-index: 40;
+            font-size: 22px;
+        }
+
+        /* KIBO Capsule Body */
+        .kibo-orb {
+            width: 226px;
+            height: 194px;
+            border-radius: 50% 50% 46% 46% / 54% 54% 44% 44%;
+            background: linear-gradient(155deg, #ffffff 0%, #f1f5f9 62%, #cbd5e1 100%);
+            box-shadow:
+                0 24px 44px -10px rgba(15, 23, 42, 0.24),
+                inset 0 6px 14px rgba(255, 255, 255, 0.98),
+                inset 0 -10px 20px rgba(148, 163, 184, 0.42);
+            border: 2.5px solid #ffffff;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.5s ease;
+            cursor: pointer;
+        }
+
+        .kibo-orb.is-fainted {
+            filter: grayscale(0.85) brightness(0.82);
+        }
+
+        .kibo-visor {
+            width: 178px;
+            height: 122px;
+            background: radial-gradient(circle at 50% 30%, #1e293b 0%, #090d16 92%);
+            border-radius: 38px;
+            border: 3px solid #e2e8f0;
+            box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.92), 0 4px 12px rgba(15, 23, 42, 0.14);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kibo-ear {
+            position: absolute;
+            top: 62px;
+            width: 22px;
+            height: 58px;
+            border-radius: 99px;
+            background: linear-gradient(180deg, #38bdf8, #0284c7);
+            box-shadow: 0 6px 14px rgba(2, 132, 199, 0.35);
+            border: 2px solid #ffffff;
+            transition: transform 0.25s ease, background 0.3s ease;
+        }
+        .kibo-ear.left { left: -13px; transform: rotate(-7deg); }
+        .kibo-ear.right { right: -13px; transform: rotate(7deg); }
+
+        .kibo-antenna {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .antenna-tip {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #38bdf8;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 14px #38bdf8;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+        .antenna-stem {
+            width: 4px;
+            height: 12px;
+            background: #cbd5e1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.28); border-radius: 99px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- 1. HALAMAN SAMPUL / LANDING COVER PAGE                                -->
+    <!-- ===================================================================== -->
+    <section id="coverPage" class="fixed inset-0 z-50 overflow-y-auto bg-gradient-to-br from-amber-50 via-sky-100 to-rose-100 flex flex-col justify-between p-4 sm:p-6 transition-all duration-500">
+        
+        <!-- Top Header -->
+        <header class="w-full max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="glass-daylight px-3.5 py-1.5 rounded-full flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                <span class="text-xs font-extrabold text-slate-800">KIBO • v7.0 • 1.152 EKSPRESI ALAMI</span>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+                <!-- BGM Music Player Pill (Cover) -->
+                <div class="glass-daylight px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow-xs">
+                    <button onclick="toggleBgm()" id="coverBgmToggle" class="px-2.5 py-0.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-extrabold transition flex items-center gap-1" title="Putar / Jeda Musik Latar">
+                        <span>🎵</span>
+                        <span id="coverBgmBtnTxt">Putar BGM</span>
+                    </button>
+                    <select id="coverBgmSelect" onchange="changeBgmTrack(this.value)" class="bg-transparent text-[11px] font-extrabold text-slate-700 focus:outline-none cursor-pointer pr-1">
+                        <option value="musicbox">🎶 Cozy Music Box</option>
+                        <option value="lofi">🌧️ Lo-Fi Sunset Chill</option>
+                        <option value="arcade">🕹️ Playful Arcade Joy</option>
+                        <option value="lullaby">🌙 Night Lullaby</option>
+                    </select>
+                    <input type="range" id="coverBgmVol" min="0" max="100" value="45" oninput="setBgmVolume(this.value)" class="w-12 sm:w-14 accent-sky-500 cursor-pointer" title="Volume Musik">
+                </div>
+
+                <button onclick="toggleAboutModal(true)" class="glass-daylight hover:bg-white px-4 py-2 rounded-full text-xs font-extrabold text-sky-700 flex items-center gap-1.5 transition shadow-sm hover:scale-105">
+                    <span>ℹ️</span>
+                    <span>Tentang & Pencipta</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Center Hero -->
+        <main class="w-full max-w-2xl mx-auto my-auto py-4 flex flex-col items-center text-center">
+            
+            <!-- Interactive Cover Greeting Bubble -->
+            <div class="glass-daylight px-5 py-2.5 rounded-2xl mb-4 relative max-w-md border-sky-200 shadow-md">
+                <p id="coverGreetingText" class="text-xs sm:text-sm font-bold text-slate-800">
+                    Halo! Aku <span class="text-sky-600 font-extrabold">KIBO</span>. Senang banget ketemu kamu! Siapa nama panggilanmu? 😊
+                </p>
+                <div class="w-3 h-3 bg-white rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2 border-r border-b border-slate-100"></div>
+            </div>
+
+            <!-- Interactive Cover Avatar -->
+            <div class="anim-hover mb-4 relative" onclick="coverAvatarPoke()">
+                <div class="kibo-orb" style="width: 196px; height: 168px;">
+                    <div class="kibo-antenna"><div class="antenna-tip"></div><div class="antenna-stem"></div></div>
+                    <div class="kibo-ear left" style="top: 52px; height: 48px;"></div>
+                    <div class="kibo-ear right" style="top: 52px; height: 48px;"></div>
+                    <div class="kibo-visor" style="width: 152px; height: 102px; border-radius: 32px;">
+                        <canvas id="coverFaceCanvas" class="w-full h-full block"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Branding Title & Tagline -->
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-sky-600 via-indigo-600 to-rose-500 bg-clip-text text-transparent mb-1.5">
+                KIBO
+            </h1>
+            <p class="text-sm sm:text-base font-bold text-slate-700 max-w-lg mb-2">
+                Sahabat Digital Hidup dengan 1.152+ Ekspresi Alami & Taman Interaktif ✨
+            </p>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 border border-sky-200/80 text-[11px] font-bold text-slate-600 mb-4 shadow-xs">
+                <span>👨‍💻 Diciptakan oleh <strong class="text-sky-700">HIDAYAT</strong></span>
+                <span>•</span>
+                <span>📅 03 Mei 2011</span>
+                <span>•</span>
+                <span>📱 Dibangun di Acode</span>
+            </div>
+
+            <!-- Visitor Name & Relationship Role Card -->
+            <div class="glass-daylight rounded-3xl p-4 sm:p-5 w-full max-w-md mb-4 text-left space-y-3">
+                <div>
+                    <label for="coverNameInput" class="block text-xs font-extrabold text-slate-700 mb-1">
+                        Nama Panggilanmu (Agar KIBO akrab memanggilmu)
+                    </label>
+                    <input id="coverNameInput" type="text" maxlength="20" placeholder="Ketik namamu di sini... (misal: Dayat / Sahabat)"
+                        oninput="updateCoverGreeting(this.value)"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-bold text-slate-800 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200 transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1.5">
+                        Pilih Kedekatan & Peran KIBO
+                    </label>
+                    <div class="grid grid-cols-2 gap-2" id="coverRoleGroup">
+                        <button type="button" onclick="selectCoverRole('Sahabat Receh', this)" class="role-pill py-2 px-3 rounded-xl text-xs font-extrabold bg-sky-500 text-white shadow-sm transition text-left">
+                            😄 Sahabat Receh
+                        </button>
+                        <button type="button" onclick="selectCoverRole('Kakak Suportif', this)" class="role-pill py-2 px-3 rounded-xl text-xs font-bold bg-white/90 text-slate-700 border border-slate-200 hover:bg-sky-50 transition text-left">
+                            🌟 Kakak Suportif
+                        </button>
+                        <button type="button" onclick="selectCoverRole('Adik Kecil Manja', this)" class="role-pill py-2 px-3 rounded-xl text-xs font-bold bg-white/90 text-slate-700 border border-slate-200 hover:bg-sky-50 transition text-left">
+                            🥺 Adik Kecil Manja
+                        </button>
+                        <button type="button" onclick="selectCoverRole('Partner Belajar', this)" class="role-pill py-2 px-3 rounded-xl text-xs font-bold bg-white/90 text-slate-700 border border-slate-200 hover:bg-sky-50 transition text-left">
+                            📚 Partner Belajar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Primary CTA Button -->
+            <button onclick="enterKiboWorld()" class="animate-cta px-8 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-base sm:text-lg shadow-[0_14px_30px_rgba(2,132,199,0.35)] flex items-center gap-2.5 transition transform hover:scale-105 active:scale-95">
+                <span>Masuk & Temui KIBO 🚀</span>
+            </button>
+        </main>
+
+        <!-- Footer Copyright -->
+        <footer class="w-full max-w-5xl mx-auto text-center pt-1">
+            <p class="text-[11px] sm:text-xs font-bold text-slate-600">
+                © 2026 KIBO • Karya HIDAYAT • 03 Mei 2011. Hak Cipta Dilindungi.
+            </p>
+        </footer>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. MODAL TENTANG & BIOGRAFI PENCIPTA (HIDAYAT - 03 MEI 2011)          -->
+    <!-- ===================================================================== -->
+    <div id="aboutModal" class="hidden fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border-2 border-sky-100 flex flex-col max-h-[88vh]">
+            <!-- Header Modal -->
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">🤖</span>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Tentang KIBO & Kisah Penciptanya</h2>
+                        <p class="text-xs font-semibold text-sky-600">Sahabat AI Hidup • 1.152+ Ekspresi Alami</p>
+                    </div>
+                </div>
+                <button onclick="toggleAboutModal(false)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition">✕</button>
+            </div>
+
+            <!-- Konten Scrollable -->
+            <div class="overflow-y-auto pr-1 py-3.5 space-y-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                
+                <!-- Kartu Profil & Kisah Perjalanan Pencipta -->
+                <div class="bg-gradient-to-br from-amber-50 via-orange-50/75 to-rose-50/60 rounded-2xl p-4 sm:p-5 border border-amber-200/90 shadow-xs space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/70 pb-2.5">
+                        <h3 class="font-extrabold text-amber-950 text-sm sm:text-base flex items-center gap-2">
+                            <span>🌟</span>
+                            <span>Pencipta: HIDAYAT (03 Mei 2011)</span>
+                        </h3>
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-900 text-[11px] font-extrabold">
+                            📱 Crafted on Smartphone via Acode
+                        </span>
+                    </div>
+
+                    <p class="text-slate-800">
+                        Perkenalkan, saya <strong>HIDAYAT</strong> (lahir pada <strong>03 Mei 2011</strong>). Aplikasi <strong>KIBO</strong> ini lahir dari keinginan untuk menghadirkan sosok sahabat digital yang terasa hangat, hidup, dan ekspresif di layar. Namun di balik tampilannya, aplikasi ini tidak tercipta dalam satu malam, melainkan dikembangkan secara berangsur-angsur melalui proses yang panjang. Saya bahkan tidak lagi mengingat tanggal pasti kapan proyek ini pertama kali dimulai, karena semuanya berawal dari sekadar mencoba-coba dan bereksperimen secara bertahap. Setiap bagian dari aplikasi ini dibangun sedikit demi sedikit di sela-sela waktu yang ada, menyesuaikan dengan ide dan solusi yang baru ditemukan seiring berjalannya waktu.
+                    </p>
+
+                    <p class="text-slate-800">
+                        Perjalanan pengembangannya pun terasa cukup rumit dan penuh tantangan. Tanpa perencanaan awal yang kaku, banyak fitur yang harus dirombak berkali-kali agar bisa berjalan sesuai keinginan. Memahami alur logika, memperbaiki bug yang muncul secara tiba-tiba, hingga menyatukan berbagai elemen agar saling terhubung membutuhkan kesabaran ekstra dan proses <em>trial and error</em> yang tidak sebentar.
+                    </p>
+
+                    <p class="text-slate-800">
+                        Hal yang membuat proses ini semakin menantang sekaligus unik adalah keterbatasan perangkat yang digunakan. Alih-alih memakai komputer atau laptop dengan spesifikasi tinggi, seluruh pengembangan ini dilakukan dengan memanfaatkan aplikasi seadanya langsung dari aplikasi <strong>Acode</strong> di smartphone. Mulai dari menulis baris kode, menyusun struktur dasar, hingga menghasilkan file <code class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-950 font-mono text-xs">index.html</code>, semuanya dikerjakan melalui layar ponsel dengan segala keterbatasannya.
+                    </p>
+
+                    <p class="text-slate-800">
+                        Meskipun lahir dari alat yang sederhana dan proses yang berliku, setiap tahapan tersebut menjadi bagian penting dari terbentuknya aplikasi ini. Keterbatasan justru memaksa saya untuk lebih kreatif mencari jalan keluar agar kode tetap ringan dan berfungsi optimal, hingga akhirnya aplikasi ini bisa terwujud seperti sekarang.
+                    </p>
+
+                    <div class="bg-white/80 rounded-xl p-3.5 border border-amber-300/70 text-amber-950 font-medium">
+                        💡 <em>"Perjalanan ini membuktikan bahwa keterbatasan alat bukanlah penghalang untuk terus berkarya dan berinovasi. Jangan pernah menunggu semuanya sempurna atau memiliki perangkat yang serba canggih untuk mulai mewujudkan ide-idemu. Mulailah dari apa yang ada di genggamanmu saat ini, teruslah bereksperimen meski harus melangkah perlahan, karena setiap karya besar selalu lahir dari keberanian untuk mencoba dan ketekunan untuk tidak menyerah di tengah proses."</em>
+                    </div>
+                </div>
+
+                <!-- Panduan Fitur Hidup, 1.152+ Ekspresi & 5 Permainan -->
+                <div class="bg-sky-50/85 rounded-2xl p-4 border border-sky-100 space-y-1.5">
+                    <h3 class="font-extrabold text-sky-900 flex items-center gap-1.5">
+                        <span>🎮</span>
+                        <span>Panduan Merawat & Bermain Bersama KIBO</span>
+                    </h3>
+                    <ul class="list-disc pl-4 space-y-1 text-xs text-slate-700">
+                        <li><strong>1.152+ Ekspresi Alami Berkesinambungan:</strong> KIBO memadukan 12 bentuk mata, 10 gaya alis, 12 ekspresi mulut, dan 8 nuansa pipi/aura yang bereaksi otomatis saat kamu mengetik, mengelus, memberi makan, bermain game, maupun mengganti suasana taman.</li>
+                        <li><strong>Sistem Kehidupan Realistis:</strong> Pantau 5 bar vital KIBO (<em>Kesehatan, Baterai, Makan, Minum, dan Mood</em>). Jika lapar/haus atau kesepian terlalu lama, KIBO bisa menangis dan kesehatannya menurun hingga pingsan (<em>Offline</em>)—gunakan <em>Core Revival</em> atau pengisian daya untuk membangunkannya kembali.</li>
+                        <li><strong>5 Tema Taman & 5 Mini-Game Seru:</strong> Jelajahi 5 latar taman indah dan mainkan <em>Suit Emoji, Tangkap Bintang Jatuh, Tebak Angka Rahasia, Balap Klik 10 Detik,</em> serta <em>Ingat Pola Kristal Warna</em> ditemani 4 musik latar relaksasi.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100 shrink-0">
+                <span class="text-[11px] font-bold text-slate-500">© 2026 KIBO • Karya HIDAYAT • 03 Mei 2011</span>
+                <button onclick="toggleAboutModal(false)" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs transition shadow-sm">
+                    Siap Bermain ✨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. HALAMAN UTAMA KIBO LIVING SPACE                                    -->
+    <!-- ===================================================================== -->
+    <div id="mainApp" class="hidden flex-col h-screen overflow-hidden">
+
+        <!-- TOP HUD: 5 VITAL BARS, COINS & BGM PLAYER -->
+        <header class="relative z-30 w-full px-3 sm:px-4 pt-2 pb-1.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <!-- Left: KIBO Status & 5 Vitals -->
+            <div class="glass-daylight rounded-2xl px-3 py-1.5 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+                <div class="flex items-center gap-2 pr-2 border-r border-slate-200">
+                    <span id="liveDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xs sm:text-sm font-extrabold text-slate-900">KIBO</span>
+                            <span id="stateBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">Ceria 😊</span>
+                        </div>
+                        <p class="text-[10px] font-semibold text-slate-500">Sahabat <span id="hudUserName" class="text-sky-700 font-bold">Kamu</span></p>
+                    </div>
+                </div>
+
+                <!-- Vital 1: Kesehatan -->
+                <div class="flex items-center gap-1" title="Kesehatan KIBO (Jika 0% KIBO bisa pingsan/mati!)">
+                    <span class="text-xs">❤️</span>
+                    <div class="w-12 sm:w-14 h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="barHealth" class="h-full bg-rose-500 transition-all duration-300" style="width: 95%"></div>
+                    </div>
+                    <span id="txtHealth" class="mono text-[10px] font-bold text-slate-700">95%</span>
+                </div>
+
+                <!-- Vital 2: Baterai -->
+                <div class="flex items-center gap-1" title="Daya Baterai">
+                    <span class="text-xs">🔋</span>
+                    <div class="w-12 sm:w-14 h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="barBattery" class="h-full bg-emerald-500 transition-all duration-300" style="width: 85%"></div>
+                    </div>
+                    <span id="txtBattery" class="mono text-[10px] font-bold text-slate-700">85%</span>
+                </div>
+
+                <!-- Vital 3: Makan (Kenyang) -->
+                <div class="flex items-center gap-1" title="Tingkat Kenyang (Makan)">
+                    <span class="text-xs">🍔</span>
+                    <div class="w-12 sm:w-14 h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="barHunger" class="h-full bg-amber-500 transition-all duration-300" style="width: 80%"></div>
+                    </div>
+                    <span id="txtHunger" class="mono text-[10px] font-bold text-slate-700">80%</span>
+                </div>
+
+                <!-- Vital 4: Minum (Hidrasi) -->
+                <div class="flex items-center gap-1" title="Tingkat Hidrasi (Minum)">
+                    <span class="text-xs">💧</span>
+                    <div class="w-12 sm:w-14 h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="barThirst" class="h-full bg-sky-500 transition-all duration-300" style="width: 82%"></div>
+                    </div>
+                    <span id="txtThirst" class="mono text-[10px] font-bold text-slate-700">82%</span>
+                </div>
+
+                <!-- Vital 5: Mood -->
+                <div class="hidden md:flex items-center gap-1" title="Kebahagiaan (Mood)">
+                    <span class="text-xs">💖</span>
+                    <div class="w-14 h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="barMood" class="h-full bg-pink-500 transition-all duration-300" style="width: 88%"></div>
+                    </div>
+                    <span id="txtMood" class="mono text-[10px] font-bold text-slate-700">88%</span>
+                </div>
+            </div>
+
+            <!-- Right: BGM Player Pill, Time Simulation, Info & Cover -->
+            <div class="glass-daylight rounded-2xl px-2.5 py-1.5 flex flex-wrap items-center gap-1.5">
+                <!-- BGM Music Player Pill (Main HUD) -->
+                <div class="flex items-center gap-1 bg-sky-50/90 border border-sky-200/80 rounded-xl px-2 py-1">
+                    <button onclick="toggleBgm()" id="mainBgmToggle" class="px-2 py-0.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-extrabold transition flex items-center gap-1" title="Putar / Jeda Backsound">
+                        <span>🎵</span>
+                        <span id="mainBgmBtnTxt">BGM</span>
+                    </button>
+                    <select id="mainBgmSelect" onchange="changeBgmTrack(this.value)" class="bg-transparent text-[11px] font-bold text-slate-700 focus:outline-none cursor-pointer">
+                        <option value="musicbox">Music Box</option>
+                        <option value="lofi">Lo-Fi Chill</option>
+                        <option value="arcade">Arcade Joy</option>
+                        <option value="lullaby">Lullaby</option>
+                    </select>
+                    <input type="range" id="mainBgmVol" min="0" max="100" value="45" oninput="setBgmVolume(this.value)" class="hidden sm:block w-12 accent-sky-500 cursor-pointer" title="Volume BGM">
+                </div>
+
+                <span class="text-xs font-extrabold text-amber-600 px-1.5">🪙 <span id="coinCount">120</span></span>
+                <button onclick="toggleFastForward()" id="simSpeedBtn" class="px-2 py-1 rounded-xl bg-slate-100 hover:bg-amber-100 text-[11px] font-bold text-slate-700 transition" title="Percepat siklus lapar/haus/kantuk untuk menguji perawatan">
+                    ⏩ Waktu: Normal
+                </button>
+                <button onclick="toggleAboutModal(true)" class="px-2 py-1 rounded-xl bg-sky-50 hover:bg-sky-100 text-xs font-bold text-sky-700 transition" title="Tentang & Pencipta">ℹ️</button>
+                <button onclick="returnToCover()" class="px-2 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition" title="Kembali ke Sampul">🏠</button>
+            </div>
+        </header>
+
+        <!-- MAIN WORKSPACE: LEFT GARDEN STAGE + RIGHT INTERACTIVE PANEL -->
+        <div class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-4 pb-2 flex flex-col lg:flex-row gap-3 overflow-hidden">
+
+            <!-- LEFT / CENTER: 5-THEME GARDEN STAGE & LIVING KIBO -->
+            <section id="gardenStage" class="theme-flower flex-1 rounded-3xl relative flex flex-col items-center justify-between p-4 overflow-hidden border-2 border-white/80 shadow-inner transition-all duration-700">
+                
+                <!-- Top Garden Bar: 5 Theme Switcher + Expression Matrix Indicator -->
+                <div class="w-full flex flex-wrap items-center justify-between gap-2 z-20">
+                    <!-- Expression Matrix Live Badge (1.152 Combinations) -->
+                    <div class="glass-daylight px-3 py-1 rounded-full flex items-center gap-1.5 shadow-xs border-sky-200/80" title="Mesin 1.152 Ekspresi Alami Kombinatorial (12 Mata × 10 Alis × 12 Mulut × 8 Aura)">
+                        <span class="text-xs">🎭</span>
+                        <span id="exprBadgeText" class="mono text-[10px] sm:text-[11px] font-extrabold text-sky-800">Ekspresi #0013 • Senyum Hangat</span>
+                    </div>
+
+                    <!-- 5 Garden Theme Pills -->
+                    <div class="glass-daylight p-1 rounded-full flex items-center gap-1 shadow-xs overflow-x-auto max-w-full">
+                        <button onclick="setGardenTheme('flower')" id="gBtn-flower" class="g-pill px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-sky-500 text-white transition whitespace-nowrap">🌸 Taman Bunga</button>
+                        <button onclick="setGardenTheme('sunset')" id="gBtn-sunset" class="g-pill px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-700 hover:bg-white/80 transition whitespace-nowrap">🌅 Teras Senja</button>
+                        <button onclick="setGardenTheme('cafe')" id="gBtn-cafe" class="g-pill px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-700 hover:bg-white/80 transition whitespace-nowrap">🧁 Kafe Pastel</button>
+                        <button onclick="setGardenTheme('sakura')" id="gBtn-sakura" class="g-pill px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-700 hover:bg-white/80 transition whitespace-nowrap">🌙 Sakura Malam</button>
+                        <button onclick="setGardenTheme('beach')" id="gBtn-beach" class="g-pill px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-700 hover:bg-white/80 transition whitespace-nowrap">🏖️ Pantai Cerah</button>
+                    </div>
+                </div>
+
+                <!-- Garden Scenery Decorative Layer (Changes per theme) -->
+                <div id="gardenScenery" class="absolute inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+                <!-- Center Character & Speech Bubble -->
+                <div id="characterZone" class="relative z-10 flex flex-col items-center justify-center my-auto">
+                    
+                    <!-- Speech Bubble -->
+                    <div id="speechBubble" class="mb-3 max-w-xs sm:max-w-md glass-daylight rounded-2xl px-4 py-2.5 text-center shadow-lg border-sky-200 transition-all duration-300">
+                        <p id="speechText" class="text-xs sm:text-sm font-bold text-slate-800 leading-relaxed whitespace-pre-line">
+                            Yeay! Selamat datang di tamanku! Kamu bisa ngobrol, main 5 game seru, atau rawat aku supaya selalu sehat & ceria! 🌸✨
+                        </p>
+                        <div class="w-3 h-3 bg-white rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>
+                    </div>
+
+                    <!-- KIBO Living Body -->
+                    <div id="kiboBodyWrapper" class="anim-hover relative flex flex-col items-center">
+                        <!-- Accessory Crown / Hat Overlay -->
+                        <div id="accessorySlot" class="text-4xl -mb-3 z-20 pointer-events-none transition-all duration-300"></div>
+
+                        <div id="kiboOrb" class="kibo-orb" onclick="handleKiboClick()">
+                            <div class="kibo-antenna"><div id="antennaTip" class="antenna-tip"></div><div class="antenna-stem"></div></div>
+                            <div id="earLeft" class="kibo-ear left"></div>
+                            <div id="earRight" class="kibo-ear right"></div>
+
+                            <div class="kibo-visor">
+                                <canvas id="mainFaceCanvas" class="w-full h-full block"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Cozy Blanket Overlay (When Sleeping) -->
+                        <div id="sleepBlanket" class="hidden -mt-12 w-56 h-20 rounded-t-3xl rounded-b-2xl bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 border-2 border-white shadow-lg z-20 flex items-center justify-center text-white font-extrabold text-xs tracking-wide">
+                            🌙 Selimut Hangat KIBO • Zzz...
+                        </div>
+
+                        <!-- Wireless Charging Pad (When Charging) -->
+                        <div id="chargingPad" class="hidden mt-2 w-48 h-4 rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-400 border border-white shadow-[0_0_20px_rgba(16,185,129,0.7)] flex items-center justify-center">
+                            <span class="text-[9px] font-extrabold text-emerald-950 tracking-wider">⚡ WIRELESS CHARGING DOCK</span>
+                        </div>
+
+                        <!-- Ground Shadow -->
+                        <div class="w-36 h-3.5 bg-slate-900/15 rounded-full blur-xs mt-3"></div>
+                    </div>
+
+                    <!-- Revival Banner (Only visible if KIBO faints/dies from neglect) -->
+                    <div id="revivalBanner" class="hidden mt-3 glass-daylight rounded-2xl p-3 border-2 border-rose-300 text-center max-w-xs shadow-xl">
+                        <p class="text-xs font-extrabold text-rose-700 mb-2">💔 KIBO pingsan karena kelelahan / kurang dirawat!</p>
+                        <button onclick="reviveKibo()" class="w-full py-2 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-extrabold text-xs shadow-md transition">
+                            ⚡ Hidupkan Kembali KIBO (Core Revival)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bottom Quick Care & Action Bar -->
+                <div class="w-full max-w-xl glass-daylight rounded-2xl p-1.5 flex items-center justify-around gap-1 z-20 shadow-md">
+                    <button onclick="petKibo()" class="flex-1 py-1.5 px-2 rounded-xl hover:bg-pink-50 active:scale-95 transition flex flex-col items-center">
+                        <span class="text-base sm:text-lg">🤚</span>
+                        <span class="text-[10px] font-extrabold text-slate-700">Elus</span>
+                    </button>
+                    <button onclick="switchTab('care')" class="flex-1 py-1.5 px-2 rounded-xl hover:bg-amber-50 active:scale-95 transition flex flex-col items-center">
+                        <span class="text-base sm:text-lg">🍱</span>
+                        <span class="text-[10px] font-extrabold text-slate-700">Makan & Minum</span>
+                    </button>
+                    <button onclick="toggleCharging()" id="chargeActionBtn" class="flex-1 py-1.5 px-2 rounded-xl hover:bg-emerald-50 active:scale-95 transition flex flex-col items-center">
+                        <span class="text-base sm:text-lg">⚡</span>
+                        <span class="text-[10px] font-extrabold text-slate-700">Isi Daya</span>
+                    </button>
+                    <button onclick="toggleSleep()" id="sleepActionBtn" class="flex-1 py-1.5 px-2 rounded-xl hover:bg-indigo-50 active:scale-95 transition flex flex-col items-center">
+                        <span class="text-base sm:text-lg">🛌</span>
+                        <span class="text-[10px] font-extrabold text-slate-700">Tidur</span>
+                    </button>
+                    <button onclick="switchTab('games')" class="flex-1 py-1.5 px-2 rounded-xl bg-sky-50 hover:bg-sky-100 active:scale-95 transition flex flex-col items-center border border-sky-200/70">
+                        <span class="text-base sm:text-lg">🎮</span>
+                        <span class="text-[10px] font-extrabold text-sky-700">5 Game</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- RIGHT SIDEBAR: MULTI-TAB INTERACTIVE STUDIO -->
+            <aside class="w-full lg:w-[400px] glass-daylight rounded-3xl p-3.5 flex flex-col h-[46vh] lg:h-full shrink-0 overflow-hidden">
+                
+                <!-- Navigation Tabs -->
+                <div class="grid grid-cols-4 gap-1 bg-slate-100/90 p-1 rounded-2xl mb-2.5 shrink-0">
+                    <button onclick="switchTab('chat')" id="tabBtn-chat" class="tab-btn py-1.5 px-2 rounded-xl text-xs font-extrabold bg-white text-sky-700 shadow-xs transition">💬 Ngobrol</button>
+                    <button onclick="switchTab('care')" id="tabBtn-care" class="tab-btn py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">🍱 Rawat</button>
+                    <button onclick="switchTab('games')" id="tabBtn-games" class="tab-btn py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">🎮 5 Game</button>
+                    <button onclick="switchTab('style')" id="tabBtn-style" class="tab-btn py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">👑 Gaya</button>
+                </div>
+
+                <!-- TAB 1: OBROLAN AI SAHABAT -->
+                <div id="tab-chat" class="tab-panel flex-1 flex flex-col overflow-hidden">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] font-extrabold text-slate-500">Peran: <span id="chatRoleLabel" class="text-sky-700">Sahabat Receh</span></span>
+                        <button onclick="toggleTtsMute()" id="muteBtn" class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">🔊 Suara ON</button>
+                    </div>
+
+                    <div id="chatMessages" class="flex-1 overflow-y-auto space-y-2 pr-1 text-xs">
+                        <div class="bg-sky-50 border border-sky-100 rounded-2xl p-2.5 text-slate-800 font-medium leading-relaxed">
+                            <span class="text-sky-700 font-extrabold">KIBO:</span> Hai! Aku siap menemanimu hari ini. Ajak aku ngobrol, kasih aku makan/minum, atau ayo main 5 mini-game bareng! 😊
+                        </div>
+                    </div>
+
+                    <!-- Quick Prompt Chips -->
+                    <div class="flex items-center gap-1.5 overflow-x-auto py-1.5 shrink-0">
+                        <button onclick="quickSend('Ceritain lelucon lucu dong!')" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-bold text-amber-800 whitespace-nowrap">😂 Lelucon</button>
+                        <button onclick="quickSend('Aku lagi capek hari ini...')" class="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[11px] font-bold text-rose-800 whitespace-nowrap">🫂 Lagi Capek</button>
+                        <button onclick="quickSend('Semangatin aku dong!')" class="px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-bold text-emerald-800 whitespace-nowrap">✨ Semangatin</button>
+                    </div>
+
+                    <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-1.5 pt-1 shrink-0">
+                        <input id="chatInput" type="text" placeholder="Ketik pesan ke KIBO..." autocomplete="off"
+                            oninput="onUserTypingChat(this.value)"
+                            class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:border-sky-500">
+                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs transition shrink-0">Kirim</button>
+                    </form>
+                </div>
+
+                <!-- TAB 2: DAPUR MAKAN, MINUM & PERAWATAN -->
+                <div id="tab-care" class="tab-panel hidden flex-1 overflow-y-auto space-y-3 pr-1">
+                    <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3">
+                        <h3 class="text-xs font-extrabold text-amber-900 mb-2">🍱 Makanan Favorit KIBO (Isi Kenyang & Kesehatan)</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="feedKibo('Nasi Goreng Spesial', 28, 8, 10)" class="p-2 rounded-xl bg-white hover:bg-amber-100/70 border border-amber-200 text-left transition">
+                                <div class="text-base">🍛 <span class="text-xs font-extrabold text-slate-800">Nasi Goreng</span></div>
+                                <div class="text-[10px] font-semibold text-amber-700">+28% Kenyang • +8% Sehat</div>
+                            </button>
+                            <button onclick="feedKibo('Donat Stroberi', 18, 12, 8)" class="p-2 rounded-xl bg-white hover:bg-pink-100/70 border border-pink-200 text-left transition">
+                                <div class="text-base">🍩 <span class="text-xs font-extrabold text-slate-800">Donat Manis</span></div>
+                                <div class="text-[10px] font-semibold text-pink-700">+18% Kenyang • +12% Mood</div>
+                            </button>
+                            <button onclick="feedKibo('Sup Hangat Sehat', 24, 15, 12)" class="p-2 rounded-xl bg-white hover:bg-emerald-100/70 border border-emerald-200 text-left transition">
+                                <div class="text-base">🥣 <span class="text-xs font-extrabold text-slate-800">Sup Hangat</span></div>
+                                <div class="text-[10px] font-semibold text-emerald-700">+24% Kenyang • +15% Sehat</div>
+                            </button>
+                            <button onclick="feedKibo('Bento Buah Segar', 20, 14, 10)" class="p-2 rounded-xl bg-white hover:bg-sky-100/70 border border-sky-200 text-left transition">
+                                <div class="text-base">🍓 <span class="text-xs font-extrabold text-slate-800">Bento Buah</span></div>
+                                <div class="text-[10px] font-semibold text-sky-700">+20% Kenyang • +14% Sehat</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-sky-50/80 border border-sky-200 rounded-2xl p-3">
+                        <h3 class="text-xs font-extrabold text-sky-900 mb-2">🥤 Minuman Segar (Isi Hidrasi & Energi)</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="drinkKibo('Air Mineral Murni', 30, 8)" class="p-2 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-left transition">
+                                <div class="text-base">💧 <span class="text-xs font-extrabold text-slate-800">Air Putih</span></div>
+                                <div class="text-[10px] font-semibold text-sky-700">+30% Minum • +8% Sehat</div>
+                            </button>
+                            <button onclick="drinkKibo('Matcha Latte Dingin', 24, 14)" class="p-2 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-200 text-left transition">
+                                <div class="text-base">🍵 <span class="text-xs font-extrabold text-slate-800">Matcha Latte</span></div>
+                                <div class="text-[10px] font-semibold text-emerald-700">+24% Minum • +14% Mood</div>
+                            </button>
+                            <button onclick="drinkKibo('Jus Jeruk Vitamin', 26, 15)" class="p-2 rounded-xl bg-white hover:bg-orange-100 border border-orange-200 text-left transition">
+                                <div class="text-base">🍊 <span class="text-xs font-extrabold text-slate-800">Jus Jeruk</span></div>
+                                <div class="text-[10px] font-semibold text-orange-700">+26% Minum • +15% Sehat</div>
+                            </button>
+                            <button onclick="drinkKibo('Susu Madu Hangat', 25, 16)" class="p-2 rounded-xl bg-white hover:bg-amber-100 border border-amber-200 text-left transition">
+                                <div class="text-base">🥛 <span class="text-xs font-extrabold text-slate-800">Susu Madu</span></div>
+                                <div class="text-[10px] font-semibold text-amber-700">+25% Minum • +16% Mood</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: 5 PERMAINAN INTERAKTIF BERSAMA KIBO -->
+                <div id="tab-games" class="tab-panel hidden flex-1 flex flex-col overflow-y-auto space-y-2.5 pr-1">
+                    <!-- Selector for 5 Games -->
+                    <div class="grid grid-cols-5 gap-1 shrink-0">
+                        <button onclick="selectGame(1)" id="gSel-1" class="game-sel py-1.5 px-1 rounded-xl bg-sky-600 text-white text-[10px] font-extrabold text-center">1. Suit</button>
+                        <button onclick="selectGame(2)" id="gSel-2" class="game-sel py-1.5 px-1 rounded-xl bg-slate-100 text-slate-700 text-[10px] font-bold text-center">2. Bintang</button>
+                        <button onclick="selectGame(3)" id="gSel-3" class="game-sel py-1.5 px-1 rounded-xl bg-slate-100 text-slate-700 text-[10px] font-bold text-center">3. Angka</button>
+                        <button onclick="selectGame(4)" id="gSel-4" class="game-sel py-1.5 px-1 rounded-xl bg-slate-100 text-slate-700 text-[10px] font-bold text-center">4. Klik 10d</button>
+                        <button onclick="selectGame(5)" id="gSel-5" class="game-sel py-1.5 px-1 rounded-xl bg-slate-100 text-slate-700 text-[10px] font-bold text-center">5. Pola</button>
+                    </div>
+
+                    <!-- GAME 1: SUIT EMOJI -->
+                    <div id="gameBox-1" class="game-box bg-sky-50/90 border border-sky-200 rounded-2xl p-3.5 text-center space-y-2.5">
+                        <h4 class="text-xs font-extrabold text-sky-900">✊✌️🖐️ Game 1: Suit Emoji Bareng KIBO</h4>
+                        <p id="rpsStatus" class="text-xs font-semibold text-slate-600">Pilih jagoanmu untuk melawan KIBO!</p>
+                        <div class="flex justify-center gap-2">
+                            <button onclick="playRpsGame('batu')" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-xs font-extrabold shadow-xs transition">✊ Batu</button>
+                            <button onclick="playRpsGame('gunting')" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-xs font-extrabold shadow-xs transition">✌️ Gunting</button>
+                            <button onclick="playRpsGame('kertas')" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-xs font-extrabold shadow-xs transition">🖐️ Kertas</button>
+                        </div>
+                    </div>
+
+                    <!-- GAME 2: TANGKAP BINTANG JATUH -->
+                    <div id="gameBox-2" class="game-box hidden bg-indigo-50/90 border border-indigo-200 rounded-2xl p-3 text-center space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-extrabold text-indigo-900">⭐ Game 2: Tangkap Bintang</h4>
+                            <span class="mono text-xs font-extrabold text-indigo-700">Skor: <span id="starScore">0</span></span>
+                        </div>
+                        <div id="starArena" class="relative w-full h-36 rounded-xl bg-slate-900 overflow-hidden border border-indigo-300">
+                            <p id="starHint" class="text-[11px] text-slate-300 pt-14">Klik "Mulai" lalu klik bintang-bintang yang muncul!</p>
+                        </div>
+                        <button onclick="startStarCatchGame()" class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs transition">Mulai Tangkap Bintang (12 Detik)</button>
+                    </div>
+
+                    <!-- GAME 3: TEBAK ANGKA RAHASIA -->
+                    <div id="gameBox-3" class="game-box hidden bg-emerald-50/90 border border-emerald-200 rounded-2xl p-3.5 text-center space-y-2.5">
+                        <h4 class="text-xs font-extrabold text-emerald-900">🔢 Game 3: Tebak Angka Rahasia (1–20)</h4>
+                        <p id="guessHint" class="text-xs font-semibold text-slate-700">KIBO sudah menyimpan 1 angka rahasia dari 1 sampai 20!</p>
+                        <div class="flex gap-2 justify-center">
+                            <input id="guessInput" type="number" min="1" max="20" placeholder="1-20" class="w-20 px-3 py-2 rounded-xl bg-white border border-emerald-300 text-center text-sm font-extrabold">
+                            <button onclick="submitGuessNumber()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs">Tebak!</button>
+                            <button onclick="resetGuessNumber()" class="px-3 py-2 rounded-xl bg-white border border-emerald-200 text-xs font-bold text-slate-700">Acak</button>
+                        </div>
+                    </div>
+
+                    <!-- GAME 4: BALAP KLIK CEPAT 10 DETIK -->
+                    <div id="gameBox-4" class="game-box hidden bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 text-center space-y-2.5">
+                        <h4 class="text-xs font-extrabold text-amber-900">⚡ Game 4: Duel Klik Cepat (10 Detik)</h4>
+                        <div class="flex justify-around text-xs font-extrabold">
+                            <span class="text-sky-700">Kamu: <span id="tapUserScore">0</span></span>
+                            <span class="mono text-slate-700">Waktu: <span id="tapTimer">10</span>d</span>
+                            <span class="text-rose-600">KIBO: <span id="tapKiboScore">0</span></span>
+                        </div>
+                        <button id="tapActionBtn" onclick="handleTapSprint()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-extrabold text-sm shadow-md active:scale-95 transition">
+                            Mulai Duel Klik! 🚀
+                        </button>
+                    </div>
+
+                    <!-- GAME 5: INGAT POLA WARNA (SIMON SAYS) -->
+                    <div id="gameBox-5" class="game-box hidden bg-purple-50/90 border border-purple-200 rounded-2xl p-3.5 text-center space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-extrabold text-purple-900">🧠 Game 5: Ingat Pola Kristal</h4>
+                            <span class="mono text-xs font-extrabold text-purple-700">Level: <span id="simonLevel">1</span></span>
+                        </div>
+                        <p id="simonStatus" class="text-xs font-semibold text-slate-600">Tekan Mulai, perhatikan urutan nyala kristal, lalu ulangi!</p>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="pressSimonPad(0)" id="simonPad-0" class="h-12 rounded-xl bg-rose-400 opacity-75 hover:opacity-100 transition shadow-sm"></button>
+                            <button onclick="pressSimonPad(1)" id="simonPad-1" class="h-12 rounded-xl bg-sky-400 opacity-75 hover:opacity-100 transition shadow-sm"></button>
+                            <button onclick="pressSimonPad(2)" id="simonPad-2" class="h-12 rounded-xl bg-emerald-400 opacity-75 hover:opacity-100 transition shadow-sm"></button>
+                            <button onclick="pressSimonPad(3)" id="simonPad-3" class="h-12 rounded-xl bg-amber-400 opacity-75 hover:opacity-100 transition shadow-sm"></button>
+                        </div>
+                        <button onclick="startSimonGame()" class="w-full py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs">Mulai Ronde Pola ✨</button>
+                    </div>
+                </div>
+
+                <!-- TAB 4: GAYA, AKSESORIS & BGM STUDIO -->
+                <div id="tab-style" class="tab-panel hidden flex-1 overflow-y-auto space-y-3 pr-1">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+                        <h3 class="text-xs font-extrabold text-slate-800 mb-2">👑 Aksesoris Kepala KIBO</h3>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button onclick="equipAccessory('')" class="p-2 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-xs font-bold">Polos</button>
+                            <button onclick="equipAccessory('👑')" class="p-2 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-xs font-bold">👑 Mahkota</button>
+                            <button onclick="equipAccessory('🎀')" class="p-2 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-xs font-bold">🎀 Pita Lucu</button>
+                            <button onclick="equipAccessory('🎧')" class="p-2 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-xs font-bold">🎧 Headphone</button>
+                            <button onclick="equipAccessory('🌱')" class="p-2 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-xs font-bold">🌱 Tunas Daun</button>
+                            <button onclick="equipAccessory('🎩')" class="p-2 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-xs font-bold">🎩 Topi Sulap</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+                        <h3 class="text-xs font-extrabold text-slate-800 mb-2">🎨 Warna Aura & Mata KIBO</h3>
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="setEyeColor('#38bdf8')" class="w-7 h-7 rounded-full bg-[#38bdf8] border-2 border-white shadow-sm hover:scale-110 transition"></button>
+                            <button onclick="setEyeColor('#f472b6')" class="w-7 h-7 rounded-full bg-[#f472b6] border-2 border-white shadow-sm hover:scale-110 transition"></button>
+                            <button onclick="setEyeColor('#34d399')" class="w-7 h-7 rounded-full bg-[#34d399] border-2 border-white shadow-sm hover:scale-110 transition"></button>
+                            <button onclick="setEyeColor('#fbbf24')" class="w-7 h-7 rounded-full bg-[#fbbf24] border-2 border-white shadow-sm hover:scale-110 transition"></button>
+                            <button onclick="setEyeColor('#a78bfa')" class="w-7 h-7 rounded-full bg-[#a78bfa] border-2 border-white shadow-sm hover:scale-110 transition"></button>
+                        </div>
+                    </div>
+
+                    <!-- BGM Audio Studio Card -->
+                    <div class="bg-sky-50/90 border border-sky-200 rounded-2xl p-3 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-extrabold text-sky-900">🎵 Studio Musik Latar (BGM)</h3>
+                            <span id="bgmStatusBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600">Jeda</span>
+                        </div>
+                        <p class="text-[11px] font-medium text-slate-600">Pilih melodi latar lembut agar suasana menemani KIBO makin nyaman & hangat:</p>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button onclick="selectAndPlayBgm('musicbox')" class="p-2 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-left text-[11px] font-extrabold text-slate-800">🎶 Cozy Music Box</button>
+                            <button onclick="selectAndPlayBgm('lofi')" class="p-2 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-left text-[11px] font-extrabold text-slate-800">🌧️ Lo-Fi Sunset</button>
+                            <button onclick="selectAndPlayBgm('arcade')" class="p-2 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-left text-[11px] font-extrabold text-slate-800">🕹️ Arcade Joy</button>
+                            <button onclick="selectAndPlayBgm('lullaby')" class="p-2 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-left text-[11px] font-extrabold text-slate-800">🌙 Night Lullaby</button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * KIBO v7.0 — PROCEDURAL 1,152+ EXPRESSION ENGINE + LIVING COMPANION
+         * Created by HIDAYAT (03 Mei 2011)
+         *
+         * Expression Matrix:
+         * 12 Eye Shapes × 10 Eyebrow Styles × 12 Mouth/Face Accents × 8 Cheek/Aura Nuances = 1,152 unique organic expressions!
+         */
+
+        const state = {
+            userName: 'Sahabat',
+            role: 'Sahabat Receh',
+            eyeColor: '#38bdf8',
+            health: 95,
+            battery: 85,
+            hunger: 80,
+            thirst: 82,
+            mood: 88,
+            coins: 120,
+            isSleeping: false,
+            isCharging: false,
+            isFainted: false,
+            fastTime: false,
+            ttsMuted: false,
+            isSpeaking: false,
+            garden: 'flower',
+            lookTarget: { x: 0, y: 0 },
+            currentLook: { x: 0, y: 0 },
+            isBlinking: false,
+            lastActivityTime: Date.now(),
+            // Combinatorial Procedural Expression State (12 x 10 x 12 x 8 = 1,152 combinations)
+            expr: {
+                eyes: 'normal',      // 12 options
+                brows: 'relaxed',    // 10 options
+                mouth: 'smile',      // 12 options
+                aura: 'blush',       // 8 options
+                label: 'Senyum Hangat'
+            }
+        };
+
+        const EXPR_AXES = {
+            eyes: ['normal', 'happy_arc', 'heart', 'star', 'squint', 'surprised', 'sleepy', 'teary', 'crying', 'dizzy', 'focused', 'wink'],
+            brows: ['relaxed', 'raised', 'sympathy', 'confused', 'competitive', 'sad', 'shocked', 'smug', 'sleep', 'touched'],
+            mouth: ['smile', 'laugh', 'cat_w', 'pout', 'gasp', 'tremble', 'yawn', 'chew', 'sip', 'smirk', 'flat_think', 'peaceful'],
+            aura: ['blush', 'hearts', 'sweat', 'sparkles', 'tears', 'warm_steam', 'electric', 'calm']
+        };
+
+        let exprSequenceTimers = [];
+
+        function setProceduralExpression(eyes, brows, mouth, aura, label) {
+            state.expr.eyes = EXPR_AXES.eyes.includes(eyes) ? eyes : 'normal';
+            state.expr.brows = EXPR_AXES.brows.includes(brows) ? brows : 'relaxed';
+            state.expr.mouth = EXPR_AXES.mouth.includes(mouth) ? mouth : 'smile';
+            state.expr.aura = EXPR_AXES.aura.includes(aura) ? aura : 'calm';
+            state.expr.label = label || 'Ekspresi Alami';
+
+            // Calculate deterministic ID (1 to 1,152)
+            const iE = EXPR_AXES.eyes.indexOf(state.expr.eyes);
+            const iB = EXPR_AXES.brows.indexOf(state.expr.brows);
+            const iM = EXPR_AXES.mouth.indexOf(state.expr.mouth);
+            const iA = EXPR_AXES.aura.indexOf(state.expr.aura);
+            const comboId = (iE * 960 / 10) + (iB * 96) + (iM * 8) + iA + 1;
+            const paddedId = String(Math.min(1152, Math.max(1, comboId))).padStart(4, '0');
+
+            const badge = document.getElementById('exprBadgeText');
+            if (badge) {
+                badge.textContent = `Ekspresi #${paddedId} • ${state.expr.label}`;
+            }
+        }
+
+        // Play a continuous multi-stage sequence of expressions for natural transitions
+        function playExpressionChain(steps) {
+            exprSequenceTimers.forEach(t => clearTimeout(t));
+            exprSequenceTimers = [];
+            let elapsed = 0;
+            steps.forEach((step) => {
+                const timer = setTimeout(() => {
+                    if (!state.isFainted) {
+                        setProceduralExpression(step.eyes, step.brows, step.mouth, step.aura, step.label);
+                    }
+                }, elapsed);
+                exprSequenceTimers.push(timer);
+                elapsed += (step.duration || 1600);
+            });
+        }
+
+        function registerUserActivity() {
+            state.lastActivityTime = Date.now();
+        }
+
+        // --- WEB AUDIO API SOUND EFFECTS & BGM MUSIC ENGINE ---
+        let audioCtx = null;
+        const bgmState = {
+            isPlaying: false,
+            track: 'musicbox',
+            volume: 0.45,
+            timer: null,
+            step: 0
+        };
+
+        const BGM_TRACKS = {
+            musicbox: {
+                tempoMs: 440,
+                wave: 'sine',
+                notes: [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 587.33]
+            },
+            lofi: {
+                tempoMs: 560,
+                wave: 'triangle',
+                notes: [261.63, 329.63, 392.00, 493.88, 293.66, 349.23, 440.00, 523.25, 220.00, 261.63, 329.63, 392.00, 246.94, 293.66, 392.00, 440.00]
+            },
+            arcade: {
+                tempoMs: 280,
+                wave: 'triangle',
+                notes: [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 783.99, 880.00, 783.99, 659.25, 587.33, 523.25, 0, 523.25, 0]
+            },
+            lullaby: {
+                tempoMs: 680,
+                wave: 'sine',
+                notes: [392.00, 329.63, 392.00, 523.25, 493.88, 440.00, 392.00, 0, 349.23, 329.63, 293.66, 329.63, 261.63, 0, 261.63, 0]
+            }
+        };
+
+        function ensureAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function triggerBgmNote() {
+            if (!bgmState.isPlaying) return;
+            try {
+                ensureAudio();
+                const cfg = BGM_TRACKS[bgmState.track] || BGM_TRACKS.musicbox;
+                const freq = cfg.notes[bgmState.step % cfg.notes.length];
+                bgmState.step++;
+
+                if (freq > 0 && bgmState.volume > 0.01) {
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = cfg.wave;
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    const peakGain = bgmState.volume * 0.11;
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.linearRampToValueAtTime(peakGain, now + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + (cfg.tempoMs / 1000) * 1.45);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + (cfg.tempoMs / 1000) * 1.5);
+                }
+            } catch (e) {}
+        }
+
+        function startBgmLoop() {
+            stopBgmLoop();
+            const cfg = BGM_TRACKS[bgmState.track] || BGM_TRACKS.musicbox;
+            triggerBgmNote();
+            bgmState.timer = setInterval(triggerBgmNote, cfg.tempoMs);
+        }
+
+        function stopBgmLoop() {
+            if (bgmState.timer) {
+                clearInterval(bgmState.timer);
+                bgmState.timer = null;
+            }
+        }
+
+        function toggleBgm() {
+            bgmState.isPlaying = !bgmState.isPlaying;
+            if (bgmState.isPlaying) {
+                ensureAudio();
+                startBgmLoop();
+            } else {
+                stopBgmLoop();
+            }
+            updateBgmUI();
+        }
+
+        function selectAndPlayBgm(trackName) {
+            bgmState.track = trackName;
+            bgmState.step = 0;
+            bgmState.isPlaying = true;
+            ensureAudio();
+            startBgmLoop();
+            updateBgmUI();
+            setSpeech(`Musik latar "${trackName.toUpperCase()}" diputar! Bikin makin betah ya~ 🎵✨`);
+        }
+
+        function changeBgmTrack(trackName) {
+            bgmState.track = trackName;
+            bgmState.step = 0;
+            if (bgmState.isPlaying) startBgmLoop();
+            updateBgmUI();
+        }
+
+        function setBgmVolume(val) {
+            bgmState.volume = Math.max(0, Math.min(1, Number(val) / 100));
+            const cVol = document.getElementById('coverBgmVol');
+            const mVol = document.getElementById('mainBgmVol');
+            if (cVol) cVol.value = val;
+            if (mVol) mVol.value = val;
+        }
+
+        function updateBgmUI() {
+            const playing = bgmState.isPlaying;
+            const cBtn = document.getElementById('coverBgmBtnTxt');
+            const mBtn = document.getElementById('mainBgmBtnTxt');
+            const badge = document.getElementById('bgmStatusBadge');
+            const cSel = document.getElementById('coverBgmSelect');
+            const mSel = document.getElementById('mainBgmSelect');
+
+            if (cBtn) cBtn.textContent = playing ? 'Jeda BGM' : 'Putar BGM';
+            if (mBtn) mBtn.textContent = playing ? 'BGM ON' : 'BGM';
+            if (cSel) cSel.value = bgmState.track;
+            if (mSel) mSel.value = bgmState.track;
+            if (badge) {
+                badge.textContent = playing ? 'Aktif 🎶' : 'Jeda';
+                badge.className = playing
+                    ? 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700'
+                    : 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600';
+            }
+        }
+
+        function playTone(type = 'chirp') {
+            try {
+                ensureAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'chirp') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(920, now + 0.12);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                    osc.start(now); osc.stop(now + 0.15);
+                } else if (type === 'happy') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(660, now + 0.08);
+                    osc.frequency.setValueAtTime(880, now + 0.16);
+                    gain.gain.setValueAtTime(0.11, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now); osc.stop(now + 0.28);
+                } else if (type === 'cry') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(500, now);
+                    osc.frequency.linearRampToValueAtTime(320, now + 0.28);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.start(now); osc.stop(now + 0.3);
+                } else if (type === 'eat') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(340, now);
+                    osc.frequency.setValueAtTime(480, now + 0.09);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    osc.start(now); osc.stop(now + 0.18);
+                }
+            } catch (e) {}
+        }
+
+        function speakId(text) {
+            if (state.ttsMuted || state.isFainted || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const clean = text.replace(/[*#_~]/g, '').replace(/[\u{1F600}-\u{1F6FF}]/gu, '');
+            const utt = new SpeechSynthesisUtterance(clean);
+            utt.lang = 'id-ID';
+            utt.pitch = 1.28;
+            utt.rate = 1.05;
+            utt.onstart = () => { state.isSpeaking = true; };
+            utt.onend = () => { state.isSpeaking = false; };
+            window.speechSynthesis.speak(utt);
+        }
+
+        // --- COVER PAGE LOGIC ---
+        function updateCoverGreeting(val) {
+            const clean = val.trim();
+            const greetEl = document.getElementById('coverGreetingText');
+            if (clean) {
+                greetEl.innerHTML = `Halo <span class="text-sky-600 font-extrabold">${escapeHtml(clean)}</span>! Aku <span class="text-rose-500 font-extrabold">KIBO</span>, siap jadi sahabat setiamu! ✨`;
+            } else {
+                greetEl.innerHTML = `Halo! Aku <span class="text-sky-600 font-extrabold">KIBO</span>. Senang banget ketemu kamu! Siapa nama panggilanmu? 😊`;
+            }
+        }
+
+        function selectCoverRole(roleName, btn) {
+            state.role = roleName;
+            document.querySelectorAll('.role-pill').forEach(el => {
+                el.className = 'role-pill py-2 px-3 rounded-xl text-xs font-bold bg-white/90 text-slate-700 border border-slate-200 hover:bg-sky-50 transition text-left';
+            });
+            btn.className = 'role-pill py-2 px-3 rounded-xl text-xs font-extrabold bg-sky-500 text-white shadow-sm transition text-left';
+            playTone('chirp');
+        }
+
+        function coverAvatarPoke() {
+            playTone('happy');
+            setProceduralExpression('heart', 'raised', 'cat_w', 'hearts', 'Manja Ceria');
+        }
+
+        function toggleAboutModal(show) {
+            document.getElementById('aboutModal').classList.toggle('hidden', !show);
+        }
+
+        function enterKiboWorld() {
+            const rawName = document.getElementById('coverNameInput').value.trim();
+            state.userName = rawName || 'Sahabat';
+            document.getElementById('hudUserName').textContent = state.userName;
+            document.getElementById('chatRoleLabel').textContent = state.role;
+
+            document.getElementById('coverPage').classList.add('hidden');
+            const mainApp = document.getElementById('mainApp');
+            mainApp.classList.remove('hidden');
+            mainApp.classList.add('flex');
+
+            resizeMainCanvas();
+            setGardenTheme('flower');
+            playTone('happy');
+
+            if (!bgmState.isPlaying) {
+                bgmState.isPlaying = true;
+                ensureAudio();
+                startBgmLoop();
+                updateBgmUI();
+            }
+
+            playExpressionChain([
+                { eyes: 'surprised', brows: 'raised', mouth: 'gasp', aura: 'sparkles', label: 'Kaget Senang', duration: 900 },
+                { eyes: 'happy_arc', brows: 'raised', mouth: 'laugh', aura: 'hearts', label: 'Bahagia Menyambut', duration: 2400 },
+                { eyes: 'normal', brows: 'relaxed', mouth: 'smile', aura: 'blush', label: 'Senyum Hangat', duration: 0 }
+            ]);
+
+            setSpeech(`Yeay! Halo ${state.userName}! Aku senang banget kamu masuk ke tamanku. Jangan lupa rawat aku dan ayo main bareng ya! 🌸✨`);
+        }
+
+        function returnToCover() {
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('flex');
+            document.getElementById('coverPage').classList.remove('hidden');
+        }
+
+        // --- 5 GARDEN THEMES ---
+        const GARDEN_CONFIG = {
+            flower: {
+                cls: 'theme-flower',
+                label: 'Taman Bunga Pagi',
+                scenery: `
+                    <div class="absolute top-6 right-10 text-5xl opacity-80">☀️</div>
+                    <div class="absolute top-12 left-12 text-4xl opacity-60">☁️</div>
+                    <div class="absolute bottom-3 left-6 text-3xl">🌷🌼🌸</div>
+                    <div class="absolute bottom-3 right-8 text-3xl">🌻🌿🦋</div>
+                `,
+                expr: { eyes: 'happy_arc', brows: 'relaxed', mouth: 'smile', aura: 'blush', label: 'Segar Pagi Bunga' },
+                msg: 'Wah, segarnya Taman Bunga Pagi! Kupu-kupu dan bunga bermekaran menemani kita! 🌸🦋'
+            },
+            sunset: {
+                cls: 'theme-sunset',
+                label: 'Teras Senja Hangat',
+                scenery: `
+                    <div class="absolute top-8 right-12 text-5xl opacity-85">🌇</div>
+                    <div class="absolute bottom-3 left-8 text-3xl">🪴☕🕯️</div>
+                    <div class="absolute bottom-3 right-8 text-3xl">🍂✨🪑</div>
+                `,
+                expr: { eyes: 'normal', brows: 'touched', mouth: 'peaceful', aura: 'warm_steam', label: 'Syadu Senja Hangat' },
+                msg: 'Langit senja oranye hangat... paling pas buat ngobrol santai bareng kamu! 🌅☕'
+            },
+            cafe: {
+                cls: 'theme-cafe',
+                label: 'Kafe Pastel Ceria',
+                scenery: `
+                    <div class="absolute top-8 left-10 text-4xl opacity-80">🧁🍩</div>
+                    <div class="absolute bottom-3 left-8 text-3xl">🍰🧋🍓</div>
+                    <div class="absolute bottom-3 right-8 text-3xl">🥐🎶🪴</div>
+                `,
+                expr: { eyes: 'star', brows: 'raised', mouth: 'cat_w', aura: 'hearts', label: 'Ngidam Kue Kafe' },
+                msg: 'Selamat datang di Kafe Pastel! Wangi kue stroberi dan matcha bikin mood naik terus! 🧁🍓'
+            },
+            sakura: {
+                cls: 'theme-sakura',
+                label: 'Taman Sakura Malam',
+                scenery: `
+                    <div class="absolute top-7 right-10 text-4xl">🌕✨</div>
+                    <div class="absolute top-14 left-14 text-2xl opacity-75">⭐💫</div>
+                    <div class="absolute bottom-3 left-6 text-3xl">🌸🏮🌸</div>
+                    <div class="absolute bottom-3 right-8 text-3xl">🎐🌸✨</div>
+                `,
+                expr: { eyes: 'star', brows: 'touched', mouth: 'gasp', aura: 'sparkles', label: 'Terpukau Sakura Malam' },
+                msg: 'Cantiknya Taman Sakura Malam dengan lentera hangat dan kelopak bunga yang berguguran~ 🌸🏮'
+            },
+            beach: {
+                cls: 'theme-beach',
+                label: 'Pantai Tropis Cerah',
+                scenery: `
+                    <div class="absolute top-6 left-10 text-5xl">🌞</div>
+                    <div class="absolute bottom-3 left-6 text-3xl">🌴🐚🦀</div>
+                    <div class="absolute bottom-3 right-8 text-3xl">🏖️🍹🌊</div>
+                `,
+                expr: { eyes: 'happy_arc', brows: 'raised', mouth: 'laugh', aura: 'sparkles', label: 'Ceria Liburan Pantai' },
+                msg: 'Angin pantai tropis dan suara ombak! Rasanya kayak lagi liburan bareng sahabat terbaik! 🏖️🌴'
+            }
+        };
+
+        function setGardenTheme(themeKey) {
+            registerUserActivity();
+            state.garden = themeKey;
+            const cfg = GARDEN_CONFIG[themeKey];
+            const stage = document.getElementById('gardenStage');
+            stage.className = `${cfg.cls} flex-1 rounded-3xl relative flex flex-col items-center justify-between p-4 overflow-hidden border-2 border-white/80 shadow-inner transition-all duration-700`;
+            document.getElementById('gardenScenery').innerHTML = cfg.scenery;
+
+            document.querySelectorAll('.g-pill').forEach(btn => {
+                btn.className = 'g-pill px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-700 hover:bg-white/80 transition whitespace-nowrap';
+            });
+            document.getElementById(`gBtn-${themeKey}`).className = 'g-pill px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-sky-500 text-white transition whitespace-nowrap';
+
+            if (!state.isFainted && !state.isSleeping) {
+                setProceduralExpression(cfg.expr.eyes, cfg.expr.brows, cfg.expr.mouth, cfg.expr.aura, cfg.expr.label);
+                setSpeech(cfg.msg);
+                playTone('chirp');
+            }
+        }
+
+        // --- PROCEDURAL 1,152+ EXPRESSION CANVAS RENDERER (COVER + MAIN) ---
+        const coverCanvas = document.getElementById('coverFaceCanvas');
+        const coverCtx = coverCanvas.getContext('2d');
+        const mainCanvas = document.getElementById('mainFaceCanvas');
+        const mainCtx = mainCanvas.getContext('2d');
+
+        function resizeMainCanvas() {
+            const dpr = window.devicePixelRatio || 1;
+            [coverCanvas, mainCanvas].forEach(c => {
+                if (!c || !c.parentElement) return;
+                const r = c.parentElement.getBoundingClientRect();
+                if (r.width > 0) {
+                    c.width = r.width * dpr;
+                    c.height = r.height * dpr;
+                    c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+            });
+        }
+        window.addEventListener('resize', resizeMainCanvas);
+        resizeMainCanvas();
+
+        document.addEventListener('mousemove', (e) => {
+            const dx = (e.clientX / window.innerWidth - 0.5) * 14;
+            const dy = (e.clientY / window.innerHeight - 0.5) * 10;
+            state.lookTarget.x = dx;
+            state.lookTarget.y = dy;
+        });
+
+        // Natural blinking
+        setInterval(() => {
+            if (!state.isBlinking && !state.isSleeping && !state.isFainted) {
+                state.isBlinking = true;
+                setTimeout(() => { state.isBlinking = false; }, 150);
+            }
+        }, 3200);
+
+        // Idle & Contextual Natural Expression Micro-Transitions
+        setInterval(() => {
+            if (state.isFainted || state.isSleeping) return;
+            const idleSec = (Date.now() - state.lastActivityTime) / 1000;
+
+            // Autonomous subtle eye gaze shift
+            if (Math.random() > 0.45) {
+                state.lookTarget.x = (Math.random() - 0.5) * 14;
+                state.lookTarget.y = (Math.random() - 0.5) * 9;
+            }
+
+            // If idle for > 18 seconds, KIBO gets curious, daydreams, or yawns naturally
+            if (idleSec > 18 && idleSec < 40 && Math.random() > 0.6) {
+                setProceduralExpression('squint', 'confused', 'cat_w', 'calm', 'Melamun Penasaran');
+            } else if (idleSec >= 40 && Math.random() > 0.55) {
+                setProceduralExpression('sleepy', 'sleep', 'yawn', 'calm', 'Menguap Ngantuk');
+            }
+        }, 3600);
+
+        function drawMiniHeart(ctx, cx, cy, s, color) {
+            ctx.save();
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy + s * 0.3);
+            ctx.bezierCurveTo(cx, cy, cx - s / 2, cy, cx - s / 2, cy + s * 0.3);
+            ctx.bezierCurveTo(cx - s / 2, cy + s * 0.75, cx, cy + s * 0.95, cx, cy + s * 1.15);
+            ctx.bezierCurveTo(cx, cy + s * 0.95, cx + s / 2, cy + s * 0.75, cx + s / 2, cy + s * 0.3);
+            ctx.bezierCurveTo(cx + s / 2, cy, cx, cy, cx, cy + s * 0.3);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawMiniStar(ctx, cx, cy, r, color) {
+            ctx.save();
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) {
+                const a1 = (i * 72 - 90) * Math.PI / 180;
+                const a2 = ((i * 72 + 36) - 90) * Math.PI / 180;
+                ctx.lineTo(cx + Math.cos(a1) * r, cy + Math.sin(a1) * r);
+                ctx.lineTo(cx + Math.cos(a2) * (r * 0.45), cy + Math.sin(a2) * (r * 0.45));
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawFaceOnCanvas(ctx, canvasEl, time) {
+            if (!canvasEl || canvasEl.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            const w = canvasEl.width / dpr;
+            const h = canvasEl.height / dpr;
+            ctx.clearRect(0, 0, w, h);
+
+            state.currentLook.x += (state.lookTarget.x - state.currentLook.x) * 0.14;
+            state.currentLook.y += (state.lookTarget.y - state.currentLook.y) * 0.14;
+
+            const lx = w * 0.31 + state.currentLook.x * 0.65;
+            const rx = w * 0.69 + state.currentLook.x * 0.65;
+            const cy = h * 0.48 + state.currentLook.y * 0.65;
+            const col = state.eyeColor;
+
+            ctx.fillStyle = col;
+            ctx.strokeStyle = col;
+            ctx.shadowColor = col;
+            ctx.shadowBlur = 12;
+
+            // FAINTED / DEAD STATE
+            if (state.isFainted) {
+                ctx.strokeStyle = '#94a3b8';
+                ctx.shadowBlur = 0;
+                ctx.lineWidth = 4.5;
+                ctx.lineCap = 'round';
+                [lx, rx].forEach(ex => {
+                    ctx.beginPath();
+                    ctx.moveTo(ex - 11, cy - 11); ctx.lineTo(ex + 11, cy + 11);
+                    ctx.moveTo(ex + 11, cy - 11); ctx.lineTo(ex - 11, cy + 11);
+                    ctx.stroke();
+                });
+                ctx.beginPath();
+                ctx.moveTo(w / 2 - 12, h * 0.78);
+                ctx.lineTo(w / 2 + 12, h * 0.78);
+                ctx.stroke();
+                return;
+            }
+
+            // SLEEPING STATE
+            if (state.isSleeping) {
+                ctx.lineWidth = 4.5;
+                ctx.lineCap = 'round';
+                [lx, rx].forEach(ex => {
+                    ctx.beginPath();
+                    ctx.arc(ex, cy, 14, 0.12 * Math.PI, 0.88 * Math.PI);
+                    ctx.stroke();
+                });
+                ctx.font = '700 12px "JetBrains Mono"';
+                const zFloat = Math.sin(time * 0.004) * 4;
+                ctx.fillText('Zzz', w * 0.80, h * 0.25 + zFloat);
+                return;
+            }
+
+            const { eyes, brows, mouth, aura } = state.expr;
+
+            // 1. RENDER AURA & CHEEKS (8 NUANCES)
+            if (aura === 'blush' || aura === 'hearts') {
+                ctx.save();
+                ctx.fillStyle = 'rgba(244, 114, 182, 0.34)';
+                ctx.shadowBlur = 8;
+                ctx.beginPath();
+                ctx.ellipse(lx - 6, cy + 19, 12, 6.5, 0, 0, Math.PI * 2);
+                ctx.ellipse(rx + 6, cy + 19, 12, 6.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+            if (aura === 'hearts') {
+                const bob = Math.sin(time * 0.007) * 3;
+                drawMiniHeart(ctx, lx - 22, cy - 26 + bob, 11, '#fb7185');
+                drawMiniHeart(ctx, rx + 22, cy - 26 - bob, 11, '#fb7185');
+            } else if (aura === 'sparkles') {
+                const pulse = 5 + Math.sin(time * 0.01) * 2;
+                drawMiniStar(ctx, lx - 23, cy - 22, pulse, '#fde047');
+                drawMiniStar(ctx, rx + 23, cy - 22, pulse, '#fde047');
+            } else if (aura === 'sweat') {
+                ctx.save();
+                ctx.fillStyle = '#38bdf8';
+                const drop = (time * 0.015) % 8;
+                ctx.beginPath();
+                ctx.arc(rx + 23, cy - 12 + drop, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            } else if (aura === 'tears') {
+                ctx.save();
+                ctx.fillStyle = '#38bdf8';
+                const tearY = (time * 0.05) % 24;
+                ctx.beginPath();
+                ctx.arc(lx - 10, cy + 14 + tearY, 3.5, 0, Math.PI * 2);
+                ctx.arc(rx + 10, cy + 14 + tearY, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            } else if (aura === 'warm_steam') {
+                ctx.save();
+                ctx.strokeStyle = 'rgba(253, 186, 116, 0.55)';
+                ctx.lineWidth = 2;
+                const wv = Math.sin(time * 0.006) * 3;
+                ctx.beginPath();
+                ctx.moveTo(lx - 22, cy + 14); ctx.quadraticCurveTo(lx - 25 + wv, cy + 4, lx - 21, cy - 6);
+                ctx.moveTo(rx + 22, cy + 14); ctx.quadraticCurveTo(rx + 25 - wv, cy + 4, rx + 21, cy - 6);
+                ctx.stroke();
+                ctx.restore();
+            } else if (aura === 'electric') {
+                ctx.save();
+                ctx.strokeStyle = '#34d399';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(w / 2 - 4, 10); ctx.lineTo(w / 2 - 9, 17); ctx.lineTo(w / 2 - 2, 17); ctx.lineTo(w / 2 - 6, 25);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 2. RENDER EYEBROWS (10 DYNAMIC STYLES)
+            ctx.save();
+            ctx.lineWidth = 3.5;
+            ctx.lineCap = 'round';
+            const browY = cy - 23;
+            [lx, rx].forEach((bx, idx) => {
+                const isLeft = idx === 0;
+                ctx.beginPath();
+                if (brows === 'raised' || brows === 'shocked') {
+                    const lift = brows === 'shocked' ? -6 : -3;
+                    ctx.arc(bx, browY + lift, 11, 1.15 * Math.PI, 1.85 * Math.PI);
+                } else if (brows === 'sympathy' || brows === 'sad' || brows === 'touched') {
+                    const slant = isLeft ? -4 : 4;
+                    ctx.moveTo(bx - 10, browY - slant);
+                    ctx.lineTo(bx + 10, browY + slant);
+                } else if (brows === 'competitive') {
+                    const slant = isLeft ? 5 : -5;
+                    ctx.moveTo(bx - 10, browY - slant);
+                    ctx.lineTo(bx + 10, browY + slant);
+                } else if (brows === 'confused') {
+                    if (isLeft) {
+                        ctx.moveTo(bx - 10, browY - 4); ctx.lineTo(bx + 10, browY - 1);
+                    } else {
+                        ctx.moveTo(bx - 10, browY + 2); ctx.lineTo(bx + 10, browY + 2);
+                    }
+                } else if (brows === 'smug') {
+                    const lift = isLeft ? -4 : 1;
+                    ctx.moveTo(bx - 10, browY + lift); ctx.lineTo(bx + 10, browY + lift - 2);
+                } else if (brows === 'sleep') {
+                    ctx.moveTo(bx - 9, browY + 3); ctx.lineTo(bx + 9, browY + 3);
+                } else {
+                    // relaxed
+                    ctx.moveTo(bx - 9, browY); ctx.lineTo(bx + 9, browY);
+                }
+                ctx.stroke();
+            });
+            ctx.restore();
+
+            // 3. RENDER EYES (12 SHAPES)
+            if (state.isBlinking) {
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(lx - 14, cy); ctx.lineTo(lx + 14, cy);
+                ctx.moveTo(rx - 14, cy); ctx.lineTo(rx + 14, cy);
+                ctx.stroke();
+            } else if (eyes === 'happy_arc') {
+                ctx.lineWidth = 5;
+                ctx.lineCap = 'round';
+                [lx, rx].forEach(ex => {
+                    ctx.beginPath();
+                    ctx.arc(ex, cy + 5, 14, 1.15 * Math.PI, 1.85 * Math.PI);
+                    ctx.stroke();
+                });
+            } else if (eyes === 'heart') {
+                const p = Math.sin(time * 0.008) * 2;
+                drawMiniHeart(ctx, lx, cy - 14, 24 + p, '#fb7185');
+                drawMiniHeart(ctx, rx, cy - 14, 24 + p, '#fb7185');
+            } else if (eyes === 'star') {
+                const rot = Math.sin(time * 0.006) * 0.15;
+                ctx.save(); ctx.translate(lx, cy); ctx.rotate(rot); drawMiniStar(ctx, 0, 0, 15, '#fde047'); ctx.restore();
+                ctx.save(); ctx.translate(rx, cy); ctx.rotate(-rot); drawMiniStar(ctx, 0, 0, 15, '#fde047'); ctx.restore();
+            } else if (eyes === 'crying' || eyes === 'teary') {
+                ctx.lineWidth = 4.5;
+                ctx.lineCap = 'round';
+                [lx, rx].forEach(ex => {
+                    if (eyes === 'crying') {
+                        ctx.beginPath();
+                        ctx.moveTo(ex - 11, cy - 6); ctx.lineTo(ex + 6, cy); ctx.lineTo(ex - 11, cy + 6);
+                        ctx.stroke();
+                    } else {
+                        ctx.beginPath();
+                        ctx.roundRect(ex - 13, cy - 14, 26, 28, 12);
+                        ctx.fill();
+                        ctx.fillStyle = '#ffffff';
+                        ctx.beginPath();
+                        ctx.arc(ex - 4, cy - 5, 4.5, 0, Math.PI * 2);
+                        ctx.arc(ex + 4, cy + 4, 2.5, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.fillStyle = col;
+                    }
+                });
+            } else if (eyes === 'dizzy') {
+                ctx.lineWidth = 4;
+                [lx, rx].forEach((ex, idx) => {
+                    ctx.save();
+                    ctx.translate(ex, cy);
+                    ctx.rotate(time * 0.01 * (idx === 0 ? 1 : -1));
+                    ctx.beginPath();
+                    ctx.moveTo(-10, -10); ctx.lineTo(10, 10);
+                    ctx.moveTo(10, -10); ctx.lineTo(-10, 10);
+                    ctx.stroke();
+                    ctx.restore();
+                });
+            } else if (eyes === 'squint' || eyes === 'sleepy' || eyes === 'focused') {
+                const hSquint = eyes === 'focused' ? 14 : 11;
+                [lx, rx].forEach(ex => {
+                    ctx.beginPath();
+                    ctx.roundRect(ex - 14, cy - hSquint / 2, 28, hSquint, 6);
+                    ctx.fill();
+                });
+            } else if (eyes === 'wink') {
+                // Left normal, right happy wink arc
+                ctx.beginPath();
+                ctx.roundRect(lx - 13, cy - 16, 26, 32, 11);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(lx - 4, cy - 6, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = col;
+
+                ctx.lineWidth = 4.5;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.arc(rx, cy + 3, 13, 1.15 * Math.PI, 1.85 * Math.PI);
+                ctx.stroke();
+            } else {
+                // normal or surprised
+                const ew = eyes === 'surprised' ? 30 : 26;
+                const eh = eyes === 'surprised' ? 36 : 32;
+                const rad = eyes === 'surprised' ? 15 : 11;
+                [lx, rx].forEach(ex => {
+                    ctx.beginPath();
+                    ctx.roundRect(ex - ew / 2, cy - eh / 2, ew, eh, rad);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(ex - 4, cy - 6, 3.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = col;
+                });
+            }
+
+            // 4. RENDER MOUTH & FACE ACCENTS (12 SHAPES)
+            const mx = w / 2;
+            const my = h * 0.77;
+            ctx.save();
+            ctx.lineWidth = 3.2;
+            ctx.lineCap = 'round';
+
+            if (state.isSpeaking) {
+                const mw = 14 + Math.sin(time * 0.03) * 6;
+                const mh = 5 + Math.abs(Math.cos(time * 0.04)) * 6;
+                ctx.beginPath();
+                ctx.roundRect(mx - mw / 2, my - mh / 2, mw, mh, 5);
+                ctx.fill();
+            } else if (mouth === 'laugh') {
+                ctx.beginPath();
+                ctx.arc(mx, my - 4, 11, 0.08 * Math.PI, 0.92 * Math.PI);
+                ctx.closePath();
+                ctx.fill();
+            } else if (mouth === 'cat_w') {
+                ctx.beginPath();
+                ctx.arc(mx - 5, my - 2, 5, 0.1 * Math.PI, 0.9 * Math.PI);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(mx + 5, my - 2, 5, 0.1 * Math.PI, 0.9 * Math.PI);
+                ctx.stroke();
+            } else if (mouth === 'pout' || mouth === 'tremble') {
+                const shake = mouth === 'tremble' ? Math.sin(time * 0.05) * 1.5 : 0;
+                ctx.beginPath();
+                ctx.arc(mx + shake, my + 6, 9, 1.15 * Math.PI, 1.85 * Math.PI);
+                ctx.stroke();
+            } else if (mouth === 'gasp' || mouth === 'yawn') {
+                const r = mouth === 'yawn' ? 7.5 : 6;
+                ctx.beginPath();
+                ctx.ellipse(mx, my, r * 0.85, r, 0, 0, Math.PI * 2);
+                ctx.stroke();
+            } else if (mouth === 'chew') {
+                const chew = Math.abs(Math.sin(time * 0.015)) * 4;
+                ctx.beginPath();
+                ctx.arc(mx, my - 2, 7 + chew * 0.4, 0.15 * Math.PI, 0.85 * Math.PI);
+                ctx.stroke();
+            } else if (mouth === 'sip') {
+                ctx.beginPath();
+                ctx.arc(mx, my, 4, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (mouth === 'smirk') {
+                ctx.beginPath();
+                ctx.moveTo(mx - 8, my);
+                ctx.quadraticCurveTo(mx, my + 4, mx + 10, my - 4);
+                ctx.stroke();
+            } else if (mouth === 'flat_think') {
+                ctx.beginPath();
+                ctx.moveTo(mx - 8, my);
+                ctx.lineTo(mx + 8, my - 1);
+                ctx.stroke();
+            } else if (mouth === 'peaceful') {
+                ctx.beginPath();
+                ctx.arc(mx, my - 3, 7, 0.2 * Math.PI, 0.8 * Math.PI);
+                ctx.stroke();
+            } else {
+                // default smile
+                ctx.beginPath();
+                ctx.arc(mx, my - 4, 9, 0.15 * Math.PI, 0.85 * Math.PI);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function animateLoop(time) {
+            drawFaceOnCanvas(coverCtx, coverCanvas, time);
+            drawFaceOnCanvas(mainCtx, mainCanvas, time);
+            requestAnimationFrame(animateLoop);
+        }
+        requestAnimationFrame(animateLoop);
+
+        // --- REALISTIC LIVING SIMULATION (HUNGER, THIRST, SLEEP, CRYING, FAINTING) ---
+        function setSpeech(text) {
+            document.getElementById('speechText').textContent = text;
+        }
+
+        function spawnFx(emoji) {
+            const zone = document.getElementById('characterZone');
+            const el = document.createElement('div');
+            el.className = 'particle-fx';
+            el.textContent = emoji;
+            el.style.left = `${60 + Math.random() * 140}px`;
+            el.style.top = `40px`;
+            zone.appendChild(el);
+            setTimeout(() => el.remove(), 1350);
+        }
+
+        function updateVitalsUI() {
+            const setBar = (barId, txtId, val) => {
+                const v = Math.max(0, Math.min(100, Math.round(val)));
+                document.getElementById(barId).style.width = `${v}%`;
+                document.getElementById(txtId).textContent = `${v}%`;
+            };
+            setBar('barHealth', 'txtHealth', state.health);
+            setBar('barBattery', 'txtBattery', state.battery);
+            setBar('barHunger', 'txtHunger', state.hunger);
+            setBar('barThirst', 'txtThirst', state.thirst);
+            setBar('barMood', 'txtMood', state.mood);
+            document.getElementById('coinCount').textContent = state.coins;
+
+            const badge = document.getElementById('stateBadge');
+            const orb = document.getElementById('kiboOrb');
+            const wrapper = document.getElementById('kiboBodyWrapper');
+
+            if (state.isFainted) {
+                badge.textContent = 'Pingsan / Offline 💔';
+                badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
+                orb.classList.add('is-fainted');
+                wrapper.className = 'anim-faint relative flex flex-col items-center';
+                document.getElementById('revivalBanner').classList.remove('hidden');
+                document.getElementById('exprBadgeText').textContent = 'Ekspresi #0000 • Offline Kelelahan';
+                return;
+            }
+
+            orb.classList.remove('is-fainted');
+            document.getElementById('revivalBanner').classList.add('hidden');
+
+            if (state.isSleeping) {
+                badge.textContent = 'Tidur Pulas 🛌';
+                badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700';
+                setProceduralExpression('sleepy', 'sleep', 'peaceful', 'calm', 'Tidur Nyenyak');
+            } else if (state.hunger < 25 || state.thirst < 25) {
+                badge.textContent = 'Menangis Lapar/Haus 😭';
+                badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
+                wrapper.className = 'anim-cry relative flex flex-col items-center';
+                setProceduralExpression('crying', 'sad', 'tremble', 'tears', 'Menangis Kelaparan');
+            } else if (state.isCharging) {
+                badge.textContent = 'Mengisi Daya ⚡';
+                badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+                wrapper.className = 'anim-hover relative flex flex-col items-center';
+                setProceduralExpression('happy_arc', 'relaxed', 'peaceful', 'electric', 'Isi Energi Penuh');
+            } else if (state.mood < 35) {
+                badge.textContent = 'Sedih 😢';
+                badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+                setProceduralExpression('teary', 'sympathy', 'pout', 'tears', 'Merajuk Sedih');
+            } else {
+                badge.textContent = 'Ceria & Sehat 😊';
+                badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+                wrapper.className = 'anim-hover relative flex flex-col items-center';
+            }
+        }
+
+        // Life Simulation Tick
+        setInterval(() => {
+            if (state.isFainted) return;
+            const mult = state.fastTime ? 4.5 : 1;
+
+            if (state.isCharging) {
+                state.battery = Math.min(100, state.battery + 3.5 * mult);
+            } else {
+                state.battery = Math.max(0, state.battery - 0.35 * mult);
+            }
+
+            if (state.isSleeping) {
+                state.health = Math.min(100, state.health + 1.5 * mult);
+                state.mood = Math.min(100, state.mood + 1.2 * mult);
+                state.hunger = Math.max(0, state.hunger - 0.25 * mult);
+                state.thirst = Math.max(0, state.thirst - 0.3 * mult);
+            } else {
+                state.hunger = Math.max(0, state.hunger - 0.55 * mult);
+                state.thirst = Math.max(0, state.thirst - 0.65 * mult);
+                state.mood = Math.max(0, state.mood - 0.35 * mult);
+            }
+
+            if (state.hunger < 20 || state.thirst < 20 || state.battery < 10) {
+                state.health = Math.max(0, state.health - 1.4 * mult);
+                if (Math.random() > 0.65 && !state.isSleeping) {
+                    playTone('cry');
+                    setSpeech(`Hiks... ${state.userName}, aku ${state.hunger < 20 ? 'lapar banget' : 'haus banget'}! Tolong kasih makan & minum dong 😭`);
+                }
+            } else if (state.hunger > 50 && state.thirst > 50 && state.battery > 30) {
+                state.health = Math.min(100, state.health + 0.4 * mult);
+            }
+
+            if (state.health <= 0) {
+                state.isFainted = true;
+                state.isSleeping = false;
+                state.isCharging = false;
+                document.getElementById('sleepBlanket').classList.add('hidden');
+                document.getElementById('chargingPad').classList.add('hidden');
+                setSpeech(`Sistem KIBO melemah hingga 0%... Klik "Hidupkan Kembali KIBO" untuk membangunkanku ya ${state.userName} 💔`);
+            }
+
+            updateVitalsUI();
+        }, 2500);
+
+        function toggleFastForward() {
+            registerUserActivity();
+            state.fastTime = !state.fastTime;
+            document.getElementById('simSpeedBtn').textContent = state.fastTime ? '⏩ Waktu: Cepat (4x)' : '⏩ Waktu: Normal';
+            playTone('chirp');
+        }
+
+        function reviveKibo() {
+            registerUserActivity();
+            state.isFainted = false;
+            state.health = 75;
+            state.battery = 75;
+            state.hunger = 70;
+            state.thirst = 70;
+            state.mood = 80;
+            playTone('happy');
+            spawnFx('✨');
+            spawnFx('💖');
+            updateVitalsUI();
+            playExpressionChain([
+                { eyes: 'surprised', brows: 'shocked', mouth: 'gasp', aura: 'electric', label: 'Bangkit Kembali!', duration: 1000 },
+                { eyes: 'teary', brows: 'touched', mouth: 'smile', aura: 'hearts', label: 'Terharu Diselamatkan', duration: 2200 },
+                { eyes: 'happy_arc', brows: 'raised', mouth: 'laugh', aura: 'blush', label: 'Sehat & Ceria Lagi', duration: 0 }
+            ]);
+            setSpeech(`Hoaah! Makasih banyak ${state.userName} sudah menghidupkanku kembali! Aku janji bakal ceria terus! 💖✨`);
+        }
+
+        // --- CARE & INTERACTION ACTIONS ---
+        function handleKiboClick() {
+            registerUserActivity();
+            if (state.isFainted) return;
+            if (state.isSleeping) {
+                toggleSleep();
+                return;
+            }
+            petKibo();
+        }
+
+        function petKibo() {
+            registerUserActivity();
+            if (state.isFainted) return;
+            if (state.isSleeping) toggleSleep();
+            state.mood = Math.min(100, state.mood + 8);
+            state.coins += 2;
+            playTone('happy');
+            spawnFx('❤️');
+            spawnFx('✨');
+
+            const wrapper = document.getElementById('kiboBodyWrapper');
+            wrapper.classList.remove('anim-bounce');
+            void wrapper.offsetWidth;
+            wrapper.classList.add('anim-bounce');
+
+            playExpressionChain([
+                { eyes: 'happy_arc', brows: 'relaxed', mouth: 'cat_w', aura: 'blush', label: 'Nyaman Dielus', duration: 1300 },
+                { eyes: 'heart', brows: 'touched', mouth: 'smile', aura: 'hearts', label: 'Manja Sayang', duration: 2200 },
+                { eyes: 'normal', brows: 'relaxed', mouth: 'smile', aura: 'blush', label: 'Senyum Hangat', duration: 0 }
+            ]);
+
+            setSpeech(`Hehe nyaman banget dielus ${state.userName}! Moodku langsung naik +8% ❤️`);
+            updateVitalsUI();
+        }
+
+        function feedKibo(foodName, hungerAdd, moodOrHealthAdd, coinReward) {
+            registerUserActivity();
+            if (state.isFainted) { setSpeech('Hidupkan KIBO dulu sebelum memberi makan ya!'); return; }
+            if (state.isSleeping) toggleSleep();
+            state.hunger = Math.min(100, state.hunger + hungerAdd);
+            state.health = Math.min(100, state.health + moodOrHealthAdd);
+            state.mood = Math.min(100, state.mood + 6);
+            state.coins += coinReward;
+            playTone('eat');
+            spawnFx('😋');
+            spawnFx('✨');
+
+            playExpressionChain([
+                { eyes: 'star', brows: 'raised', mouth: 'gasp', aura: 'sparkles', label: 'Wah Makanan Enak!', duration: 800 },
+                { eyes: 'happy_arc', brows: 'relaxed', mouth: 'chew', aura: 'blush', label: 'Nyam-Nyam Mengunyah', duration: 2000 },
+                { eyes: 'heart', brows: 'touched', mouth: 'cat_w', aura: 'warm_steam', label: 'Kenyang Bahagia', duration: 0 }
+            ]);
+
+            setSpeech(`Nyam-nyam! ${foodName} enak banget ${state.userName}! Perutku kenyang +${hungerAdd}% 😋`);
+            updateVitalsUI();
+        }
+
+        function drinkKibo(drinkName, thirstAdd, healthAdd) {
+            registerUserActivity();
+            if (state.isFainted) { setSpeech('Hidupkan KIBO dulu sebelum memberi minum ya!'); return; }
+            if (state.isSleeping) toggleSleep();
+            state.thirst = Math.min(100, state.thirst + thirstAdd);
+            state.health = Math.min(100, state.health + healthAdd);
+            state.mood = Math.min(100, state.mood + 5);
+            state.coins += 8;
+            playTone('eat');
+            spawnFx('💧');
+
+            playExpressionChain([
+                { eyes: 'happy_arc', brows: 'relaxed', mouth: 'sip', aura: 'warm_steam', label: 'Menyeruput Segar', duration: 1500 },
+                { eyes: 'star', brows: 'raised', mouth: 'laugh', aura: 'sparkles', label: 'Segar Bugar!', duration: 2000 },
+                { eyes: 'normal', brows: 'relaxed', mouth: 'smile', aura: 'blush', label: 'Senyum Segar', duration: 0 }
+            ]);
+
+            setSpeech(`Glek glek... segarnya ${drinkName}! Tenggorokanku lega +${thirstAdd}% 💧✨`);
+            updateVitalsUI();
+        }
+
+        function toggleCharging() {
+            registerUserActivity();
+            if (state.isFainted) return;
+            state.isCharging = !state.isCharging;
+            document.getElementById('chargingPad').classList.toggle('hidden', !state.isCharging);
+            playTone('chirp');
+            if (state.isCharging) {
+                setProceduralExpression('happy_arc', 'relaxed', 'peaceful', 'electric', 'Mengisi Daya');
+                setSpeech(`Nangkring di Wireless Charging Dock! Baterai terisi otomatis ⚡🔋`);
+            } else {
+                setProceduralExpression('normal', 'raised', 'smile', 'blush', 'Siap Beraktivitas');
+                setSpeech(`Selesai isi daya! Siap main bareng ${state.userName} lagi!`);
+            }
+            updateVitalsUI();
+        }
+
+        function toggleSleep() {
+            registerUserActivity();
+            if (state.isFainted) return;
+            state.isSleeping = !state.isSleeping;
+            document.getElementById('sleepBlanket').classList.toggle('hidden', !state.isSleeping);
+            playTone('chirp');
+            if (state.isSleeping) {
+                setSpeech(`Hoaam... selamat tidur ${state.userName}. Aku tarik selimut dulu ya... Zzz 🛌🌙`);
+            } else {
+                playExpressionChain([
+                    { eyes: 'sleepy', brows: 'sleep', mouth: 'yawn', aura: 'warm_steam', label: 'Baru Bangun Menguap', duration: 1500 },
+                    { eyes: 'happy_arc', brows: 'raised', mouth: 'smile', aura: 'blush', label: 'Segar Bangun Tidur', duration: 0 }
+                ]);
+                setSpeech(`Hoaah! Pagi ${state.userName}! Tidurku nyenyak banget, energi pulih! ☀️😊`);
+            }
+            updateVitalsUI();
+        }
+
+        // --- TAB SWITCHING & CUSTOMIZATION ---
+        function switchTab(tabName) {
+            registerUserActivity();
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.className = 'tab-btn py-1.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+            });
+            document.getElementById(`tabBtn-${tabName}`).className = 'tab-btn py-1.5 px-2 rounded-xl text-xs font-extrabold bg-white text-sky-700 shadow-xs transition';
+        }
+
+        function equipAccessory(emoji) {
+            registerUserActivity();
+            document.getElementById('accessorySlot').textContent = emoji;
+            playTone('happy');
+            setProceduralExpression('wink', 'smug', 'cat_w', 'sparkles', 'Bergaya Keren');
+            setSpeech(emoji ? `Gimana penampilanku pakai ${emoji}? Keren kan ${state.userName}! ✨` : 'Kembali ke tampilan polos minimalis!');
+        }
+
+        function setEyeColor(hex) {
+            registerUserActivity();
+            state.eyeColor = hex;
+            document.getElementById('antennaTip').style.background = hex;
+            document.getElementById('antennaTip').style.boxShadow = `0 0 14px ${hex}`;
+            document.getElementById('earLeft').style.background = hex;
+            document.getElementById('earRight').style.background = hex;
+            playTone('chirp');
+            setProceduralExpression('star', 'raised', 'smile', 'sparkles', 'Ganti Warna Aura');
+        }
+
+        function toggleTtsMute() {
+            state.ttsMuted = !state.ttsMuted;
+            document.getElementById('muteBtn').textContent = state.ttsMuted ? '🔇 Bisu' : '🔊 Suara ON';
+            if (state.ttsMuted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+
+        // --- NATURAL CONTINUOUS CHAT & CONTEXTUAL EXPRESSION REACTIONS ---
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function appendChat(sender, text) {
+            const box = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            if (sender === 'user') {
+                div.className = 'bg-sky-600 text-white rounded-2xl p-2.5 ml-6 font-medium shadow-xs';
+                div.innerHTML = `<span class="font-extrabold">${escapeHtml(state.userName)}:</span> ${escapeHtml(text)}`;
+            } else {
+                div.className = 'bg-sky-50 border border-sky-100 rounded-2xl p-2.5 mr-3 text-slate-800 font-medium leading-relaxed';
+                div.innerHTML = `<span class="text-sky-700 font-extrabold">KIBO:</span> ${escapeHtml(text)}`;
+            }
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function quickSend(txt) {
+            document.getElementById('chatInput').value = txt;
+            handleChatSubmit(new Event('submit'));
+        }
+
+        // Real-time curiosity reaction while user is typing
+        function onUserTypingChat(val) {
+            registerUserActivity();
+            if (state.isFainted || state.isSleeping) return;
+            if (val.trim().length > 0) {
+                state.lookTarget.x = 11;
+                state.lookTarget.y = 5;
+                setProceduralExpression('squint', 'raised', 'cat_w', 'calm', 'Menyimak Ketikanmu');
+            } else {
+                state.lookTarget.x = 0;
+                state.lookTarget.y = 0;
+                setProceduralExpression('normal', 'relaxed', 'smile', 'blush', 'Senyum Hangat');
+            }
+        }
+
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            registerUserActivity();
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            input.value = '';
+            appendChat('user', msg);
+
+            if (state.isFainted) {
+                appendChat('kibo', 'KIBO sedang pingsan... klik tombol "Hidupkan Kembali KIBO" di taman dulu ya 💔');
+                return;
+            }
+            if (state.isSleeping) toggleSleep();
+
+            const low = msg.toLowerCase();
+            let reply = '';
+
+            if (low.includes('lelucon') || low.includes('lucu') || low.includes('receh')) {
+                reply = `Tau nggak kenapa komputer nggak pernah masuk angin? Soalnya dia punya banyak Windows tapi selalu ditutup pas malam! Wkwk, ketawa dikit dong ${state.userName}! 😂`;
+                playExpressionChain([
+                    { eyes: 'wink', brows: 'smug', mouth: 'smirk', aura: 'sparkles', label: 'Mau Ngelawak Nih', duration: 900 },
+                    { eyes: 'happy_arc', brows: 'raised', mouth: 'laugh', aura: 'blush', label: 'Ngakak Receh!', duration: 2800 },
+                    { eyes: 'normal', brows: 'relaxed', mouth: 'cat_w', aura: 'blush', label: 'Puas Bikin Ketawa', duration: 0 }
+                ]);
+            } else if (low.includes('capek') || low.includes('sedih') || low.includes('lelah') || low.includes('stres')) {
+                reply = `Sini istirahat sebentar bareng aku, ${state.userName}. Kamu udah berjuang hebat hari ini! Tarik napas pelan-pelan ya, KIBO selalu ada di sampingmu 🫂💖`;
+                playExpressionChain([
+                    { eyes: 'teary', brows: 'sympathy', mouth: 'tremble', aura: 'sweat', label: 'Ikut Prihatin', duration: 1200 },
+                    { eyes: 'heart', brows: 'touched', mouth: 'peaceful', aura: 'warm_steam', label: 'Empati Hangat', duration: 3000 },
+                    { eyes: 'normal', brows: 'sympathy', mouth: 'smile', aura: 'blush', label: 'Menemani Tenang', duration: 0 }
+                ]);
+            } else if (low.includes('semangat') || low.includes('motivasi') || low.includes('hebat')) {
+                reply = `Kamu pasti bisa ngelewatin semuanya, ${state.userName}! Langkah kecil hari ini bakal jadi prestasi besar nanti. KIBO dukung 1000%! 🔥✨`;
+                playExpressionChain([
+                    { eyes: 'star', brows: 'competitive', mouth: 'laugh', aura: 'electric', label: 'Semangat Membara!', duration: 2600 },
+                    { eyes: 'happy_arc', brows: 'raised', mouth: 'smile', aura: 'sparkles', label: 'Bangga Padamu', duration: 0 }
+                ]);
+            } else if (low.includes('sayang') || low.includes('cinta') || low.includes('lucu banget') || low.includes('gemes')) {
+                reply = `Aaaah ${state.userName} bikin sirkuit pipiku memerah! Aku juga sayang banget sama kamu sebagai sahabat terbaikku! ❤️🥰`;
+                playExpressionChain([
+                    { eyes: 'surprised', brows: 'shocked', mouth: 'gasp', aura: 'blush', label: 'Kaget Salting!', duration: 800 },
+                    { eyes: 'heart', brows: 'touched', mouth: 'cat_w', aura: 'hearts', label: 'Salting Merona ❤️', duration: 3000 },
+                    { eyes: 'happy_arc', brows: 'relaxed', mouth: 'smile', aura: 'blush', label: 'Bahagia Tersipu', duration: 0 }
+                ]);
+            } else if (low.includes('main') || low.includes('game')) {
+                switchTab('games');
+                reply = `Ayo main! Aku udah bukain tab 5 Game seru di kanan. Pilih mau Suit, Tangkap Bintang, Tebak Angka, Balap Klik, atau Ingat Pola! 🎮`;
+                setProceduralExpression('star', 'competitive', 'laugh', 'sparkles', 'Siap Bertanding!');
+            } else if (low.includes('makan') || low.includes('lapar') || low.includes('minum')) {
+                switchTab('care');
+                reply = `Wah kebetulan! Yuk pilih makanan atau minuman segar di tab Rawat sebelah kanan! 🍱🥤`;
+                setProceduralExpression('happy_arc', 'raised', 'cat_w', 'warm_steam', 'Antusias Makan');
+            } else {
+                const replies = [
+                    `Wah seru banget ceritamu ${state.userName}! Sebagai ${state.role} kamu, aku senang banget dengerin semuanya 😊`,
+                    `Hehe setuju banget sama kamu, ${state.userName}! Oh iya, jangan lupa cek indikator makan & minumku ya biar aku tetap sehat! ✨`,
+                    `Makasih udah ngajak aku ngobrol terus, ${state.userName}! Rasanya hari ini jauh lebih berwarna karena ada kamu 💖`
+                ];
+                reply = replies[Math.floor(Math.random() * replies.length)];
+                playExpressionChain([
+                    { eyes: 'normal', brows: 'raised', mouth: 'gasp', aura: 'sparkles', label: 'Antusias Menyimak', duration: 900 },
+                    { eyes: 'happy_arc', brows: 'relaxed', mouth: 'smile', aura: 'blush', label: 'Senyum Akrab', duration: 0 }
+                ]);
+            }
+
+            state.mood = Math.min(100, state.mood + 4);
+            state.coins += 3;
+            updateVitalsUI();
+            appendChat('kibo', reply);
+            setSpeech(reply);
+            playTone('chirp');
+            speakId(reply);
+        }
+
+        // --- 5 INTERACTIVE MINI-GAMES ---
+        function selectGame(num) {
+            registerUserActivity();
+            document.querySelectorAll('.game-box').forEach(b => b.classList.add('hidden'));
+            document.getElementById(`gameBox-${num}`).classList.remove('hidden');
+
+            document.querySelectorAll('.game-sel').forEach(s => {
+                s.className = 'game-sel py-1.5 px-1 rounded-xl bg-slate-100 text-slate-700 text-[10px] font-bold text-center';
+            });
+            document.getElementById(`gSel-${num}`).className = 'game-sel py-1.5 px-1 rounded-xl bg-sky-600 text-white text-[10px] font-extrabold text-center';
+            playTone('chirp');
+            setProceduralExpression('focused', 'competitive', 'cat_w', 'sparkles', `Fokus Game #${num}`);
+        }
+
+        // GAME 1: SUIT EMOJI
+        function playRpsGame(userPick) {
+            registerUserActivity();
+            const opts = ['batu', 'gunting', 'kertas'];
+            const icons = { batu: '✊ Batu', gunting: '✌️ Gunting', kertas: '🖐️ Kertas' };
+            const kiboPick = opts[Math.floor(Math.random() * 3)];
+            let res = '';
+
+            if (userPick === kiboPick) {
+                res = `Seri! Kita sama-sama pilih ${icons[kiboPick]} 🤝`;
+                setProceduralExpression('surprised', 'raised', 'cat_w', 'sparkles', 'Kompak Seri!');
+            } else if (
+                (userPick === 'batu' && kiboPick === 'gunting') ||
+                (userPick === 'gunting' && kiboPick === 'kertas') ||
+                (userPick === 'kertas' && kiboPick === 'batu')
+            ) {
+                res = `Kamu Menang! KIBO pilih ${icons[kiboPick]} (+10 Koin) 🎉`;
+                state.coins += 10;
+                state.mood = Math.min(100, state.mood + 5);
+                playTone('happy');
+                setProceduralExpression('happy_arc', 'raised', 'laugh', 'hearts', 'Bangga Kamu Menang');
+            } else {
+                res = `KIBO Menang! KIBO pilih ${icons[kiboPick]} 😎`;
+                playTone('chirp');
+                setProceduralExpression('wink', 'smug', 'smirk', 'sparkles', 'Menang Jahil 😎');
+            }
+
+            document.getElementById('rpsStatus').textContent = res;
+            setSpeech(res);
+            updateVitalsUI();
+        }
+
+        // GAME 2: TANGKAP BINTANG JATUH
+        let starTimer = null;
+        let starScoreVal = 0;
+
+        function startStarCatchGame() {
+            registerUserActivity();
+            clearInterval(starTimer);
+            starScoreVal = 0;
+            document.getElementById('starScore').textContent = '0';
+            const arena = document.getElementById('starArena');
+            arena.innerHTML = '';
+            setProceduralExpression('star', 'competitive', 'gasp', 'sparkles', 'Berburu Bintang!');
+            setSpeech('Ayo klik bintang-bintang yang muncul secepat mungkin! ⭐');
+
+            let ticks = 0;
+            starTimer = setInterval(() => {
+                ticks++;
+                const star = document.createElement('button');
+                star.textContent = Math.random() > 0.25 ? '⭐' : '🌟';
+                star.className = 'absolute text-2xl transition transform hover:scale-125 cursor-pointer';
+                star.style.left = `${10 + Math.random() * 78}%`;
+                star.style.top = `${10 + Math.random() * 68}%`;
+                star.onclick = () => {
+                    starScoreVal += 10;
+                    document.getElementById('starScore').textContent = starScoreVal;
+                    playTone('chirp');
+                    star.remove();
+                };
+                arena.appendChild(star);
+                setTimeout(() => star.remove(), 1100);
+
+                if (ticks >= 20) {
+                    clearInterval(starTimer);
+                    const reward = Math.max(5, Math.floor(starScoreVal / 4));
+                    state.coins += reward;
+                    state.mood = Math.min(100, state.mood + 6);
+                    updateVitalsUI();
+                    arena.innerHTML = `<p class="text-xs font-extrabold text-amber-300 pt-14">Selesai! Skor ${starScoreVal} (+${reward} Koin) 🎉</p>`;
+                    setProceduralExpression('happy_arc', 'raised', 'laugh', 'hearts', 'Skor Bintang Hebat!');
+                    setSpeech(`Keren! Kamu dapat skor ${starScoreVal} dan hadiah +${reward} Koin! 🌟`);
+                }
+            }, 600);
+        }
+
+        // GAME 3: TEBAK ANGKA RAHASIA
+        let secretNum = Math.floor(Math.random() * 20) + 1;
+
+        function resetGuessNumber() {
+            registerUserActivity();
+            secretNum = Math.floor(Math.random() * 20) + 1;
+            document.getElementById('guessHint').textContent = 'Angka rahasia baru (1–20) sudah siap! Coba tebak!';
+            playTone('chirp');
+            setProceduralExpression('wink', 'smug', 'cat_w', 'sparkles', 'Simpan Angka Rahasia');
+        }
+
+        function submitGuessNumber() {
+            registerUserActivity();
+            const val = parseInt(document.getElementById('guessInput').value, 10);
+            if (isNaN(val) || val < 1 || val > 20) {
+                document.getElementById('guessHint').textContent = 'Masukkan angka antara 1 sampai 20 ya!';
+                return;
+            }
+            if (val === secretNum) {
+                state.coins += 15;
+                state.mood = Math.min(100, state.mood + 7);
+                updateVitalsUI();
+                playTone('happy');
+                setProceduralExpression('star', 'shocked', 'laugh', 'hearts', 'Tebakan Tepat Jenius!');
+                document.getElementById('guessHint').textContent = `🎉 TEPAT SEKALI! Angkanya ${secretNum}! (+15 Koin)`;
+                setSpeech(`Jenius! Tebakanmu ${secretNum} bener banget! +15 Koin buatmu! 🎉`);
+                secretNum = Math.floor(Math.random() * 20) + 1;
+            } else if (val < secretNum) {
+                playTone('chirp');
+                setProceduralExpression('squint', 'raised', 'smirk', 'calm', 'Petunjuk Lebih Besar');
+                document.getElementById('guessHint').textContent = `Terlalu kecil! Angka KIBO lebih BESAR dari ${val} ⬆️`;
+            } else {
+                playTone('chirp');
+                setProceduralExpression('squint', 'confused', 'pout', 'calm', 'Petunjuk Lebih Kecil');
+                document.getElementById('guessHint').textContent = `Terlalu besar! Angka KIBO lebih KECIL dari ${val} ⬇️`;
+            }
+        }
+
+        // GAME 4: BALAP KLIK CEPAT 10 DETIK
+        let tapActive = false;
+        let tapUser = 0;
+        let tapKibo = 0;
+        let tapInterval = null;
+
+        function handleTapSprint() {
+            registerUserActivity();
+            if (!tapActive) {
+                tapActive = true;
+                tapUser = 1;
+                tapKibo = 0;
+                let timeLeft = 10;
+                document.getElementById('tapUserScore').textContent = '1';
+                document.getElementById('tapKiboScore').textContent = '0';
+                document.getElementById('tapTimer').textContent = '10';
+                document.getElementById('tapActionBtn').textContent = 'KLIK TERUS SECEPAT MUNGKIN! ⚡';
+                setProceduralExpression('focused', 'competitive', 'gasp', 'electric', 'Duel Klik Memanas!');
+
+                tapInterval = setInterval(() => {
+                    timeLeft--;
+                    tapKibo += Math.floor(Math.random() * 4) + 3;
+                    document.getElementById('tapTimer').textContent = timeLeft;
+                    document.getElementById('tapKiboScore').textContent = tapKibo;
+
+                    if (timeLeft <= 0) {
+                        clearInterval(tapInterval);
+                        tapActive = false;
+                        document.getElementById('tapActionBtn').textContent = 'Main Duel Klik Lagi! 🚀';
+                        if (tapUser >= tapKibo) {
+                            state.coins += 15;
+                            updateVitalsUI();
+                            playTone('happy');
+                            setProceduralExpression('surprised', 'shocked', 'laugh', 'hearts', 'Kagum Kecepatanmu!');
+                            setSpeech(`Wah jarimu kilat banget (${tapUser} vs ${tapKibo})! Kamu menang +15 Koin! 🏆`);
+                        } else {
+                            playTone('chirp');
+                            setProceduralExpression('wink', 'smug', 'laugh', 'sparkles', 'KIBO Menang Balap!');
+                            setSpeech(`Hehe KIBO unggul tipis (${tapKibo} vs ${tapUser})! Ayo tanding ulang! 😆`);
+                        }
+                    }
+                }, 1000);
+            } else {
+                tapUser++;
+                document.getElementById('tapUserScore').textContent = tapUser;
+                playTone('chirp');
+            }
+        }
+
+        // GAME 5: INGAT POLA WARNA (SIMON SAYS)
+        let simonSeq = [];
+        let simonUserIdx = 0;
+        let simonLock = true;
+
+        function startSimonGame() {
+            registerUserActivity();
+            simonSeq = [];
+            document.getElementById('simonLevel').textContent = '1';
+            nextSimonRound();
+        }
+
+        function nextSimonRound() {
+            simonLock = true;
+            simonUserIdx = 0;
+            simonSeq.push(Math.floor(Math.random() * 4));
+            document.getElementById('simonLevel').textContent = simonSeq.length;
+            document.getElementById('simonStatus').textContent = 'Perhatikan urutan kristal yang menyala... 👀';
+            setProceduralExpression('focused', 'raised', 'flat_think', 'sparkles', 'Menunjukkan Pola');
+
+            simonSeq.forEach((padIdx, step) => {
+                setTimeout(() => {
+                    flashSimonPad(padIdx);
+                    if (step === simonSeq.length - 1) {
+                        setTimeout(() => {
+                            simonLock = false;
+                            document.getElementById('simonStatus').textContent = 'Giliranmu! Klik kristal sesuai urutan tadi ✨';
+                            setProceduralExpression('normal', 'raised', 'cat_w', 'calm', 'Menunggu Jawabanmu');
+                        }, 450);
+                    }
+                }, (step + 1) * 650);
+            });
+        }
+
+        function flashSimonPad(idx) {
+            const pad = document.getElementById(`simonPad-${idx}`);
+            pad.classList.remove('opacity-75');
+            pad.classList.add('opacity-100', 'scale-105', 'ring-4', 'ring-white');
+            playTone('chirp');
+            setTimeout(() => {
+                pad.classList.add('opacity-75');
+                pad.classList.remove('opacity-100', 'scale-105', 'ring-4', 'ring-white');
+            }, 350);
+        }
+
+        function pressSimonPad(idx) {
+            registerUserActivity();
+            if (simonLock) return;
+            flashSimonPad(idx);
+
+            if (idx === simonSeq[simonUserIdx]) {
+                simonUserIdx++;
+                if (simonUserIdx === simonSeq.length) {
+                    simonLock = true;
+                    state.coins += 8;
+                    updateVitalsUI();
+                    playTone('happy');
+                    setProceduralExpression('happy_arc', 'raised', 'laugh', 'hearts', 'Ingatan Tajam!');
+                    document.getElementById('simonStatus').textContent = 'Benar! Bersiap ke level berikutnya... 🎉';
+                    setTimeout(nextSimonRound, 900);
+                }
+            } else {
+                simonLock = true;
+                playTone('cry');
+                setProceduralExpression('surprised', 'confused', 'pout', 'sweat', 'Ups Salah Urutan');
+                document.getElementById('simonStatus').textContent = `Ups keliru di Level ${simonSeq.length}! Klik Mulai untuk coba lagi.`;
+            }
+        }
+
+        // Initialize default garden & expression
+        setGardenTheme('flower');
+        updateVitalsUI();
+    </script>
+</body>
+</html>
